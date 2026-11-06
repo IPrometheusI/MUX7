@@ -175,10 +175,29 @@ cp_mayor = senal[mayor]["mm"] * M.CP_MM + senal[mayor]["vias"] * M.CP_VIA
 nom_mayor = mayor.rsplit("/", 1)[-1]
 cargas_mayor = abanico[nom_mayor]
 red_z = senal[[k for k in senal if k.endswith("/Z")][0]]
-carga_z = abanico["Z"] * M.CIN + red_z["mm"] * M.CP_MM + red_z["vias"] * M.CP_VIA
+carga_z = abanico["Z"] * M.CI_TIP + red_z["mm"] * M.CP_MM + red_z["vias"] * M.CP_VIA
+RTH_TO92 = 131.9   # °C/W, hoja de datos del MCP1702
+
+
+def red_latex(nombre):
+    """'W_N' -> $\\overline{W}$; 'Z' -> $Z$."""
+    return f"$\\overline{{{nombre[0]}}}$" if nombre.endswith("_N") else f"${nombre}$"
+
+
+# Términos que comparten varios segmentos
+usos = {}
+for seg, _, _, terminos, _ in SEGMENTS:
+    for t_ in terminos:
+        usos.setdefault((t_[0], t_[1]), (t_, []))[1].append(seg)
+compartidos = []
+for t_, segs in usos.values():
+    if len(segs) > 1:
+        lista = ", ".join(f"$f_{s}$" for s in segs[:-1]) + f" y $f_{segs[-1]}$"
+        compartidos.append(f"${producto(t_[2])}$ en {lista}")
+fila_pico = max(jload("corregido_tipica.json")["filas"], key=lambda f_: f_["ibat"])
 
 def ultimo_cambio(esq):
-    """Último cruce del umbral en las salidas de U26 durante la transición de 7 a 8, en ns."""
+    """Último cruce del umbral en las salidas de segmento durante la transición de 7 a 8, en ns."""
     vth = M.ESQUINAS[esq]["VTH"]
     with open(os.path.join(RES, f"ondas_bin8_corregido_{esq}.csv"), encoding="utf8") as fh:
         filas_o = list(csv.DictReader(fh))
@@ -193,7 +212,7 @@ def ultimo_cambio(esq):
 
 
 def pulso(esq, s_):
-    """Voltaje mínimo de una salida de U26 en la transición de 7 a 8 y tiempo bajo el umbral, en ns."""
+    """Voltaje mínimo de una salida de segmento en la transición de 7 a 8 y tiempo bajo el umbral, en ns."""
     vth = M.ESQUINAS[esq]["VTH"]
     with open(os.path.join(RES, f"ondas_bin8_corregido_{esq}.csv"), encoding="utf8") as fh:
         f_ = [(float(x["t_ns"]), float(x["seg_" + s_])) for x in csv.DictReader(fh) if float(x["t_ns"]) >= 0]
@@ -208,22 +227,25 @@ mac = {
     "PulsoAlt": coma(max(pulso("alta", "b")[1], pulso("alta", "c")[1]), 0),
     "NInt": re.search(r"total (\d+)", sal).group(1),
     "NComb": f"{int(m1.group(1)):,}".replace(",", "\\,"), "NDif": m1.group(2), "NDifOrig": f"{int(m2.group(1)):,}".replace(",", "\\,"),
-    "FanOut": str(max(abanico.values())), "RedesFanOut": "$" + "$ y $".join(k for k, v in abanico.items() if v == max(abanico.values())) + "$", "NGates": str(nom["compuertas"]), "NUsadas": re.search(r"usadas (\d+)", sal).group(1), "NLibres": re.search(r"libres (\d+)", sal).group(1),
-    "ISegNom": coma((nom["i_seg_min"] + nom["i_seg_max"]) / 2 * 1e3), "VPull": coma(nom["v_pulldown_max"], 3), "VolNom": coma(nom["vol_max"], 3),
+    "FanOut": str(max(abanico.values())), "RedesFanOut": " y ".join(red_latex(k) for k, v in abanico.items() if v == max(abanico.values())),
+    "NGates": str(nom["compuertas"]), "NUsadas": re.search(r"usadas (\d+)", sal).group(1), "NLibres": re.search(r"libres (\d+)", sal).group(1),
+    "NTerminos": str(len(usos)), "NUsos": str(sum(len(s_) for _, s_ in usos.values())), "TerminosCompartidos": "; ".join(compartidos),
+    "ISegNom": coma((nom["i_seg_min"] + nom["i_seg_max"]) / 2 * 1e3), "ISegLen": coma((len_["i_seg_min"] + len_["i_seg_max"]) / 2 * 1e3), "ISegAlt": coma((alt["i_seg_min"] + alt["i_seg_max"]) / 2 * 1e3),
+    "VPullLen": coma(len_["v_pulldown_max"] * 1e3, 0), "VohNom": coma(nom["voh_min"]), "VohLen": coma(len_["voh_min"]),
     "AsNom": coma(nom["asent_max"] * 1e9, 0), "AsLen": coma(len_["asent_max"] * 1e9, 0), "AsAlt": coma(alt["asent_max"] * 1e9, 0),
     "GlitchMax": coma(max(nom["glitch_ancho_max"], len_["glitch_ancho_max"], alt["glitch_ancho_max"]) * 1e9, 0),
-    "IccMaxAlt": coma(alt["icc_max"] * 1e3, 0), "IccMaxNom": coma(nom["icc_max"] * 1e3, 0), "IccMinNom": coma(nom["icc_min"] * 1e3, 0),
+    "IccMaxAlt": coma(alt["icc_max"] * 1e3, 1), "IccMaxNom": coma(nom["icc_max"] * 1e3, 1), "IccMinNom": coma(nom["icc_min"] * 1e3, 1),
     "ErrUcin": str(len(u50["errores"])), "ErrFlot": str(len(flo["errores"])), "NVec": "26",
     "Vias": str(pcb["vias"]), "ViasSenal": str(pcb["vias_senal"]), "ViasGnd": str(placa["vias_union"]), "Ancho": f"{placa['ancho']:.2f}", "Alto": f"{placa['alto']:.2f}",
-    "NetMayorNom": "$" + nom_mayor.replace("_N", "") + "$" if not nom_mayor.endswith("_N") else "$\\overline{" + nom_mayor[0] + "}$",
-    "IbatMinNom": coma(nom["ibat_min"] * 1e3, 0), "IbatMaxNom": coma(nom["ibat_max"] * 1e3, 0), "PregNom": coma(nom["preg_max"], 2),
-    "PregAlt": coma(alt["preg_max"], 2), "TjNom": coma(25 + nom["preg_max"] * 60, 0), "VinMinLen": coma(len_["vin_min"], 2), "IbatMaxLen": coma(len_["ibat_max"] * 1e3, 0),
-    "CotaMin": coma(450 / (nom["ibat_max"] * 1e3), 1), "CotaMax": coma(450 / (nom["ibat_min"] * 1e3), 1),
-    "NetMayorCargas": str(cargas_mayor), "NetMayorCin": f"{cargas_mayor * M.CIN * 1e12:.0f}", "CargaZ": f"{carga_z * 1e12:.0f}", "Footprints": str(pcb["footprints"]),
+    "NetMayorNom": red_latex(nom_mayor),
+    "IbatMinNom": coma(nom["ibat_min"] * 1e3, 1), "IbatMaxNom": coma(nom["ibat_max"] * 1e3, 1), "PregNom": coma(nom["preg_max"], 2),
+    "PregAlt": coma(alt["preg_max"], 2), "TjNom": coma(25 + nom["preg_max"] * RTH_TO92, 0), "TjAlt": coma(25 + alt["preg_max"] * RTH_TO92, 0),
+    "VinMinLen": coma(len_["vin_min"], 2), "IbatMaxLen": coma(len_["ibat_max"] * 1e3, 1), "VdPico": coma(fila_pico["vd"], 2),
+    "CotaMin": coma(450 / (nom["ibat_max"] * 1e3), 0), "CotaMax": coma(450 / (nom["ibat_min"] * 1e3), 0),
+    "NetMayorCargas": str(cargas_mayor), "NetMayorCin": f"{cargas_mayor * M.CI_TIP * 1e12:.0f}", "CargaZ": f"{carga_z * 1e12:.0f}", "Footprints": str(pcb["footprints"]),
     "Redes": str(pcb["redes"]), "Pads": str(pcb["pads"]), "LongF": coma(pcb["long_F"]), "LongB": coma(pcb["long_B"]), "Segmentos": str(pcb["segmentos"]),
     "NetMayorMM": coma(senal[mayor]["mm"], 0), "NetMayorC": coma(cp_mayor * 1e12, 1), "PasosSim": f"{nom['pasos']:,}".replace(",", "\\,"),
-    "VohDC": coma(dc["tipica"]["voh"]), "VolCuatro": coma(dc["tipica"]["vol4"]), "VolOcho": coma(dc["tipica"]["vol8"]), "IosDC": coma(abs(dc["tipica"]["ios"]) * 1e3, 1),
-    "IilDC": coma(abs(dc["tipica"]["iil"]) * 1e3), "IihDC": coma(abs(dc["tipica"]["iih"]) * 1e6, 1),
+    "VohTip": coma(dc["tip"]["voh"]), "VolTip": coma(dc["tip"]["vol"]), "VohMax": coma(dc["max"]["voh"]), "VolMax": coma(dc["max"]["vol"]), "IiDC": coma(abs(dc["tip"]["ii"]) * 1e6, 0),
 }
 with open(os.path.join(GEN, "valores.tex"), "w", encoding="utf8") as fh:
     for k, v in mac.items():
@@ -233,12 +255,12 @@ with open(os.path.join(GEN, "valores.tex"), "w", encoding="utf8") as fh:
 with open(os.path.join(RES, "caracterizacion.csv")) as fh:
     car = list(csv.DictReader(fh))
 with open(os.path.join(GEN, "tabla_modelo.tex"), "w", encoding="utf8") as fh:
-    fh.write("\\begin{tabular}{@{}l c c c c c c@{}}\n\\toprule\n")
-    fh.write(" & \\multicolumn{2}{c}{$t_{PLH}$ típ. (ns)} & \\multicolumn{2}{c}{$t_{PHL}$ típ. (ns)} & \\multicolumn{2}{c}{$I_{CCL}$ (mA)}\\\\\n")
-    fh.write("\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(l){6-7}\nParte & Hoja & Modelo & Hoja & Modelo & Típ. & Máx.\\\\\n\\midrule\n")
+    fh.write("\\begin{tabular}{@{}l l c c c c c c@{}}\n\\toprule\n")
+    fh.write(" & & \\multicolumn{3}{c}{Típico (ns)} & \\multicolumn{3}{c}{Máximo (ns)}\\\\\n")
+    fh.write("\\cmidrule(lr){3-5}\\cmidrule(l){6-8}\nParte & Función & Hoja & $t_{PLH}$ & $t_{PHL}$ & Hoja & $t_{PLH}$ & $t_{PHL}$\\\\\n\\midrule\n")
     for r in car:
-        d = M.DATASHEET[r["parte"]]
-        fh.write(f"{r['parte']} & {r['tplh_ds_tip']} & {coma_t(float(r['tplh_mod_tip']))} & {r['tphl_ds_tip']} & {coma_t(float(r['tphl_mod_tip']))} & {coma_t(d['iccl'][0], 1)} & {coma_t(d['iccl'][1], 1)}\\\\\n")
+        fh.write(f"{r['parte']} & {M.DATASHEET[r['parte']]['funcion']} & {r['tpd_ds_tip']} & {coma_t(float(r['tplh_mod_tip']))} & {coma_t(float(r['tphl_mod_tip']))}"
+                 f" & {r['tpd_ds_max']} & {coma_t(float(r['tplh_mod_max']))} & {coma_t(float(r['tphl_mod_max']))}\\\\\n")
     fh.write("\\bottomrule\n\\end{tabular}\n")
 
 
@@ -255,10 +277,10 @@ with open(os.path.join(GEN, "tabla_esquinas.tex"), "w", encoding="utf8") as fh:
         ("$V_F$ del LED a 10 mA (V)", [coma_t(M.ESQUINAS[k]["vf"], 1) for k in ("tipica", "lenta", "alta")]),
         ("Vectores con error", [str(len(e["errores"])) for e in E]),
         ("Corriente de segmento (mA)", [coma_t((e["i_seg_min"] + e["i_seg_max"]) / 2 * 1e3) for e in E]),
-        ("$V_{OH}$ mín. de U26 (V)", [coma_t(e["voh_min"], 2) for e in E]),
-        ("Pull-down con interruptor abierto (V)", [coma_t(e["v_pulldown_max"], 3) for e in E]),
-        ("Consumo en el riel de 5 V (mA)", [rng(e["icc_min"], e["icc_max"], 1e3, 0) for e in E]),
-        ("Corriente de la batería (mA)", [rng(e["ibat_min"], e["ibat_max"], 1e3, 0) for e in E]),
+        ("$V_{OH}$ mín. en las salidas de segmento (V)", [coma_t(e["voh_min"], 2) for e in E]),
+        ("Línea con interruptor abierto (V)", [coma_t(e["v_pulldown_max"], 3) for e in E]),
+        ("Consumo en el riel de 5 V (mA)", [rng(e["icc_min"], e["icc_max"], 1e3, 1) for e in E]),
+        ("Corriente de la batería (mA)", [rng(e["ibat_min"], e["ibat_max"], 1e3, 1) for e in E]),
         ("Entrada mínima de VR1 (V)", [coma_t(e["vin_min"], 2) for e in E]),
         ("Disipación máxima de VR1 (W)", [coma_t(e["preg_max"], 2) for e in E]),
         ("Asentamiento máximo (ns)", [coma_t(e["asent_max"] * 1e9, 0) for e in E]),
@@ -316,5 +338,5 @@ with open(os.path.join(FIG, "display_spice.tex"), "w", encoding="utf8") as fh:
     fh.write(f"\\node[font=\\footnotesize] at ({20.5 * paso + sep + 0.15:.3f},{y + 0.2:.2f}) {{Entrada decimal (SEL = 1, BIN = A)}};\n")
     fh.write("\\end{tikzpicture}\n\\end{document}\n")
 
-print("listo:", {k: mac[k] for k in ("NComb", "NDif", "NDifOrig", "ISegNom", "AsLen", "IccMaxAlt", "NetMayorMM", "NetMayorC")})
+print("listo:", {k: mac[k] for k in ("NComb", "NDif", "NDifOrig", "ISegNom", "AsLen", "IccMaxAlt", "NetMayorMM", "NetMayorC", "NTerminos", "NUsos")})
 print("chips", len(CHIPS))

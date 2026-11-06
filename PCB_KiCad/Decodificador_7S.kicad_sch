@@ -5,11 +5,12 @@
 	(uuid "a3eed003-064e-5ca7-9a7d-cfe1d68b166c")
 	(paper "A3")
 	(title_block
-		(title "Decodificador hexadecimal de 7 segmentos con compuertas 74LS")
+		(title "Decodificador hexadecimal a 7 segmentos en 74HC")
 		(date "2026-11-06")
-		(rev "D")
+		(rev "E")
 		(company "Tecnológico de Costa Rica - EL-3307 Diseño Lógico")
-		(comment 1 "Réplica de multisim/Circuitos_Unidos.ms14 para PCB con integrados DIP")
+		(comment 1 "con integrados DIP")
+		(comment 2 "Parte de multisim/Circuitos_Unidos.ms14, corregido y reescrito en 74HC, para PCB")
 	)
 	(lib_symbols)
 	(wire
@@ -243,7 +244,7 @@
 		)
 		(uuid "e01429f1-ff27-5059-a2c8-53b44cdb07d8")
 	)
-	(label "SEL_N"
+	(label "SEG_DP"
 		(at 184.15 111.76 0)
 		(effects
 			(font
@@ -287,7 +288,7 @@
 		)
 		(uuid "b0199e0a-d579-596b-b6b6-7f5ba7444e85")
 	)
-	(text "Familia: 74LS en DIP-14, a 5 V desde una batería de 9 V con regulador LM2940."
+	(text "Familia: 74HC en DIP-14, a 5 V desde una batería de 9 V con regulador MCP1702."
 		(exclude_from_sim no)
 		(at 38.1 154.94 0)
 		(effects
@@ -298,7 +299,7 @@
 		)
 		(uuid "f00f0ff9-b801-5e9a-a91b-0765b4a75cc0")
 	)
-	(text "Display: XLITX 5101AS, cátodo común de 0,50 pulgadas; adaptador SN74HCT540N en DIP-20."
+	(text "Display: XLITX 5101AS, cátodo común de 0,50 pulgadas, manejado directamente por las compuertas."
 		(exclude_from_sim no)
 		(at 38.1 158.75 0)
 		(effects
@@ -613,9 +614,9 @@
 				(justify right)
 			)
 		)
-		(pin "SEL_N" output
+		(pin "SEG_DP" output
 			(at 180.34 111.76 0)
-			(uuid "6294a85c-53b9-5ed9-9716-37e8df6819ca")
+			(uuid "d287ce73-e5c1-512c-98a2-c7b1cedf4f13")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -895,9 +896,9 @@
 				(justify left)
 			)
 		)
-		(pin "SEL_N" input
+		(pin "SEG_DP" input
 			(at 304.8 111.76 180)
-			(uuid "64d13b51-05e0-5e31-a74a-9b390a75e793")
+			(uuid "b4d41770-b0d5-517e-970c-b48cb0f9e56d")
 			(effects
 				(font
 					(size 1.27 1.27)

@@ -1,7 +1,8 @@
-"""Biblioteca local para el XLITX 5101AS y su adaptador TTL de ocho canales.
+"""Biblioteca local del proyecto: compuertas 74HC, regulador MCP1702, display 5101AS y J1.
 
-Fuentes: XLITX 5101AS, página 2; TI SN74HCT540, páginas 1 a 3.
-Los gráficos de los símbolos se derivan de la biblioteca oficial de KiCad.
+Los gráficos de los símbolos se derivan de la biblioteca oficial de KiCad. Los pinouts se
+comprobaron con las hojas de datos enlazadas en cada símbolo:
+TI SN74HC00, 04, 10, 11, 20, 21 y 32 (PDIP-14), Microchip MCP1702 (TO-92) y XLITX 5101AS.
 """
 import copy
 from pathlib import Path
@@ -10,25 +11,54 @@ from sexp import Q, dump, parse
 
 LIB = "Decodificador_7S"
 DISPLAY_FP = LIB + ":5101AS"
-DRIVER_FP = "Package_DIP:DIP-20_W7.62mm"
-CHANNELS = tuple(zip("ABCDEFG", range(2, 9), range(18, 11, -1), (7, 6, 4, 2, 1, 9, 10))) + (("DP", 9, 11, 5),)
+JACK_FP = LIB + ":BarrelJack_Horizontal"
+DIP14 = "Package_DIP:DIP-14_W7.62mm"
+TO92 = "Package_TO_SOT_THT:TO-92_Inline_Wide"
+REGULADOR = "MCP1702-5002E-TO"     # en el BOM: MCP1702-5002E/TO
+
+# Compuertas: valor -> (símbolo de KiCad con el mismo pinout, descripción)
+COMPUERTAS = {
+    "74HC00": ("74LS00", "Cuatro NAND de 2 entradas, salidas de 4 mA"),
+    "74HC04": ("74LS04", "Seis inversores, salidas de 4 mA"),
+    "74HC10": ("74LS10", "Tres NAND de 3 entradas, salidas de 4 mA"),
+    "74HC11": ("74LS11", "Tres AND de 3 entradas, salidas de 4 mA"),
+    "74HC20": ("74LS20", "Dos NAND de 4 entradas, salidas de 4 mA"),
+    "74HC21": ("74LS21", "Dos AND de 4 entradas, salidas de 4 mA"),
+    "74HC32": ("74LS32", "Cuatro OR de 2 entradas, salidas de 4 mA"),
+}
+# El TO-92 del MCP1702 es 1 = GND, 2 = VIN, 3 = VOUT; el símbolo de partida numera como el 78L05
+PINES_REGULADOR = {"GND": "1", "VI": "2", "VO": "3"}
+
+
+def _renumerar(x, mapa):
+    for y in x:
+        if isinstance(y, list) and y:
+            if y[0] == "pin":
+                nombre = str(next(z for z in y if isinstance(z, list) and z[0] == "name")[1])
+                next(z for z in y if isinstance(z, list) and z[0] == "number")[1] = Q(mapa[nombre])
+            else:
+                _renumerar(y, mapa)
 
 
 def write_libraries(out, symdir):
     out = Path(out)
     symbols = ["kicad_symbol_lib", ["version", 20241209], ["generator", Q("kicad_symbol_editor")]]
-    definitions = (
+    definitions = [("74xx", base, nombre, DIP14, f"https://www.ti.com/lit/ds/symlink/sn{nombre.lower()}.pdf",
+                    "Texas Instruments", desc, "DIP*W7.62mm*", f"SN{nombre}N") for nombre, (base, desc) in COMPUERTAS.items()]
+    definitions += [
         ("Display_Character", "LTS-6980HR", "5101AS", DISPLAY_FP,
          "https://www.xlitx.com/datasheet/5101AS.pdf", "XLITX Technology",
-         "Red 0.50 inch common-cathode display; pins 3,8 = cathodes", "5101AS"),
-        ("74xx", "74LS540", "SN74HCT540N", DRIVER_FP,
-         "https://www.ti.com/lit/ds/symlink/sn74hct540.pdf", "Texas Instruments",
-         "TTL-compatible octal inverting buffer; 5V; PDIP-20; source drive 6mA", "DIP?20*"),
-    )
-    for library, original, name, footprint, datasheet, maker, description, filters in definitions:
+         "Red 0.50 inch common-cathode display; pins 3,8 = cathodes", "5101AS", "5101AS"),
+        ("Regulator_Linear", "MC78L05_TO92", REGULADOR, TO92,
+         "https://ww1.microchip.com/downloads/en/DeviceDoc/22008E.pdf", "Microchip",
+         "LDO de 5 V y 250 mA, IQ de 2 uA, entrada hasta 13,2 V; TO-92: 1 GND, 2 VIN, 3 VOUT", "TO?92*", "MCP1702-5002E/TO"),
+    ]
+    for library, original, name, footprint, datasheet, maker, description, filters, mpn in definitions:
         source = parse((Path(symdir) / (library + ".kicad_sym")).read_text())[0]
         symbol = copy.deepcopy(next(s for s in source if isinstance(s, list) and s[:2] == ["symbol", original]))
         symbol[1] = Q(name)
+        if name == REGULADOR:
+            _renumerar(symbol, PINES_REGULADOR)
         updates = {"Reference": "DS" if name == "5101AS" else "U", "Value": name,
                    "Footprint": footprint, "Datasheet": datasheet, "Description": description,
                    "ki_fp_filters": filters}
@@ -38,13 +68,13 @@ def write_libraries(out, symdir):
                     item[1] = Q(str(item[1]).replace(original, name, 1))
                 elif item[0] == "property" and str(item[1]) in updates:
                     item[2] = Q(updates[str(item[1])])
-        for key, value in (("MPN", name), ("Manufacturer", maker)):
+        for key, value in (("MPN", mpn), ("Manufacturer", maker)):
             symbol.append(["property", Q(key), Q(value), ["at", 0, 0, 0], ["hide", "yes"],
                            ["effects", ["font", ["size", 1.27, 1.27]]]])
         symbols.append(symbol)
     (out / (LIB + ".kicad_sym")).write_text(dump(symbols) + "\n")
-    (out / "sym-lib-table").write_text('(sym_lib_table (version 7) (lib (name "Decodificador_7S") (type "KiCad") (uri "${KIPRJMOD}/Decodificador_7S.kicad_sym") (options "") (descr "Project display and TTL adapter")))\n')
-    (out / "fp-lib-table").write_text('(fp_lib_table (version 7) (lib (name "Decodificador_7S") (type "KiCad") (uri "${KIPRJMOD}/Decodificador_7S.pretty") (options "") (descr "XLITX 5101AS footprint")))\n')
+    (out / "sym-lib-table").write_text('(sym_lib_table (version 7) (lib (name "Decodificador_7S") (type "KiCad") (uri "${KIPRJMOD}/Decodificador_7S.kicad_sym") (options "") (descr "Compuertas 74HC, regulador y display")))\n')
+    (out / "fp-lib-table").write_text('(fp_lib_table (version 7) (lib (name "Decodificador_7S") (type "KiCad") (uri "${KIPRJMOD}/Decodificador_7S.pretty") (options "") (descr "Huellas del display y de J1")))\n')
 
     # Coordinates follow the old display footprint: rotate 90 degrees on the PCB
     # for a frontal view with pin 1 at bottom left, pin 5 at bottom right.

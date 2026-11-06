@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 """Genera el esquematico jerarquico KiCad 10 del decodificador de 7 segmentos.
 
-La logica se tomo compuerta por compuerta de multisim/Circuitos_Unidos.ms14.
-Los comentarios "Mxx" indican el componente original de Multisim.
+Parte de la logica de multisim/Circuitos_Unidos.ms14, corregida y reescrita en 74HC:
+terminos con NAND y salida de segmento con AND, activa en alto para el display de catodo comun.
+La equivalencia con Multisim la comprueba spice/validacion/verify_netlist.py.
 """
 import copy
 import json
 import os
+import textwrap
 import uuid
 
 from sexp import Q, dump, parse
-from display_5101as import CHANNELS, DISPLAY_FP, DRIVER_FP, write_libraries
+from bibliotecas import DISPLAY_FP, JACK_FP, LIB, REGULADOR, TO92, write_libraries
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(HERE)
@@ -18,7 +20,7 @@ PROJ = "Decodificador_7S"
 SYMDIR = "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/"
 NS = uuid.UUID("7d2f8c10-5b1a-4e7e-9a55-0c7f3a1b2e11")
 DATE = "2026-11-06"
-REV = "D"
+REV = "E"
 
 
 def uid(*k):
@@ -256,7 +258,7 @@ class Sheet:
 
     def gate(self, chip, unit, x, y, h=5.08):
         typ = CHIPS[chip]
-        return self.place(f"74xx:{typ}", chip, unit, x, y, value=typ, fp=FP_DIP,
+        return self.place(f"{LIB}:{typ}", chip, unit, x, y, value=typ, fp=FP_DIP,
                           ref_at=(x - 6.35, y - h - 1.27), val_at=(x + 0.635, y - h - 1.27),
                           ref_j="left", val_j="left")
 
@@ -266,8 +268,9 @@ class Sheet:
              ["uuid", Q(self.sheet_uuid)], ["paper", Q(self.paper)]]
         tb = ["title_block", ["title", Q(self.title)], ["date", Q(DATE)], ["rev", Q(REV)],
               ["company", Q("Tecnológico de Costa Rica - EL-3307 Diseño Lógico")]]
-        if self.comment:
-            tb.append(["comment", 1, Q(self.comment)])
+        # El cajetín no recorta el texto: se reparte en sus filas, y la fila 1 es la de abajo
+        for i, linea in enumerate(reversed(textwrap.wrap(self.comment or "", 80))):
+            tb.append(["comment", i + 1, Q(linea)])
         d.append(tb)
         ls = ["lib_symbols"]
         for lib_id, sym in sorted(self.libs.items()):
@@ -286,104 +289,66 @@ class Sheet:
 FP_DIP = "Package_DIP:DIP-14_W7.62mm"
 FP_R = "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
 FP_C = "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
-FP_CP = "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
+FP_D = "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal"
 
 # Asignacion de circuitos integrados (empaque por bloque funcional)
 CHIPS = {
-    "U1": "74LS32", "U2": "74LS32", "U3": "74LS32",                       # codificador 10-4
-    "U4": "74LS02", "U5": "74LS08", "U6": "74LS08", "U7": "74LS32",       # MUX
-    "U8": "74LS04",                                                        # inversores SEL y Qn
-    "U9": "74LS21", "U10": "74LS21", "U11": "74LS32",                     # segmento a (+ c)
-    "U12": "74LS21", "U13": "74LS11", "U14": "74LS32",                    # segmento b (+ c)
-    "U15": "74LS11", "U16": "74LS21", "U17": "74LS11", "U18": "74LS32",   # c, d, e
-    "U19": "74LS08", "U20": "74LS32",                                     # e, g
-    "U21": "74LS21", "U22": "74LS11", "U23": "74LS32",                    # f, g
-    "U24": "74LS21", "U25": "74LS11",                                     # g
+    "U1": "74HC32", "U2": "74HC32", "U3": "74HC32",                       # codificador 10-4
+    "U4": "74HC00", "U5": "74HC00", "U6": "74HC00",                       # MUX
+    "U7": "74HC04",                                                        # inversores de SEL y del bus
+    "U8": "74HC20", "U9": "74HC20", "U10": "74HC20", "U11": "74HC20",     # terminos del decodificador
+    "U12": "74HC20", "U13": "74HC20", "U14": "74HC20", "U15": "74HC10",
+    "U16": "74HC21", "U17": "74HC21", "U18": "74HC11",                    # salidas de segmento
 }
-POWER_UNIT = {"74LS32": 5, "74LS08": 5, "74LS02": 5, "74LS04": 7, "74LS11": 4, "74LS21": 3}
+POWER_UNIT = {"74HC32": 5, "74HC00": 5, "74HC04": 7, "74HC11": 4, "74HC10": 4, "74HC21": 3, "74HC20": 3}
 
 # Compuertas libres: cada una queda con entradas a nivel fijo y salida sin conectar
-SPARES = [("U3", 4), ("U18", 4), ("U23", 4), ("U19", 2), ("U19", 3), ("U19", 4),
-          ("U24", 2), ("U25", 2), ("U25", 3), ("U4", 3), ("U4", 4), ("U8", 6)]
+SPARES = [("U3", 4)]
 
 # Bus de salida del MUX: W es el bit más significativo. Índice = peso del bit.
 BUS = ["Z", "Y", "X", "W"]
 
-# Decodificador: (chip, unidad, entradas) en el orden de Multisim
+# Términos del decodificador: minimización exacta con términos compartidos, comprobada contra
+# multisim/MinTerms.txt. Cada uno es una NAND; la de 4 entradas con menos literales repite entradas.
+T = {
+    1: ("U8", 1, ["Z", "Y_N", "X_N", "W_N"]),
+    2: ("U8", 2, ["Z_N", "Y_N", "X", "W_N"]),
+    3: ("U9", 1, ["Z", "Y", "X_N", "W"]),
+    4: ("U9", 2, ["Z", "Y_N", "X", "W"]),
+    5: ("U10", 1, ["Z_N", "Y", "X"]),
+    6: ("U15", 1, ["Z", "Y", "W"]),
+    7: ("U10", 2, ["Z", "Y_N", "X", "W_N"]),    # U50 de Multisim, corregida: el original usaba X_N en vez de Y_N
+    8: ("U11", 1, ["Z_N", "Y_N", "X", "W"]),
+    9: ("U15", 2, ["Y", "X", "W"]),
+    10: ("U11", 2, ["Z_N", "Y", "X_N", "W_N"]),
+    11: ("U12", 1, ["Z", "Y_N", "X_N"]),
+    12: ("U15", 3, ["Z", "Y", "X"]),
+    13: ("U12", 2, ["Z_N", "Y", "X_N", "W"]),
+    14: ("U13", 1, ["Z", "W_N"]),
+    15: ("U13", 2, ["Z", "X_N", "W_N"]),
+    16: ("U14", 1, ["Z", "Y", "X", "W_N"]),
+    17: ("U14", 2, ["Y_N", "X_N", "W_N"]),
+}
+
+# Cada segmento: (letra, minitérminos donde se apaga, red de salida, términos, compuerta AND final)
 SEGMENTS = [
-    ("a", "m(1,4,11,13)", "SEG_A",
-     [("U9", 1, ["Z", "Y_N", "X_N", "W_N"]),    # M:U41
-      ("U9", 2, ["Z_N", "Y_N", "X", "W_N"]),    # M:U42
-      ("U10", 1, ["Z", "Y", "X_N", "W"]),       # M:U43
-      ("U10", 2, ["Z", "Y_N", "X", "W"])],      # M:U44
-     [("U11", 1), ("U11", 2), ("U11", 3)]),         # M:U40
-    ("b", "m(5,6,11,12,14,15)", "SEG_B",
-     [("U13", 3, ["Z_N", "Y", "X"]),             # M:U57
-      ("U12", 1, ["Z", "Y_N", "X", "W_N"]),     # M:U50 corregida (el original usaba X_N en vez de Y_N)
-      ("U13", 2, ["Z", "Y", "W"]),               # M:U56
-      ("U13", 1, ["Z_N", "X", "W"])],            # M:U55
-     [("U14", 1), ("U14", 2), ("U14", 3)]),         # M:U54
-    ("c", "m(2,12,14,15)", "SEG_C",
-     [("U12", 2, ["Z_N", "Y", "X_N", "W_N"]),   # M:U58
-      ("U15", 1, ["Z_N", "X", "W"]),             # M:U63
-      ("U15", 2, ["Y", "X", "W"])],              # M:U64
-     [("U11", 4), ("U14", 4)]),                     # M:U65
-    ("d", "m(1,4,7,9,10,15)", "SEG_D",
-     [("U15", 3, ["Z", "Y_N", "X_N"]),           # M:U73
-      ("U17", 1, ["Z", "Y", "X"]),               # M:U74
-      ("U16", 1, ["Z_N", "Y_N", "X", "W_N"]),   # M:U67
-      ("U16", 2, ["Z_N", "Y", "X_N", "W"])],    # M:U68
-     [("U18", 1), ("U18", 2), ("U18", 3)]),         # M:U72
-    ("e", "m(1,3,4,5,7,9)", "SEG_E",
-     [("U17", 2, ["Z", "Y_N", "X_N"]),           # M:U79
-      ("U19", 1, ["Z", "W_N"]),                   # M:U82
-      ("U17", 3, ["Y_N", "X", "W_N"])],          # M:U80
-     [("U20", 1), ("U20", 2)]),                     # M:U81
-    ("f", "m(1,2,3,7,13)", "SEG_F",
-     [("U21", 1, ["Z", "Y_N", "X", "W"]),       # M:U83
-      ("U22", 1, ["Z", "X_N", "W_N"]),           # M:U89
-      ("U22", 2, ["Y", "X_N", "W_N"]),           # M:U90
-      ("U22", 3, ["Z", "Y", "W_N"])],            # M:U91
-     [("U23", 1), ("U23", 2), ("U23", 3)]),         # M:U88
-    ("g", "m(0,1,7,12)", "SEG_G",
-     [("U25", 1, ["Y_N", "X_N", "W_N"]),         # M:U98
-      ("U21", 2, ["Z", "Y", "X", "W_N"]),       # M:U92
-      ("U24", 1, ["Z_N", "Y_N", "X", "W"])],    # M:U93
-     [("U20", 3), ("U20", 4)]),                     # M:U99
+    ("a", "m(1,4,11,13)", "SEG_A", [T[1], T[2], T[3], T[4]], ("U16", 1)),
+    ("b", "m(5,6,11,12,14,15)", "SEG_B", [T[5], T[6], T[7], T[8]], ("U16", 2)),
+    ("c", "m(2,12,14,15)", "SEG_C", [T[9], T[10], T[8]], ("U18", 1)),
+    ("d", "m(1,4,7,9,10,15)", "SEG_D", [T[11], T[12], T[2], T[13]], ("U17", 1)),
+    ("e", "m(1,3,4,5,7,9)", "SEG_E", [T[11], T[14], T[2]], ("U18", 2)),
+    ("f", "m(1,2,3,7,13)", "SEG_F", [T[15], T[10], T[16], T[4]], ("U17", 2)),
+    ("g", "m(0,1,7,12)", "SEG_G", [T[17], T[16], T[8]], ("U18", 3)),
 ]
 
 
-def or_tree(s, outs, ors, x1, x2, out_name, out_shape="output", hier=True, ypad=None):
-    """Dibuja el arbol de OR de 2 entradas equivalente a la OR3/OR4 de Multisim."""
-    xm1 = x1 - 7.62 - 3.81
-    xm2 = x2 - 7.62 - 3.81
-    y1 = g((outs[0][1] + outs[1][1]) / 2)
-    g1 = s.gate(ors[0][0], ors[0][1], x1, y1)
-    i1 = g1.inputs()
-    s.route(outs[0], i1[0], xm1)
-    s.route(outs[1], i1[1], xm1)
-    if len(outs) == 4:
-        y2 = g((outs[2][1] + outs[3][1]) / 2)
-        g2 = s.gate(ors[1][0], ors[1][1], x1, y2)
-        i2 = g2.inputs()
-        s.route(outs[2], i2[0], xm1)
-        s.route(outs[3], i2[1], xm1)
-        y3 = g((y1 + y2) / 2)
-        g3 = s.gate(ors[2][0], ors[2][1], x2, y3)
-        i3 = g3.inputs()
-        s.route(g1.output(), i3[0], xm2)
-        s.route(g2.output(), i3[1], xm2)
-        last = g3
-    else:
-        y3 = g((y1 + outs[2][1]) / 2)
-        g3 = s.gate(ors[1][0], ors[1][1], x2, y3)
-        i3 = g3.inputs()
-        s.route(g1.output(), i3[0], xm2)
-        s.route(outs[2], i3[1], xm2)
-        last = g3
-    if hier:
-        s.stub_hlabel(last.output(), out_name, out_shape, left=False)
-    return last
+def termino_red(chip, unit):
+    n = next(k for k, v in T.items() if v[0] == chip and v[1] == unit)
+    return f"T{n}"
+
+
+def literal_txt(x):
+    return "~{" + x[0] + "}" if x.endswith("_N") else x
 
 
 # ===================================================================== HOJA 2
@@ -393,7 +358,7 @@ S_ENC, S_MUX, S_DEC, S_DSP, S_PWR = (uid("sheet", n) for n in ("enc", "mux", "de
 def sheet_entradas():
     s = Sheet("entradas_codificador.kicad_sch", "Entradas", "A3",
               "Entradas y codificador 10 a 4", 2, S_ENC,
-              "Interruptores con pull-down de 470 Ω: una entrada LS flotante se lee como 1")
+              "Pull-down de 4,7 kΩ: una entrada CMOS no puede flotar y su flanco de bajada debe durar menos de 500 ns")
 
     # --- SW1 entrada decimal
     s.text("Entrada decimal D0-D9 (solo un interruptor activo a la vez)", 22.86, 25.4, 1.8, True)
@@ -418,7 +383,7 @@ def sheet_entradas():
     gnd_xs = []
     for n in range(10):
         rx = rx0 + n * 7.62
-        r = s.place("Device:R", f"R{n + 1}", 1, rx, ry, value="470", fp=FP_R,
+        r = s.place("Device:R", f"R{n + 1}", 1, rx, ry, value="4.7k", fp=FP_R,
                     ref_at=(rx + 1.27, ry - 1.27), val_at=(rx + 1.27, ry + 1.27), ref_j="left", val_j="left")
         px, py = r.pin(1)
         s.wire(px, py, px, py - 2.54)
@@ -432,32 +397,34 @@ def sheet_entradas():
     s.junction(gnd_xs[0], gy)
     s.power("GND", gnd_xs[0], gy + 2.54)
 
-    # --- SW2 entrada binaria
-    s.text("Entrada binaria BIN3-BIN0", 22.86, 78.74, 1.8, True)
-    x2, y2 = g(45.72), g(96.52)
-    sw2 = s.place("Switch:SW_DIP_x04", "SW2", 1, x2, y2, value="SW_DIP_x04",
-                  fp="Button_Switch_THT:SW_DIP_SPSTx04_Slide_9.78x12.34mm_W7.62mm_P2.54mm",
-                  ref_at=(x2 - 2.54, y2 - 8.89), val_at=(x2 - 5.08, y2 + 7.62), ref_j="left", val_j="left")
+    # --- SW2: entrada binaria y selector
+    s.text("Entrada binaria BIN3-BIN0 y selector SEL", 22.86, 78.74, 1.8, True)
+    s.text("SEL = 1 (ON): decimal, punto encendido    SEL = 0 (OFF): binaria", 22.86, 82.55, 1.27)
+    x2, y2 = g(45.72), g(101.6)
+    sw2 = s.place("Switch:SW_DIP_x05", "SW2", 1, x2, y2, value="SW_DIP_x05",
+                  fp="Button_Switch_THT:SW_DIP_SPSTx05_Slide_9.78x14.88mm_W7.62mm_P2.54mm",
+                  ref_at=(x2 - 2.54, y2 - 10.16), val_at=(x2 - 5.08, y2 + 8.89), ref_j="left", val_j="left")
     busx2 = x2 - 7.62 - 2.54
     ys = []
-    for n in range(1, 5):
+    for n in range(1, 6):
         px, py = sw2.pin(n)
         s.wire(px, py, busx2, py)
         ys.append(py)
     s.bus_v(busx2, ys, tie_y=ys[0] - 5.08)
     s.power("+5V", busx2, ys[0] - 5.08)
     for n in range(4):
-        pin = sw2.pin(8 - n)
-        s.stub_hlabel(pin, f"BIN{n}", "output", 5.08, left=False)
-    rx0b, ryb = g(83.82), g(91.44)
+        s.stub_hlabel(sw2.pin(10 - n), f"BIN{n}", "output", 5.08, left=False)
+    s.stub_hlabel(sw2.pin(6), "SEL", "output", 5.08, left=False)
+    rx0b, ryb = g(83.82), g(96.52)
     gnd_xs = []
-    for n in range(4):
+    for n in range(5):
         rx = rx0b + n * 7.62
-        r = s.place("Device:R", f"R{n + 11}", 1, rx, ryb, value="470", fp=FP_R,
+        ref, red = (f"R{n + 11}", f"BIN{n}") if n < 4 else ("R23", "SEL")
+        r = s.place("Device:R", ref, 1, rx, ryb, value="4.7k", fp=FP_R,
                     ref_at=(rx + 1.27, ryb - 1.27), val_at=(rx + 1.27, ryb + 1.27), ref_j="left", val_j="left")
         px, py = r.pin(1)
         s.wire(px, py, px, py - 2.54)
-        s.label(f"BIN{n}", px, py - 2.54, 90)
+        s.label(red, px, py - 2.54, 90)
         gx, gy = r.pin(2)
         s.wire(gx, gy, gx, gy + 2.54)
         gnd_xs.append(gx)
@@ -466,29 +433,6 @@ def sheet_entradas():
     s.wire(gnd_xs[0], gy, gnd_xs[0], gy + 2.54)
     s.junction(gnd_xs[0], gy)
     s.power("GND", gnd_xs[0], gy + 2.54)
-
-    # --- SW3 selector
-    s.text("Selector de entrada", 22.86, 119.38, 1.8, True)
-    s.text("SEL = 1 (ON): decimal, punto encendido    SEL = 0 (OFF): binaria", 22.86, 123.19, 1.27)
-    x3, y3 = g(45.72), g(135.89)
-    sw3 = s.place("Switch:SW_DIP_x01", "SW3", 1, x3, y3, value="SW_DIP_x01",
-                  fp="Button_Switch_THT:SW_DIP_SPSTx01_Slide_9.78x4.72mm_W7.62mm_P2.54mm",
-                  ref_at=(x3 - 2.54, y3 - 3.81), val_at=(x3 - 5.08, y3 + 3.81), ref_j="left", val_j="left")
-    a = sw3.pin(1)
-    busx3 = x3 - 7.62 - 2.54
-    s.wire(a[0], a[1], busx3, a[1])
-    s.wire(busx3, a[1], busx3, a[1] - 5.08)
-    s.power("+5V", busx3, a[1] - 5.08)
-    s.stub_hlabel(sw3.pin(2), "SEL", "output", 5.08, left=False)
-    rx3, ry3 = g(83.82), g(133.35)
-    r = s.place("Device:R", "R23", 1, rx3, ry3, value="470", fp=FP_R,
-                ref_at=(rx3 + 1.27, ry3 - 1.27), val_at=(rx3 + 1.27, ry3 + 1.27), ref_j="left", val_j="left")
-    px, py = r.pin(1)
-    s.wire(px, py, px, py - 2.54)
-    s.label("SEL", px, py - 2.54, 90)
-    gx, gy = r.pin(2)
-    s.wire(gx, gy, gx, gy + 2.54)
-    s.power("GND", gx, gy + 2.54)
 
     # --- Codificador
     s.text("Codificador decimal a binario (solo compuertas OR de 2 entradas)", 185.42, 25.4, 1.8, True)
@@ -539,51 +483,37 @@ def sheet_entradas():
 # ===================================================================== HOJA 3
 def sheet_mux():
     s = Sheet("mux.kicad_sch", "MUX", "A3", "Multiplexor 2 a 1 de 4 bits", 3, S_MUX,
-              "La entrada de habilitación de las NOR va a GND: en Circuitos_Unidos.ms14 quedó flotando, y en TTL flotante = 1")
+              "Forma NAND-NAND: salida = SEL * ENCn + ~SEL * BINn. La habilitación del original se eliminó: en la PCB siempre estaba activa")
 
     s.text("Selección de entrada", 40.64, 30.48, 1.8, True)
-    # Inversor de SEL (M:U11)
     x, y = g(66.04), g(45.72)
-    inv = s.gate("U8", 1, x, y)
+    inv = s.gate("U7", 1, x, y)
     s.stub_hlabel(inv.inputs()[0], "SEL", "input", 5.08)
     ox, oy = inv.output()
     s.wire(ox, oy, ox + 5.08, oy)
     s.junction(ox + 5.08, oy)
     s.wire(ox + 5.08, oy, ox + 10.16, oy)
-    s.hlabel("SEL_N", "output", ox + 10.16, oy, 0)
-    s.wire(ox + 5.08, oy, ox + 5.08, oy + 7.62)
-    s.label("SEL_N", ox + 5.08, oy + 7.62, 270)
-
+    s.label("SEL_N", ox + 10.16, oy, 0)
+    # SEL con búfer: maneja el punto decimal y el MUX, y el pull-down de SEL carga un solo inversor
     x2 = g(120.65)
-    # NOR(SEL_N, 0) = SEL  -> habilita decimal (M:U1)
-    n1 = s.gate("U4", 1, x2, g(45.72))
-    i = n1.inputs()
-    s.stub_label(i[0], "SEL_N", 5.08)
-    s.wire(i[1][0], i[1][1], i[1][0] - 2.54, i[1][1])
-    s.power("GND", i[1][0] - 2.54, i[1][1])
-    s.stub_label(n1.output(), "SEL_ENC", left=False)
-    # NOR(SEL, 0) = /SEL -> habilita binaria (M:U2)
-    n2 = s.gate("U4", 2, x2, g(66.04))
-    i = n2.inputs()
-    s.stub_label(i[0], "SEL", 5.08)
-    s.wire(i[1][0], i[1][1], i[1][0] - 2.54, i[1][1])
-    s.power("GND", i[1][0] - 2.54, i[1][1])
-    s.stub_label(n2.output(), "SEL_BIN", left=False)
+    dp = s.gate("U7", 6, x2, y)
+    s.wire(*dp.inputs()[0], ox + 5.08, oy)
+    s.stub_hlabel(dp.output(), "SEG_DP", "output", 5.08, left=False)
 
-    s.text("MUX por bit: salida = SEL_ENC * ENCn + SEL_BIN * BINn. Salidas: W (bit 3), X, Y, Z (bit 0)", 40.64, 83.82, 1.8, True)
+    s.text("MUX por bit. Salidas: W (bit 3), X, Y, Z (bit 0)", 40.64, 66.04, 1.8, True)
     xa, xo = g(101.6), g(146.05)
     xm = xo - 7.62 - 3.81
-    slices = [("U5", 1, "U5", 2, "U7", 1, 0), ("U5", 3, "U5", 4, "U7", 2, 1),
-              ("U6", 1, "U6", 2, "U7", 3, 2), ("U6", 3, "U6", 4, "U7", 4, 3)]
-    y0 = g(99.06)
+    slices = [("U4", 1, "U4", 2, "U4", 3, 0), ("U4", 4, "U5", 1, "U5", 2, 1),
+              ("U5", 3, "U5", 4, "U6", 1, 2), ("U6", 2, "U6", 3, "U6", 4, 3)]
+    y0 = g(78.74)
     for k, (c1, u1, c2, u2, c3, u3, b) in enumerate(slices):
-        ya = y0 + k * 44.45 + 0
+        ya = y0 + k * 44.45
         a1 = s.gate(c1, u1, xa, g(ya))
         a2 = s.gate(c2, u2, xa, g(ya + 17.78))
         i1, i2 = a1.inputs(), a2.inputs()
-        s.stub_label(i1[0], "SEL_ENC")
+        s.stub_label(i1[0], "SEG_DP")
         s.stub_hlabel(i1[1], f"ENC{b}", "input", 2.54)
-        s.stub_label(i2[0], "SEL_BIN")
+        s.stub_label(i2[0], "SEL_N")
         s.stub_hlabel(i2[1], f"BIN{b}", "input", 2.54)
         o = s.gate(c3, u3, xo, g(ya + 8.89))
         io = o.inputs()
@@ -595,61 +525,57 @@ def sheet_mux():
 
 # ===================================================================== HOJA 4
 def sheet_decod():
-    s = Sheet("decodificador.kicad_sch", "Decodificador", "A2", "Decodificador hexadecimal a 7 segmentos (ánodo común)", 4, S_DEC,
-              "Salida activa en bajo: la suma de minitérminos indica cuando el segmento se APAGA")
+    s = Sheet("decodificador.kicad_sch", "Decodificador", "A3", "Decodificador a 7 segmentos (cátodo común)", 4, S_DEC,
+              "Cada término es una NAND y cada salida una AND: la salida, activa en alto, enciende el segmento")
 
-    s.text("Inversores del bus WXYZ", 38.1, 30.48, 1.8, True)
-    for n, (unit, y) in enumerate(zip((2, 3, 4, 5), (40.64, 52.07, 63.5, 74.93))):  # M:U48,U47,U46,U45
-        gt = s.gate("U8", unit, g(58.42), g(y))
+    s.text("Inversores del bus WXYZ", 25.4, 30.48, 1.8, True)
+    for n, (unit, y) in enumerate(zip((2, 3, 4, 5), (40.64, 52.07, 63.5, 74.93))):
+        gt = s.gate("U7", unit, g(45.72), g(y))
         s.stub_hlabel(gt.inputs()[0], BUS[n], "input", 5.08)
         s.stub_label(gt.output(), f"{BUS[n]}_N", left=False)
 
-    s.text("Corrección respecto a Circuitos_Unidos.ms14:", 38.1, 88.9, 1.27, True)
-    s.text("la compuerta U50 de Multisim (aquí U12A, segmento b) tenia X_N en lugar de Y_N,", 38.1, 92.71, 1.27)
-    s.text("por lo que el 5 se veía como 9. Aquí ya está corregida, igual que en Perez_Arreglado.ms14.", 38.1, 96.52, 1.27)
+    s.text("Corrección respecto a Circuitos_Unidos.ms14:", 25.4, 88.9, 1.27, True)
+    s.text("la compuerta U50 de Multisim (aquí T7, segmento b)", 25.4, 92.71, 1.27)
+    s.text("tenía X_N en lugar de Y_N: el 5 se veía como 9.", 25.4, 96.52, 1.27)
+    s.text("Los términos que usan dos segmentos se comparten.", 25.4, 100.33, 1.27)
 
-    # columnas de bloques
-    cols = [(g(53.34), g(109.22)), (g(53.34), g(218.44)), (g(218.44), g(30.48)), (g(218.44), g(118.11)),
-            (g(218.44), g(218.44)), (g(391.16), g(30.48)), (g(391.16), g(137.16))]
-    for (seg, mt, out, terms, ors), (x0, ytop) in zip(SEGMENTS, cols):
-        s.text(f"Segmento {seg}: se apaga en {mt}", x0 - 15.24, ytop, 1.8, True)
-        y = ytop + 8.89
-        outs = []
-        for chip, unit, inputs in terms:
-            h = 6.35 if len(inputs) == 4 else 5.08
-            pitch = 16.51 if len(inputs) == 4 else 13.97
-            y = g(y)
-            gt = s.gate(chip, unit, x0, y + (h - 5.08), h)
-            for pin, lab in zip(gt.inputs(), inputs):
-                s.stub_label(pin, lab)
-            outs.append(gt.output())
-            y += pitch
-        or_tree(s, outs, ors, g(x0 + 45.72), g(x0 + 83.82), out)
+    # Términos: columnas de NAND. Las de 4 entradas con menos literales repiten entradas.
+    s.text("Términos: Tn = NOT(producto)", g(83.82), 30.48, 1.8, True)
+    columnas = [g(109.22), g(186.69), g(264.16)]
+    y0, paso = g(43.18), g(36.83)
+    for n, (chip, unit, lits) in sorted(T.items()):
+        i = n - 1
+        x, y = columnas[i // 6], g(y0 + (i % 6) * paso)
+        tipo = CHIPS[chip]
+        entradas = 4 if tipo == "74HC20" else 3
+        h = 6.35 if entradas == 4 else 5.08
+        gt = s.gate(chip, unit, x, y + (h - 5.08), h)
+        pins = gt.inputs()
+        conexion = list(lits) + [lits[-1]] * (len(pins) - len(lits))
+        for pin, lab in zip(pins, conexion):
+            s.stub_label(pin, lab)
+        s.stub_label(gt.output(), f"T{n}", left=False)
+        s.text(f"T{n}: NOT(" + " ".join(literal_txt(x_) for x_ in lits) + ")", x - 8.89, y + h + 6.35, 1.27)
+
+    # Salidas
+    s.text("Salidas: AND de los términos", g(342.9), 30.48, 1.8, True)
+    x, ytop = g(360.68), g(43.18)
+    for k, (seg, mt, out, terminos, (chip, unit)) in enumerate(SEGMENTS):
+        y = g(ytop + k * 30.48)
+        n = len(terminos)
+        h = 6.35 if n == 4 else 5.08
+        gt = s.gate(chip, unit, x, y + (h - 5.08), h)
+        for pin, term in zip(gt.inputs(), terminos):
+            s.stub_label(pin, termino_red(term[0], term[1]))
+        s.stub_hlabel(gt.output(), out, "output", left=False)
+        s.text(f"Segmento {seg}: se apaga en {mt}", x - 15.24, y + h + 5.08, 1.27)
     s.save()
 
 
 # ===================================================================== HOJA 5
 def sheet_display():
-    s = Sheet("display.kicad_sch", "Display", "A4", "Display 5101AS de cátodo común con adaptador TTL", 5, S_DSP,
-              "U26 SN74HCT540N invierte A-G y DP; R15-R22 = 1 kΩ, aproximadamente 3 mA por LED")
-    ux, uy = g(68.58), g(76.2)
-    u = s.place("Decodificador_7S:SN74HCT540N", "U26", 1, ux, uy, fp=DRIVER_FP,
-                ref_at=(ux - 7.62, uy - 20.32), val_at=(ux - 7.62, uy + 20.32), ref_j="left", val_j="left")
-    for seg, inp, out, dpin in CHANNELS:
-        net = "SEL_N" if seg == "DP" else "SEG_" + seg
-        s.stub_hlabel(u.pin(inp), net, "input", 7.62)
-        s.stub_label(u.pin(out), "LED_" + seg, 7.62, left=False)
-    s.wire(*u.pin(1), *u.pin(19))
-    for pin in (19, 10):
-        px, py = u.pin(pin)
-        s.wire(px, py, px, py + 3.81)
-        s.power("GND", px, py + 3.81)
-    px, py = u.pin(20)
-    s.wire(px, py, px, py - 3.81)
-    s.power("+5V", px, py - 3.81)
-    c = s.place("Device:C", "C28", 1, g(110.49), g(44.45), value="100nF", fp=FP_C)
-    s.power("+5V", *c.pin(1))
-    s.power("GND", *c.pin(2))
+    s = Sheet("display.kicad_sch", "Display", "A4", "Display 5101AS de cátodo común", 5, S_DSP,
+              "Cada compuerta 74HC entrega unos 3 mA por una resistencia de 1 kΩ; la hoja de datos admite 4 mA")
     x, y = g(190.5), g(90.17)
     d = s.place("Decodificador_7S:5101AS", "DS1", 1, x, y,
                 fp=DISPLAY_FP,
@@ -666,14 +592,14 @@ def sheet_display():
         lo, hi = (a, b) if a[0] < b[0] else (b, a)
         xm = g(px - 3.81 - (3 - abs(k - 3)) * 2.54)   # el más externo llega más cerca del display: no hay cruces
         s.path_wire(hi, (xm, hi[1]), (xm, py), (px, py))
-        s.stub_label(lo, net.replace("SEG_", "LED_"), 5.08)
+        s.stub_hlabel(lo, net, "input", 5.08)
     px, py = d.pin(5)
     r = s.place("Device:R", "R22", 1, g(px + 12.7), py, rot=90, value="1k", fp=FP_R,
                 ref_at=(g(px + 12.7) - 3.81, py - 2.54), val_at=(g(px + 12.7) + 1.27, py - 2.54), ref_j="left", val_j="left", sym_ang=90)
     a, b = r.pin(1), r.pin(2)
     lo, hi = (a, b) if a[0] < b[0] else (b, a)
     s.wire(px, py, lo[0], lo[1])
-    s.stub_label(hi, "LED_DP", 5.08, left=False)
+    s.stub_hlabel(hi, "SEG_DP", "input", 5.08, left=False)
     c3, c8 = d.pin(3), d.pin(8)
     bx = g(max(c3[0], c8[0]) + 5.08)
     s.wire(c3[0], c3[1], bx, c3[1])
@@ -683,55 +609,60 @@ def sheet_display():
     s.wire(bx, yy[0], bx, yy[1])
     s.junction(bx, yy[0])
     s.power("GND", bx, yy[0] - 5.08)
-    s.text("U26: entradas compatibles con TTL; no sustituir por 74HC540 ni 74LS540.", 38.1, 142.24, 1.27)
-    s.text("5101AS: cátodos 3 y 8 a GND. SEL_N = 0 produce LED_DP = 1 y enciende el punto.", 38.1, 147.32, 1.27)
-    s.text("R15-R22: 1 kΩ, 5 %, 1/4 W. C28: 100 nF junto a U26 (20 = +5 V, 10 = GND).", 38.1, 152.4, 1.27)
+    s.text("5101AS: cátodos 3 y 8 a GND. Un nivel alto en SEG_x enciende el segmento.", 38.1, 147.32, 1.27)
+    s.text("R15-R22: 1 kΩ, 1/4 W.", 38.1, 152.4, 1.27)
     s.save()
 
 
 # ===================================================================== HOJA 6
 def sheet_alim():
     s = Sheet("alimentacion.kicad_sch", "Alimentacion", "A3", "Alimentación, desacople y compuertas libres", 6, S_PWR,
-              "Batería de 9 V por J1, regulador LM2940 a 5 V. Un capacitor de 100 nF por integrado.")
+              "Batería de 9 V por J1, D1 contra inversión de polaridad y regulador MCP1702 a 5 V. Un capacitor de 100 nF por integrado.")
 
     s.text("Entrada de batería y regulador de 5 V", 25.4, 30.48, 1.8, True)
-    s.text("Batería de 9 V o fuente de 7 a 12 V, centro positivo", 25.4, 34.29, 1.27)
-    s.text("LM2940: COUT de 22 uF o más, ESR de 0,1 a 1 ohm", 25.4, 38.1, 1.27)
+    s.text("Batería de 9 V o fuente de 6 a 12 V, centro positivo", 25.4, 34.29, 1.27)
+    s.text("MCP1702: entrada hasta 13,2 V; CIN y COUT de 1 uF X7R", 25.4, 38.1, 1.27)
     ysup, ygnd = g(48.26), g(60.96)
-    x, y = g(30.48), g(50.8)
+    x, y = g(25.4), g(50.8)
     j = s.place("Connector:Barrel_Jack_Switch", "J1", 1, x, y, value="PJ-202A 5.5x2.1mm",
-                fp="Decodificador_7S:BarrelJack_Horizontal",
+                fp=JACK_FP,
                 ref_at=(x - 7.62, y - 6.35), val_at=(x - 7.62, y + 6.35), ref_j="left", val_j="left")
-    vr = s.place("Regulator_Linear:LM7805_TO220", "VR1", 1, g(66.04), ysup, value="LM2940CT-5.0",
-                 fp="Package_TO_SOT_THT:TO-220-3_Vertical",
-                 ref_at=(g(66.04) - 2.54, ysup - 5.08), val_at=(g(66.04) - 2.54, ysup - 2.54 - 0.0), ref_j="left", val_j="left", hide_val=False)
     p1, p2, p3 = j.pin(1), j.pin(2), j.pin(3)
     s.noconn(p3[0], p3[1])
-    xflag, xc27, xc26, xpw, xg = g(45.72), g(50.8), g(81.28), g(88.9), g(43.18)
-    vi, vo, vg = vr.pin(1), vr.pin(3), vr.pin(2)
-    # VIN: jack -> capacitor de entrada -> regulador
-    for a, b in ((p1[0], xflag), (xflag, xc27), (xc27, vi[0])):
+    # D1 en serie: si la batería entra invertida, el diodo bloquea
+    xd = g(40.64)
+    dio = s.place("Device:D_Schottky", "D1", 1, xd, ysup, rot=180, value="1N5817", fp=FP_D,
+                  ref_at=(xd, ysup - 3.81), val_at=(xd, ysup + 3.81))
+    da, dk = dio.pin(2), dio.pin(1)
+    s.wire(p1[0], ysup, da[0], ysup)
+    s.label("VBAT", g(34.29), ysup, 0)
+    vr_x = g(68.58)
+    vr = s.place(f"{LIB}:{REGULADOR}", "VR1", 1, vr_x, ysup, value="MCP1702-5002E/TO", fp=TO92,
+                 ref_at=(vr_x - 2.54, ysup - 5.08), val_at=(vr_x - 6.35, ysup - 7.62), ref_j="left", val_j="left")
+    vi, vo, vg = vr.pin(2), vr.pin(3), vr.pin(1)
+    xflag, xvin, xcin, xcout, xpw, xg = g(48.26), g(50.8), g(55.88), g(83.82), g(91.44), g(35.56)
+    for a, b in ((dk[0], xflag), (xflag, xcin), (xcin, vi[0])):
         s.wire(a, ysup, b, ysup)
     s.junction(xflag, ysup)
-    s.junction(xc27, ysup)
-    s.label("VIN", g(39.37), ysup, 0)
+    s.junction(xcin, ysup)
+    s.label("VIN", xvin, ysup, 0)
     s.flag(xflag, ysup)
-    c = s.place("Device:C", "C27", 1, xc27, ysup + 3.81, value="470nF", fp=FP_C,
-                ref_at=(xc27 + 2.54, ysup + 2.54), val_at=(xc27 + 2.54, ysup + 5.08), ref_j="left", val_j="left")
+    cin = s.place("Device:C", "C20", 1, xcin, ysup + 3.81, value="1uF", fp=FP_C,
+                  ref_at=(xcin + 2.54, ysup + 2.54), val_at=(xcin + 2.54, ysup + 5.08), ref_j="left", val_j="left")
     # Salida: regulador -> capacitor -> +5V
-    s.wire(vo[0], ysup, xc26, ysup)
-    s.wire(xc26, ysup, xpw, ysup)
-    s.junction(xc26, ysup)
+    s.wire(vo[0], ysup, xcout, ysup)
+    s.wire(xcout, ysup, xpw, ysup)
+    s.junction(xcout, ysup)
     s.power("+5V", xpw, ysup)
-    c2 = s.place("Device:C_Polarized", "C26", 1, xc26, ysup + 3.81, value="100uF 16V", fp=FP_CP,
-                 ref_at=(xc26 + 2.54, ysup + 2.54), val_at=(xc26 + 2.54, ysup + 5.08), ref_j="left", val_j="left")
+    cout = s.place("Device:C", "C19", 1, xcout, ysup + 3.81, value="1uF", fp=FP_C,
+                   ref_at=(xcout + 2.54, ysup + 2.54), val_at=(xcout + 2.54, ysup + 5.08), ref_j="left", val_j="left")
     # Retorno
     s.path_wire(p2, (xg, p2[1]), (xg, ygnd))
-    s.wire(c.pin(2)[0], c.pin(2)[1], xc27, ygnd)
+    s.wire(cin.pin(2)[0], cin.pin(2)[1], xcin, ygnd)
     s.wire(vg[0], vg[1], vg[0], ygnd)
-    s.wire(c2.pin(2)[0], c2.pin(2)[1], xc26, ygnd)
-    xflag2 = g(58.42)
-    s.bus_h(ygnd, [xg, xc27, xflag2, vg[0], xc26])
+    s.wire(cout.pin(2)[0], cout.pin(2)[1], xcout, ygnd)
+    xflag2 = g(60.96)
+    s.bus_h(ygnd, [xg, xcin, xflag2, vg[0], xcout])
     s.power("GND", vg[0], ygnd)
     s.flag(xflag2, ygnd)
 
@@ -752,7 +683,7 @@ def sheet_alim():
         col, row = k % 10, k // 10
         ux, uy = x0 + col * dx, y0 + row * dy
         typ = CHIPS[chip]
-        u = s.place(f"74xx:{typ}", chip, POWER_UNIT[typ], ux, uy, value=typ, fp=FP_DIP,
+        u = s.place(f"{LIB}:{typ}", chip, POWER_UNIT[typ], ux, uy, value=typ, fp=FP_DIP,
                     ref_at=(ux + 1.27, uy - 1.27), val_at=(ux + 1.27, uy + 1.27), ref_j="left", val_j="left")
         vcc, gnd = u.pin(14), u.pin(7)
         ctop, cbot = vcc[1] - 2.54, gnd[1] + 2.54
@@ -777,7 +708,7 @@ def sheet_alim():
         gx, gy = g(116.84 + col * 45.72), g(y_sp + row * 22.86)
         gt = s.gate(chip, unit, gx, gy)
         typ = CHIPS[chip]
-        low = typ in ("74LS02", "74LS04")   # NOR/NOT con entradas en bajo dejan la salida en alto
+        low = typ == "74HC04"   # NOT con entrada en bajo deja la salida en alto
         ins = gt.inputs()
         tx = ins[0][0] - 2.54
         for ix, iy in ins:
@@ -798,8 +729,8 @@ def sheet_alim():
 
 # ===================================================================== RAIZ
 def sheet_root():
-    s = Sheet(PROJ + ".kicad_sch", "Root", "A3", "Decodificador hexadecimal de 7 segmentos con compuertas 74LS", 1, ROOT_UUID,
-              "Réplica de multisim/Circuitos_Unidos.ms14 para PCB con integrados DIP")
+    s = Sheet(PROJ + ".kicad_sch", "Root", "A3", "Decodificador hexadecimal a 7 segmentos en 74HC", 1, ROOT_UUID,
+              "Parte de multisim/Circuitos_Unidos.ms14, corregido y reescrito en 74HC, para PCB con integrados DIP")
     extra = []
 
     def block(name, file, sid, page, x, y, w, h, left, right):
@@ -834,9 +765,9 @@ def sheet_root():
     w = g(53.34)
     top = y0 - step
     block("Entradas", "entradas_codificador.kicad_sch", S_ENC, 2, bx[0], top, w, g(11 * step), [], [(n, ye[n]) for n in enc])
-    block("MUX", "mux.kicad_sch", S_MUX, 3, bx[1], top, w, g(11 * step), [(n, ye[n]) for n in enc], [(n, yq[n]) for n in q] + [("SEL_N", ysel)])
+    block("MUX", "mux.kicad_sch", S_MUX, 3, bx[1], top, w, g(11 * step), [(n, ye[n]) for n in enc], [(n, yq[n]) for n in q] + [("SEG_DP", ysel)])
     block("Decodificador", "decodificador.kicad_sch", S_DEC, 4, bx[2], top, w, g(8 * step), [(n, yq[n]) for n in q], [(n, ys[n]) for n in seg])
-    block("Display", "display.kicad_sch", S_DSP, 5, bx[3], top, w, g(11 * step), [(n, ys[n]) for n in seg] + [("SEL_N", ysel)], [])
+    block("Display", "display.kicad_sch", S_DSP, 5, bx[3], top, w, g(11 * step), [(n, ys[n]) for n in seg] + [("SEG_DP", ysel)], [])
     block("Alimentacion", "alimentacion.kicad_sch", S_PWR, 6, bx[3], g(142.24), w, g(25.4), [], [])
     for n in enc:
         s.wire(bx[0] + w, ye[n], bx[1], ye[n])
@@ -845,12 +776,12 @@ def sheet_root():
     for n in seg:
         s.wire(bx[2] + w, ys[n], bx[3], ys[n])
     s.wire(bx[1] + w, ysel, bx[3], ysel)
-    s.label("SEL_N", bx[1] + w + 3.81, ysel, 0)
+    s.label("SEG_DP", bx[1] + w + 3.81, ysel, 0)
     s.text("Funcionamiento", 38.1, g(142.24), 1.8, True)
     for i, t in enumerate(["SEL = 0: muestra BIN3..BIN0 (0 a F). El bus de salida del MUX es WXYZ, con W como bit mayor.",
                            "SEL = 1: muestra el valor de D0..D9 y enciende el punto.",
-                           "Familia: 74LS en DIP-14, a 5 V desde una batería de 9 V con regulador LM2940.",
-                           "Display: XLITX 5101AS, cátodo común de 0,50 pulgadas; adaptador SN74HCT540N en DIP-20."]):
+                           "Familia: 74HC en DIP-14, a 5 V desde una batería de 9 V con regulador MCP1702.",
+                           "Display: XLITX 5101AS, cátodo común de 0,50 pulgadas, manejado directamente por las compuertas."]):
         s.text(t, 38.1, g(147.32) + i * 3.81)
     root_extra = extra + [["sheet_instances", ["path", Q("/"), ["page", Q("1")]]]]
     s.save(root_extra)

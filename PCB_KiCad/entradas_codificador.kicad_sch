@@ -7,12 +7,13 @@
 	(title_block
 		(title "Entradas y codificador 10 a 4")
 		(date "2026-11-06")
-		(rev "D")
+		(rev "E")
 		(company "Tecnológico de Costa Rica - EL-3307 Diseño Lógico")
-		(comment 1 "Interruptores con pull-down de 470 Ω: una entrada LS flotante se lee como 1")
+		(comment 1 "durar menos de 500 ns")
+		(comment 2 "Pull-down de 4,7 kΩ: una entrada CMOS no puede flotar y su flanco de bajada debe")
 	)
 	(lib_symbols
-		(symbol "74xx:74LS32"
+		(symbol "Decodificador_7S:74HC32"
 			(body_styles demorgan)
 			(pin_names
 				(offset 1.016)
@@ -32,7 +33,7 @@
 					)
 				)
 			)
-			(property "Value" "74LS32"
+			(property "Value" "74HC32"
 				(at 0 -1.27 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -42,7 +43,7 @@
 					)
 				)
 			)
-			(property "Footprint" ""
+			(property "Footprint" "Package_DIP:DIP-14_W7.62mm"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -53,7 +54,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "http://www.ti.com/lit/gpn/sn74LS32"
+			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74hc32.pdf"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -64,7 +65,7 @@
 					)
 				)
 			)
-			(property "Description" "Quad 2-input OR"
+			(property "Description" "Cuatro OR de 2 entradas, salidas de 4 mA"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -96,7 +97,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "DIP?14*"
+			(property "ki_fp_filters" "DIP*W7.62mm*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -107,7 +108,7 @@
 					)
 				)
 			)
-			(symbol "74LS32_1_1"
+			(symbol "74HC32_1_1"
 				(arc
 					(start -3.81 3.81)
 					(mid -2.589 0)
@@ -248,7 +249,7 @@
 					)
 				)
 			)
-			(symbol "74LS32_1_2"
+			(symbol "74HC32_1_2"
 				(arc
 					(start 0 3.81)
 					(mid 3.7934 0)
@@ -331,7 +332,7 @@
 					)
 				)
 			)
-			(symbol "74LS32_2_1"
+			(symbol "74HC32_2_1"
 				(arc
 					(start -3.81 3.81)
 					(mid -2.589 0)
@@ -472,7 +473,7 @@
 					)
 				)
 			)
-			(symbol "74LS32_2_2"
+			(symbol "74HC32_2_2"
 				(arc
 					(start 0 3.81)
 					(mid 3.7934 0)
@@ -555,7 +556,7 @@
 					)
 				)
 			)
-			(symbol "74LS32_3_1"
+			(symbol "74HC32_3_1"
 				(arc
 					(start -3.81 3.81)
 					(mid -2.589 0)
@@ -696,7 +697,7 @@
 					)
 				)
 			)
-			(symbol "74LS32_3_2"
+			(symbol "74HC32_3_2"
 				(arc
 					(start 0 3.81)
 					(mid 3.7934 0)
@@ -779,7 +780,7 @@
 					)
 				)
 			)
-			(symbol "74LS32_4_1"
+			(symbol "74HC32_4_1"
 				(arc
 					(start -3.81 3.81)
 					(mid -2.589 0)
@@ -920,7 +921,7 @@
 					)
 				)
 			)
-			(symbol "74LS32_4_2"
+			(symbol "74HC32_4_2"
 				(arc
 					(start 0 3.81)
 					(mid 3.7934 0)
@@ -1003,7 +1004,7 @@
 					)
 				)
 			)
-			(symbol "74LS32_5_0"
+			(symbol "74HC32_5_0"
 				(pin power_in line
 					(at 0 -12.7 90)
 					(length 5.08)
@@ -1041,7 +1042,7 @@
 					)
 				)
 			)
-			(symbol "74LS32_5_1"
+			(symbol "74HC32_5_1"
 				(rectangle
 					(start -5.08 7.62)
 					(end 5.08 -7.62)
@@ -1055,6 +1056,24 @@
 				)
 			)
 			(embedded_fonts no)
+			(property "MPN" "SN74HC32N"
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer" "Texas Instruments"
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
 		)
 		(symbol "Device:R"
 			(pin_numbers
@@ -1196,182 +1215,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Switch:SW_DIP_x01"
-			(pin_names
-				(offset 0)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "SW"
-				(at 0 3.81 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "SW_DIP_x01"
-				(at 0 -3.81 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "1x DIP Switch, Single Pole Single Throw (SPST) switch, small symbol"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "dip switch"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "SW?DIP?x1*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "SW_DIP_x01_0_0"
-				(circle
-					(center -2.032 0)
-					(radius 0.508)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.524 0.127)
-						(xy 2.3622 1.1684)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center 2.032 0)
-					(radius 0.508)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "SW_DIP_x01_0_1"
-				(rectangle
-					(start -3.81 2.54)
-					(end 3.81 -2.54)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-			)
-			(symbol "SW_DIP_x01_1_1"
-				(pin passive line
-					(at -7.62 0 0)
-					(length 5.08)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 7.62 0 180)
-					(length 5.08)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "Switch:SW_DIP_x04"
+		(symbol "Switch:SW_DIP_x05"
 			(pin_names
 				(offset 0)
 				(hide yes)
@@ -1391,8 +1235,8 @@
 					)
 				)
 			)
-			(property "Value" "SW_DIP_x04"
-				(at 0 -6.35 0)
+			(property "Value" "SW_DIP_x05"
+				(at 0 -8.89 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -1423,7 +1267,7 @@
 					)
 				)
 			)
-			(property "Description" "4x DIP Switch, Single Pole Single Throw (SPST) switch, small symbol"
+			(property "Description" "5x DIP Switch, Single Pole Single Throw (SPST) switch, small symbol"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1445,7 +1289,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "SW?DIP?x4*"
+			(property "ki_fp_filters" "SW?DIP?x5*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1456,7 +1300,7 @@
 					)
 				)
 			)
-			(symbol "SW_DIP_x04_0_0"
+			(symbol "SW_DIP_x05_0_0"
 				(circle
 					(center -2.032 5.08)
 					(radius 0.508)
@@ -1492,6 +1336,17 @@
 				)
 				(circle
 					(center -2.032 -2.54)
+					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center -2.032 -5.08)
 					(radius 0.508)
 					(stroke
 						(width 0)
@@ -1553,6 +1408,19 @@
 						(type none)
 					)
 				)
+				(polyline
+					(pts
+						(xy -1.524 -4.9276)
+						(xy 2.3622 -3.8862)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
 				(circle
 					(center 2.032 5.08)
 					(radius 0.508)
@@ -1597,11 +1465,22 @@
 						(type none)
 					)
 				)
+				(circle
+					(center 2.032 -5.08)
+					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
 			)
-			(symbol "SW_DIP_x04_0_1"
+			(symbol "SW_DIP_x05_0_1"
 				(rectangle
 					(start -3.81 7.62)
-					(end 3.81 -5.08)
+					(end 3.81 -7.62)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -1611,7 +1490,7 @@
 					)
 				)
 			)
-			(symbol "SW_DIP_x04_1_1"
+			(symbol "SW_DIP_x05_1_1"
 				(pin passive line
 					(at -7.62 5.08 0)
 					(length 5.08)
@@ -1685,7 +1564,7 @@
 					)
 				)
 				(pin passive line
-					(at 7.62 -2.54 180)
+					(at -7.62 -5.08 0)
 					(length 5.08)
 					(name ""
 						(effects
@@ -1703,7 +1582,7 @@
 					)
 				)
 				(pin passive line
-					(at 7.62 0 180)
+					(at 7.62 -5.08 180)
 					(length 5.08)
 					(name ""
 						(effects
@@ -1721,7 +1600,7 @@
 					)
 				)
 				(pin passive line
-					(at 7.62 2.54 180)
+					(at 7.62 -2.54 180)
 					(length 5.08)
 					(name ""
 						(effects
@@ -1739,7 +1618,7 @@
 					)
 				)
 				(pin passive line
-					(at 7.62 5.08 180)
+					(at 7.62 0 180)
 					(length 5.08)
 					(name ""
 						(effects
@@ -1749,6 +1628,42 @@
 						)
 					)
 					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 2.54 180)
+					(length 5.08)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 5.08 180)
+					(length 5.08)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3566,7 +3481,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "470"
+		(property "Value" "4.7k"
 			(at 77.47 44.45 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3679,7 +3594,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "470"
+		(property "Value" "4.7k"
 			(at 85.09 44.45 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3792,7 +3707,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "470"
+		(property "Value" "4.7k"
 			(at 92.71 44.45 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3905,7 +3820,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "470"
+		(property "Value" "4.7k"
 			(at 100.33 44.45 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4018,7 +3933,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "470"
+		(property "Value" "4.7k"
 			(at 107.95 44.45 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4131,7 +4046,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "470"
+		(property "Value" "4.7k"
 			(at 115.57 44.45 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4244,7 +4159,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "470"
+		(property "Value" "4.7k"
 			(at 123.19 44.45 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4357,7 +4272,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "470"
+		(property "Value" "4.7k"
 			(at 130.81 44.45 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4470,7 +4385,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "470"
+		(property "Value" "4.7k"
 			(at 138.43 44.45 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4583,7 +4498,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "470"
+		(property "Value" "4.7k"
 			(at 146.05 44.45 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4915,7 +4830,7 @@
 			)
 		)
 	)
-	(text "Entrada binaria BIN3-BIN0"
+	(text "Entrada binaria BIN3-BIN0 y selector SEL"
 		(exclude_from_sim no)
 		(at 22.86 78.74 0)
 		(effects
@@ -4927,9 +4842,20 @@
 		)
 		(uuid "8885eea0-cff3-51ac-90fd-fc2f2565d27f")
 	)
+	(text "SEL = 1 (ON): decimal, punto encendido    SEL = 0 (OFF): binaria"
+		(exclude_from_sim no)
+		(at 22.86 82.55 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "1470277a-94a0-5297-86d6-35a25c09c31e")
+	)
 	(symbol
-		(lib_id "Switch:SW_DIP_x04")
-		(at 45.72 96.52 0)
+		(lib_id "Switch:SW_DIP_x05")
+		(at 45.72 101.6 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4939,7 +4865,7 @@
 		(dnp no)
 		(uuid "dc04e908-9630-5715-98bb-bb95a600185a")
 		(property "Reference" "SW2"
-			(at 43.18 87.63 0)
+			(at 43.18 91.44 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4949,8 +4875,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "SW_DIP_x04"
-			(at 40.64 104.14 0)
+		(property "Value" "SW_DIP_x05"
+			(at 40.64 110.49 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4960,8 +4886,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Button_Switch_THT:SW_DIP_SPSTx04_Slide_9.78x12.34mm_W7.62mm_P2.54mm"
-			(at 45.72 96.52 0)
+		(property "Footprint" "Button_Switch_THT:SW_DIP_SPSTx05_Slide_9.78x14.88mm_W7.62mm_P2.54mm"
+			(at 45.72 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4972,7 +4898,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 45.72 96.52 0)
+			(at 45.72 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4982,8 +4908,8 @@
 				)
 			)
 		)
-		(property "Description" "4x DIP Switch, Single Pole Single Throw (SPST) switch, small symbol"
-			(at 45.72 96.52 0)
+		(property "Description" "5x DIP Switch, Single Pole Single Throw (SPST) switch, small symbol"
+			(at 45.72 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5017,6 +4943,12 @@
 		(pin "8"
 			(uuid "21bfa19c-3272-581d-8673-13476b97adf6")
 		)
+		(pin "9"
+			(uuid "a9c79a67-9a15-5a39-9ab2-7d2ac09e92ac")
+		)
+		(pin "10"
+			(uuid "1330346c-443c-50ca-9fac-fa04bfb42bed")
+		)
 		(instances
 			(project "Decodificador_7S"
 				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
@@ -5028,28 +4960,6 @@
 	)
 	(wire
 		(pts
-			(xy 38.1 91.44)
-			(xy 35.56 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9ea0f7c6-7bfe-5d79-ace5-8c884c511fe5")
-	)
-	(wire
-		(pts
-			(xy 38.1 93.98)
-			(xy 35.56 93.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "30ca9e54-b787-5aad-a067-cf57a8eb9412")
-	)
-	(wire
-		(pts
 			(xy 38.1 96.52)
 			(xy 35.56 96.52)
 		)
@@ -5057,7 +4967,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4b76ad6e-8a61-5e64-8061-682c61cc0c49")
+		(uuid "30ca9e54-b787-5aad-a067-cf57a8eb9412")
 	)
 	(wire
 		(pts
@@ -5068,12 +4978,23 @@
 			(width 0)
 			(type default)
 		)
+		(uuid "4b76ad6e-8a61-5e64-8061-682c61cc0c49")
+	)
+	(wire
+		(pts
+			(xy 38.1 101.6)
+			(xy 35.56 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
 		(uuid "eb33c11d-dc1b-56b4-8f34-5f3534340d99")
 	)
 	(wire
 		(pts
-			(xy 35.56 86.36)
-			(xy 35.56 91.44)
+			(xy 38.1 104.14)
+			(xy 35.56 104.14)
 		)
 		(stroke
 			(width 0)
@@ -5083,8 +5004,8 @@
 	)
 	(wire
 		(pts
-			(xy 35.56 91.44)
-			(xy 35.56 93.98)
+			(xy 38.1 106.68)
+			(xy 35.56 106.68)
 		)
 		(stroke
 			(width 0)
@@ -5094,7 +5015,7 @@
 	)
 	(wire
 		(pts
-			(xy 35.56 93.98)
+			(xy 35.56 91.44)
 			(xy 35.56 96.52)
 		)
 		(stroke
@@ -5114,27 +5035,66 @@
 		)
 		(uuid "52a1d9d6-8924-535a-b66b-8f53a48c8d01")
 	)
-	(junction
-		(at 35.56 91.44)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "9941c0be-4c7f-567f-9574-68781ad1cc1c")
+	(wire
+		(pts
+			(xy 35.56 99.06)
+			(xy 35.56 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e02d766c-dfe7-58d6-84b5-b88ce78f7fa7")
 	)
-	(junction
-		(at 35.56 93.98)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "64e6e809-88e2-5b6e-b874-6c25ee50d749")
+	(wire
+		(pts
+			(xy 35.56 101.6)
+			(xy 35.56 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "76c23155-7b90-5ab9-9d19-272addcc7dab")
+	)
+	(wire
+		(pts
+			(xy 35.56 104.14)
+			(xy 35.56 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "82a77b3e-e7d7-5056-832d-2b3f5dddcfa2")
 	)
 	(junction
 		(at 35.56 96.52)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "65aabad2-19b1-5597-aad8-4b1474c8d238")
+		(uuid "45dd3762-3c51-51af-8b3c-92c5ad2458e6")
+	)
+	(junction
+		(at 35.56 99.06)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "dbb93588-ca34-5b55-bfbb-e846f2800e8f")
+	)
+	(junction
+		(at 35.56 101.6)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d9429a36-ede5-51bf-9416-a70f3fad5d88")
+	)
+	(junction
+		(at 35.56 104.14)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "96ceb7e6-7469-53d8-9643-b2402eddd054")
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 35.56 86.36 0)
+		(at 35.56 91.44 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5144,7 +5104,7 @@
 		(dnp no)
 		(uuid "e08bfe1c-f3dd-5a62-bbf4-7938f3a3207b")
 		(property "Reference" "#PWR003"
-			(at 38.1 83.82 0)
+			(at 38.1 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5155,7 +5115,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 35.56 82.55 0)
+			(at 35.56 87.63 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5165,7 +5125,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 35.56 86.36 0)
+			(at 35.56 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5176,7 +5136,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 35.56 86.36 0)
+			(at 35.56 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5187,7 +5147,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 35.56 86.36 0)
+			(at 35.56 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5211,50 +5171,6 @@
 	)
 	(wire
 		(pts
-			(xy 53.34 91.44)
-			(xy 58.42 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b96791e2-e33b-50c3-aa84-082186a082cf")
-	)
-	(hierarchical_label "BIN0"
-		(shape output)
-		(at 58.42 91.44 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "f21f73cc-391a-5aec-b563-a9dc53030aaa")
-	)
-	(wire
-		(pts
-			(xy 53.34 93.98)
-			(xy 58.42 93.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "74fad5a3-c3f1-5c46-b204-f84986b01a42")
-	)
-	(hierarchical_label "BIN1"
-		(shape output)
-		(at 58.42 93.98 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "70b16c00-04b7-54d3-a964-b26b6b51ec2f")
-	)
-	(wire
-		(pts
 			(xy 53.34 96.52)
 			(xy 58.42 96.52)
 		)
@@ -5264,7 +5180,7 @@
 		)
 		(uuid "c7987737-aef0-56c3-bc5c-cdd443c69bb5")
 	)
-	(hierarchical_label "BIN2"
+	(hierarchical_label "BIN0"
 		(shape output)
 		(at 58.42 96.52 0)
 		(effects
@@ -5286,7 +5202,7 @@
 		)
 		(uuid "5631d88b-19b4-5bc0-bb91-3ca9c5035de2")
 	)
-	(hierarchical_label "BIN3"
+	(hierarchical_label "BIN1"
 		(shape output)
 		(at 58.42 99.06 0)
 		(effects
@@ -5297,9 +5213,75 @@
 		)
 		(uuid "257f1bc5-07c9-5b22-8734-15b8f64525be")
 	)
+	(wire
+		(pts
+			(xy 53.34 101.6)
+			(xy 58.42 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "74c7616c-96b5-5685-b951-d13d2f1e127f")
+	)
+	(hierarchical_label "BIN2"
+		(shape output)
+		(at 58.42 101.6 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "2680fdc1-9e91-528a-b8e8-5680f2c8d1a1")
+	)
+	(wire
+		(pts
+			(xy 53.34 104.14)
+			(xy 58.42 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ad8aa7bb-5afa-5e47-a5d1-49d91ea45f73")
+	)
+	(hierarchical_label "BIN3"
+		(shape output)
+		(at 58.42 104.14 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ac0beac7-9a4d-5d96-bc69-d8b289fc6277")
+	)
+	(wire
+		(pts
+			(xy 53.34 106.68)
+			(xy 58.42 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5b3f9f78-05d0-50c6-813c-a66fc5146110")
+	)
+	(hierarchical_label "SEL"
+		(shape output)
+		(at 58.42 106.68 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "576575f2-cf3f-57a4-a224-c291e0ec8444")
+	)
 	(symbol
 		(lib_id "Device:R")
-		(at 83.82 91.44 0)
+		(at 83.82 96.52 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5309,7 +5291,7 @@
 		(dnp no)
 		(uuid "15476671-e021-5817-a114-68fafc418c7a")
 		(property "Reference" "R11"
-			(at 85.09 90.17 0)
+			(at 85.09 95.25 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5319,8 +5301,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "470"
-			(at 85.09 92.71 0)
+		(property "Value" "4.7k"
+			(at 85.09 97.79 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5331,7 +5313,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 83.82 91.44 0)
+			(at 83.82 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5342,7 +5324,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 83.82 91.44 0)
+			(at 83.82 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5353,7 +5335,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 83.82 91.44 0)
+			(at 83.82 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5380,39 +5362,39 @@
 	)
 	(wire
 		(pts
-			(xy 83.82 87.63)
-			(xy 83.82 85.09)
+			(xy 83.82 92.71)
+			(xy 83.82 90.17)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "74c7616c-96b5-5685-b951-d13d2f1e127f")
+		(uuid "cfcec2d6-fb8b-59f0-8f41-699228d4f754")
 	)
 	(label "BIN0"
-		(at 83.82 85.09 90)
+		(at 83.82 90.17 90)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "f9c5664c-a257-5561-badd-7e9e075f1cf0")
+		(uuid "9b14fba5-2e9e-528f-8441-1b9d23048de9")
 	)
 	(wire
 		(pts
-			(xy 83.82 95.25)
-			(xy 83.82 97.79)
+			(xy 83.82 100.33)
+			(xy 83.82 102.87)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "ad8aa7bb-5afa-5e47-a5d1-49d91ea45f73")
+		(uuid "63e67b1b-fbcf-57f0-91e5-8170669ae0fd")
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 91.44 91.44 0)
+		(at 91.44 96.52 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5422,7 +5404,7 @@
 		(dnp no)
 		(uuid "1833368c-0bbb-5f31-83f5-ef2546b77ecc")
 		(property "Reference" "R12"
-			(at 92.71 90.17 0)
+			(at 92.71 95.25 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5432,8 +5414,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "470"
-			(at 92.71 92.71 0)
+		(property "Value" "4.7k"
+			(at 92.71 97.79 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5444,7 +5426,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 91.44 91.44 0)
+			(at 91.44 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5455,7 +5437,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 91.44 91.44 0)
+			(at 91.44 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5466,7 +5448,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 91.44 91.44 0)
+			(at 91.44 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5493,39 +5475,39 @@
 	)
 	(wire
 		(pts
-			(xy 91.44 87.63)
-			(xy 91.44 85.09)
+			(xy 91.44 92.71)
+			(xy 91.44 90.17)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "7e16629b-7c2e-50ed-b9a5-0f107eba62d2")
+		(uuid "63b53f44-3c3f-5ffa-9c8b-e3153562e38d")
 	)
 	(label "BIN1"
-		(at 91.44 85.09 90)
+		(at 91.44 90.17 90)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "127a6673-0c7f-5924-8e5b-fc775d14bafc")
+		(uuid "3d9f815a-0b91-5335-9f88-82899b95cd1a")
 	)
 	(wire
 		(pts
-			(xy 91.44 95.25)
-			(xy 91.44 97.79)
+			(xy 91.44 100.33)
+			(xy 91.44 102.87)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "c4bf6387-458c-516c-981f-ad08e78b9850")
+		(uuid "8fb852ef-825d-5889-8e13-d48adc9a072b")
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 99.06 91.44 0)
+		(at 99.06 96.52 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5535,7 +5517,7 @@
 		(dnp no)
 		(uuid "70c18bc8-50b3-5c95-9bd5-faa3794f9197")
 		(property "Reference" "R13"
-			(at 100.33 90.17 0)
+			(at 100.33 95.25 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5545,8 +5527,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "470"
-			(at 100.33 92.71 0)
+		(property "Value" "4.7k"
+			(at 100.33 97.79 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5557,7 +5539,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 99.06 91.44 0)
+			(at 99.06 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5568,7 +5550,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 99.06 91.44 0)
+			(at 99.06 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5579,7 +5561,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 99.06 91.44 0)
+			(at 99.06 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5606,39 +5588,39 @@
 	)
 	(wire
 		(pts
-			(xy 99.06 87.63)
-			(xy 99.06 85.09)
+			(xy 99.06 92.71)
+			(xy 99.06 90.17)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "cfcec2d6-fb8b-59f0-8f41-699228d4f754")
+		(uuid "17917933-7932-5f13-a0c3-1dba549fa8bf")
 	)
 	(label "BIN2"
-		(at 99.06 85.09 90)
+		(at 99.06 90.17 90)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "9b14fba5-2e9e-528f-8441-1b9d23048de9")
+		(uuid "a4e9db97-6ba8-5337-a8e9-b6f1b9cf26b7")
 	)
 	(wire
 		(pts
-			(xy 99.06 95.25)
-			(xy 99.06 97.79)
+			(xy 99.06 100.33)
+			(xy 99.06 102.87)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "63e67b1b-fbcf-57f0-91e5-8170669ae0fd")
+		(uuid "47c25365-3392-5f29-b8ed-620215675fb9")
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 106.68 91.44 0)
+		(at 106.68 96.52 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5648,7 +5630,7 @@
 		(dnp no)
 		(uuid "9d2416dc-dd50-5c77-aa75-a310d1d5c682")
 		(property "Reference" "R14"
-			(at 107.95 90.17 0)
+			(at 107.95 95.25 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5658,8 +5640,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "470"
-			(at 107.95 92.71 0)
+		(property "Value" "4.7k"
+			(at 107.95 97.79 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5670,7 +5652,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 106.68 91.44 0)
+			(at 106.68 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5681,7 +5663,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 106.68 91.44 0)
+			(at 106.68 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5692,7 +5674,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 106.68 91.44 0)
+			(at 106.68 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5719,85 +5701,29 @@
 	)
 	(wire
 		(pts
-			(xy 106.68 87.63)
-			(xy 106.68 85.09)
+			(xy 106.68 92.71)
+			(xy 106.68 90.17)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "63b53f44-3c3f-5ffa-9c8b-e3153562e38d")
+		(uuid "d4663f2b-a08d-5765-b963-85b63c069487")
 	)
 	(label "BIN3"
-		(at 106.68 85.09 90)
+		(at 106.68 90.17 90)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "3d9f815a-0b91-5335-9f88-82899b95cd1a")
+		(uuid "56a88edf-9cb3-596f-b4e5-170eb99b581e")
 	)
 	(wire
 		(pts
-			(xy 106.68 95.25)
-			(xy 106.68 97.79)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8fb852ef-825d-5889-8e13-d48adc9a072b")
-	)
-	(wire
-		(pts
-			(xy 83.82 97.79)
-			(xy 91.44 97.79)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "17917933-7932-5f13-a0c3-1dba549fa8bf")
-	)
-	(wire
-		(pts
-			(xy 91.44 97.79)
-			(xy 99.06 97.79)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f4469537-b0fe-51d3-b79a-4dbd783df37e")
-	)
-	(wire
-		(pts
-			(xy 99.06 97.79)
-			(xy 106.68 97.79)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "47c25365-3392-5f29-b8ed-620215675fb9")
-	)
-	(junction
-		(at 91.44 97.79)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "60b6df0a-0229-5ee1-9d89-4beef72c60a0")
-	)
-	(junction
-		(at 99.06 97.79)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "a7edd421-7359-5004-9909-d4543ff7adc9")
-	)
-	(wire
-		(pts
-			(xy 83.82 97.79)
-			(xy 83.82 100.33)
+			(xy 106.68 100.33)
+			(xy 106.68 102.87)
 		)
 		(stroke
 			(width 0)
@@ -5805,317 +5731,9 @@
 		)
 		(uuid "22d2ac93-0f70-55d2-a5b8-546b645247a2")
 	)
-	(junction
-		(at 83.82 97.79)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "cc09be8a-6e2d-50f8-8917-b53079c7f465")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 83.82 100.33 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "227ec5b4-c05c-54da-91e0-f1f89a61f086")
-		(property "Reference" "#PWR004"
-			(at 86.36 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 83.82 104.14 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 83.82 100.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 83.82 100.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 83.82 100.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c3bcd7c8-d502-5f98-850a-7bf0bcf3a552")
-		)
-		(instances
-			(project "Decodificador_7S"
-				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
-					(reference "#PWR004")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(text "Selector de entrada"
-		(exclude_from_sim no)
-		(at 22.86 119.38 0)
-		(effects
-			(font
-				(size 1.8 1.8)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "9c53098f-cd16-504d-9973-e2dedb1137fc")
-	)
-	(text "SEL = 1 (ON): decimal, punto encendido    SEL = 0 (OFF): binaria"
-		(exclude_from_sim no)
-		(at 22.86 123.19 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "243c90a6-3871-57c4-9465-aac2c1695c70")
-	)
-	(symbol
-		(lib_id "Switch:SW_DIP_x01")
-		(at 45.72 135.89 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "4f5c977e-8d16-5891-a295-6b361c76beb9")
-		(property "Reference" "SW3"
-			(at 43.18 132.08 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "SW_DIP_x01"
-			(at 40.64 139.7 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Button_Switch_THT:SW_DIP_SPSTx01_Slide_9.78x4.72mm_W7.62mm_P2.54mm"
-			(at 45.72 135.89 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 45.72 135.89 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "1x DIP Switch, Single Pole Single Throw (SPST) switch, small symbol"
-			(at 45.72 135.89 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "3bec6e22-e7e3-51e3-99c8-7c516e894a5b")
-		)
-		(pin "2"
-			(uuid "48fa7e92-b60c-50b5-801e-a155a92c7ea4")
-		)
-		(instances
-			(project "Decodificador_7S"
-				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
-					(reference "SW3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 38.1 135.89)
-			(xy 35.56 135.89)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f3d5cf9f-d309-5923-833b-6208ae0a46d1")
-	)
-	(wire
-		(pts
-			(xy 35.56 135.89)
-			(xy 35.56 130.81)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e4bea991-a058-5f44-a959-9d32f37ed747")
-	)
-	(symbol
-		(lib_id "power:+5V")
-		(at 35.56 130.81 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "267e8313-b9b5-5126-824c-ac10da93bf23")
-		(property "Reference" "#PWR005"
-			(at 38.1 128.27 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+5V"
-			(at 35.56 127 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 35.56 130.81 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 35.56 130.81 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 35.56 130.81 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a3667556-f27e-599a-915a-d7055ac45ef0")
-		)
-		(instances
-			(project "Decodificador_7S"
-				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
-					(reference "#PWR005")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 53.34 135.89)
-			(xy 58.42 135.89)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "84fa3fb3-5db1-5da7-b337-8083177af5f2")
-	)
-	(hierarchical_label "SEL"
-		(shape output)
-		(at 58.42 135.89 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "a2d5a21c-ee17-589b-92e6-70542091a8b9")
-	)
 	(symbol
 		(lib_id "Device:R")
-		(at 83.82 133.35 0)
+		(at 114.3 96.52 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6125,7 +5743,7 @@
 		(dnp no)
 		(uuid "a0d2f89d-3137-5442-aae1-1e9291c6cdcf")
 		(property "Reference" "R23"
-			(at 85.09 132.08 0)
+			(at 115.57 95.25 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6135,8 +5753,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "470"
-			(at 85.09 134.62 0)
+		(property "Value" "4.7k"
+			(at 115.57 97.79 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6147,7 +5765,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 83.82 133.35 0)
+			(at 114.3 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6158,7 +5776,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 83.82 133.35 0)
+			(at 114.3 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6169,7 +5787,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 83.82 133.35 0)
+			(at 114.3 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6196,39 +5814,118 @@
 	)
 	(wire
 		(pts
-			(xy 83.82 129.54)
-			(xy 83.82 127)
+			(xy 114.3 92.71)
+			(xy 114.3 90.17)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "efecbe9d-0d84-55ac-b27a-1b6132ffc6f1")
+		(uuid "bb7f2de7-2a1b-5f07-a3f0-4314db5c1a01")
 	)
 	(label "SEL"
-		(at 83.82 127 90)
+		(at 114.3 90.17 90)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "76823689-3bb5-57d7-bf96-3dbece791a49")
+		(uuid "067c5995-dcbf-50b3-af75-b205986ef667")
 	)
 	(wire
 		(pts
-			(xy 83.82 137.16)
-			(xy 83.82 139.7)
+			(xy 114.3 100.33)
+			(xy 114.3 102.87)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "bb50f03e-3a8b-54ce-99e9-e2b67fae29c4")
+		(uuid "cde23275-eb6c-518f-a5e4-cc8a387ce6ac")
+	)
+	(wire
+		(pts
+			(xy 83.82 102.87)
+			(xy 91.44 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f3d5cf9f-d309-5923-833b-6208ae0a46d1")
+	)
+	(wire
+		(pts
+			(xy 91.44 102.87)
+			(xy 99.06 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e4bea991-a058-5f44-a959-9d32f37ed747")
+	)
+	(wire
+		(pts
+			(xy 99.06 102.87)
+			(xy 106.68 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "84fa3fb3-5db1-5da7-b337-8083177af5f2")
+	)
+	(wire
+		(pts
+			(xy 106.68 102.87)
+			(xy 114.3 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7a9a223b-c13b-5b30-896a-6645626dbc7a")
+	)
+	(junction
+		(at 91.44 102.87)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "409ceb9f-6bc2-5ae3-b78a-5c133b122d23")
+	)
+	(junction
+		(at 99.06 102.87)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "2a762bfd-6693-541b-98f0-211bee82cdca")
+	)
+	(junction
+		(at 106.68 102.87)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "dd530728-599a-59a7-b2a7-5dd7335d8bff")
+	)
+	(wire
+		(pts
+			(xy 83.82 102.87)
+			(xy 83.82 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "28ca6fdf-6188-5577-baa1-86c07f371c73")
+	)
+	(junction
+		(at 83.82 102.87)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "bbc2cbdf-f7cc-5149-99d9-5edcc4c90758")
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 83.82 139.7 0)
+		(at 83.82 105.41 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6236,9 +5933,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "6d979a59-4394-5309-b114-2e4bc128d482")
-		(property "Reference" "#PWR006"
-			(at 86.36 137.16 0)
+		(uuid "227ec5b4-c05c-54da-91e0-f1f89a61f086")
+		(property "Reference" "#PWR004"
+			(at 86.36 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6249,7 +5946,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 83.82 143.51 0)
+			(at 83.82 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6259,7 +5956,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 83.82 139.7 0)
+			(at 83.82 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6270,7 +5967,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 83.82 139.7 0)
+			(at 83.82 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6281,7 +5978,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 83.82 139.7 0)
+			(at 83.82 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6292,12 +5989,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "793b98e8-0511-590f-a7e5-10d6865839ba")
+			(uuid "c3bcd7c8-d502-5f98-850a-7bf0bcf3a552")
 		)
 		(instances
 			(project "Decodificador_7S"
 				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
-					(reference "#PWR006")
+					(reference "#PWR004")
 					(unit 1)
 				)
 			)
@@ -6313,7 +6010,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "79aa386c-f9c2-57a8-aed7-f18d781ec0b2")
+		(uuid "de937c69-2c59-5bcc-bddd-0960e6df5b07")
 	)
 	(text "ENC0 = D1 + D3 + D5 + D7 + D9"
 		(exclude_from_sim no)
@@ -6325,10 +6022,10 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "a293cf72-498c-5a50-bb15-f694f694951f")
+		(uuid "abe1b313-9498-586e-9696-8765e6fec15d")
 	)
 	(symbol
-		(lib_id "74xx:74LS32")
+		(lib_id "Decodificador_7S:74HC32")
 		(at 203.2 39.37 0)
 		(unit 1)
 		(body_style 1)
@@ -6349,7 +6046,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "74LS32"
+		(property "Value" "74HC32"
 			(at 203.835 33.02 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6371,7 +6068,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://www.ti.com/lit/gpn/sn74LS32"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74hc32.pdf"
 			(at 203.2 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -6382,7 +6079,29 @@
 				)
 			)
 		)
-		(property "Description" "Quad 2-input OR"
+		(property "Description" "Cuatro OR de 2 entradas, salidas de 4 mA"
+			(at 203.2 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SN74HC32N"
+			(at 203.2 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
 			(at 203.2 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -6412,7 +6131,7 @@
 		)
 	)
 	(symbol
-		(lib_id "74xx:74LS32")
+		(lib_id "Decodificador_7S:74HC32")
 		(at 203.2 52.07 0)
 		(unit 2)
 		(body_style 1)
@@ -6433,7 +6152,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "74LS32"
+		(property "Value" "74HC32"
 			(at 203.835 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6455,7 +6174,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://www.ti.com/lit/gpn/sn74LS32"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74hc32.pdf"
 			(at 203.2 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -6466,7 +6185,29 @@
 				)
 			)
 		)
-		(property "Description" "Quad 2-input OR"
+		(property "Description" "Cuatro OR de 2 entradas, salidas de 4 mA"
+			(at 203.2 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SN74HC32N"
+			(at 203.2 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
 			(at 203.2 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -6504,31 +6245,10 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6b0229c1-d5a5-54e1-9502-105e1bc7fb24")
+		(uuid "47f5ea6b-3b5a-5bf2-827c-8fbeb5950995")
 	)
 	(label "D1"
 		(at 193.04 36.83 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "40213c14-cfeb-5a95-8fb3-b4726f1c4999")
-	)
-	(wire
-		(pts
-			(xy 195.58 41.91)
-			(xy 193.04 41.91)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "47f5ea6b-3b5a-5bf2-827c-8fbeb5950995")
-	)
-	(label "D3"
-		(at 193.04 41.91 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6539,8 +6259,8 @@
 	)
 	(wire
 		(pts
-			(xy 195.58 49.53)
-			(xy 193.04 49.53)
+			(xy 195.58 41.91)
+			(xy 193.04 41.91)
 		)
 		(stroke
 			(width 0)
@@ -6548,8 +6268,8 @@
 		)
 		(uuid "375a7e01-60e7-59c6-9fee-400cc7de2732")
 	)
-	(label "D5"
-		(at 193.04 49.53 180)
+	(label "D3"
+		(at 193.04 41.91 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6560,6 +6280,27 @@
 	)
 	(wire
 		(pts
+			(xy 195.58 49.53)
+			(xy 193.04 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "02ffa257-92c1-53df-975f-089b52d5c540")
+	)
+	(label "D5"
+		(at 193.04 49.53 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "ed1ab283-874e-5161-a838-462d1a9d1fb7")
+	)
+	(wire
+		(pts
 			(xy 195.58 54.61)
 			(xy 193.04 54.61)
 		)
@@ -6567,7 +6308,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "02ffa257-92c1-53df-975f-089b52d5c540")
+		(uuid "33edf526-f160-5457-af47-a0500d97f08f")
 	)
 	(label "D7"
 		(at 193.04 54.61 180)
@@ -6577,10 +6318,10 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "ed1ab283-874e-5161-a838-462d1a9d1fb7")
+		(uuid "d58af256-f342-5ddb-94f6-45559d0bacb4")
 	)
 	(symbol
-		(lib_id "74xx:74LS32")
+		(lib_id "Decodificador_7S:74HC32")
 		(at 241.3 45.72 0)
 		(unit 3)
 		(body_style 1)
@@ -6601,7 +6342,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "74LS32"
+		(property "Value" "74HC32"
 			(at 241.935 39.37 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6623,7 +6364,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://www.ti.com/lit/gpn/sn74LS32"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74hc32.pdf"
 			(at 241.3 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -6634,7 +6375,29 @@
 				)
 			)
 		)
-		(property "Description" "Quad 2-input OR"
+		(property "Description" "Cuatro OR de 2 entradas, salidas de 4 mA"
+			(at 241.3 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SN74HC32N"
+			(at 241.3 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
 			(at 241.3 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -6672,7 +6435,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "33edf526-f160-5457-af47-a0500d97f08f")
+		(uuid "199eecf1-7dba-5874-8121-84f481642024")
 	)
 	(wire
 		(pts
@@ -6683,7 +6446,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ff0ff3cd-6c59-5d09-af72-334e5bc5f5fc")
+		(uuid "4837b3d2-c50e-5a6b-974a-b84266f4dbca")
 	)
 	(wire
 		(pts
@@ -6694,7 +6457,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "199eecf1-7dba-5874-8121-84f481642024")
+		(uuid "138d8fb1-6e9a-583c-82ad-cf482c78a98a")
 	)
 	(wire
 		(pts
@@ -6705,7 +6468,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4837b3d2-c50e-5a6b-974a-b84266f4dbca")
+		(uuid "b2eab6ba-dd4f-5f9c-b95c-ed753baa4263")
 	)
 	(wire
 		(pts
@@ -6716,7 +6479,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "138d8fb1-6e9a-583c-82ad-cf482c78a98a")
+		(uuid "5a53c1ab-81f1-5325-be5e-a927a3093fad")
 	)
 	(wire
 		(pts
@@ -6727,10 +6490,10 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b2eab6ba-dd4f-5f9c-b95c-ed753baa4263")
+		(uuid "0ccae230-1707-5fd1-b438-243c139914d1")
 	)
 	(symbol
-		(lib_id "74xx:74LS32")
+		(lib_id "Decodificador_7S:74HC32")
 		(at 279.4 48.26 0)
 		(unit 4)
 		(body_style 1)
@@ -6751,7 +6514,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "74LS32"
+		(property "Value" "74HC32"
 			(at 280.035 41.91 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6773,7 +6536,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://www.ti.com/lit/gpn/sn74LS32"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74hc32.pdf"
 			(at 279.4 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -6784,7 +6547,29 @@
 				)
 			)
 		)
-		(property "Description" "Quad 2-input OR"
+		(property "Description" "Cuatro OR de 2 entradas, salidas de 4 mA"
+			(at 279.4 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SN74HC32N"
+			(at 279.4 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
 			(at 279.4 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -6822,7 +6607,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5a53c1ab-81f1-5325-be5e-a927a3093fad")
+		(uuid "148cda3c-4131-5a39-8414-483c7ff92d3a")
 	)
 	(wire
 		(pts
@@ -6833,7 +6618,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0ccae230-1707-5fd1-b438-243c139914d1")
+		(uuid "683a3e6d-4221-524c-9a3e-e19e120f04a2")
 	)
 	(wire
 		(pts
@@ -6844,7 +6629,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "148cda3c-4131-5a39-8414-483c7ff92d3a")
+		(uuid "d2d03974-4e38-58ed-a2f6-3208bb41310d")
 	)
 	(label "D9"
 		(at 269.24 50.8 180)
@@ -6854,7 +6639,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "0c6534c3-b30c-5c4f-a625-59add16db577")
+		(uuid "2331b474-fc21-5de3-8902-49ba12f88616")
 	)
 	(wire
 		(pts
@@ -6865,7 +6650,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d2d03974-4e38-58ed-a2f6-3208bb41310d")
+		(uuid "cee8e4d7-e997-5d13-b923-b5e0d9b20c8d")
 	)
 	(hierarchical_label "ENC0"
 		(shape output)
@@ -6876,7 +6661,7 @@
 			)
 			(justify left)
 		)
-		(uuid "2fdfbb55-3a3f-5fcd-896d-442456f396a5")
+		(uuid "6a32557b-ce02-5dc4-a660-749a2d08a19a")
 	)
 	(text "ENC1 = D2 + D3 + D6 + D7"
 		(exclude_from_sim no)
@@ -6888,10 +6673,10 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "81b3a2a3-2969-522e-a736-2260d6f017bd")
+		(uuid "f92eb226-fba4-5608-aeb0-e37d06a746b4")
 	)
 	(symbol
-		(lib_id "74xx:74LS32")
+		(lib_id "Decodificador_7S:74HC32")
 		(at 203.2 77.47 0)
 		(unit 1)
 		(body_style 1)
@@ -6912,7 +6697,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "74LS32"
+		(property "Value" "74HC32"
 			(at 203.835 71.12 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6934,7 +6719,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://www.ti.com/lit/gpn/sn74LS32"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74hc32.pdf"
 			(at 203.2 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -6945,7 +6730,29 @@
 				)
 			)
 		)
-		(property "Description" "Quad 2-input OR"
+		(property "Description" "Cuatro OR de 2 entradas, salidas de 4 mA"
+			(at 203.2 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SN74HC32N"
+			(at 203.2 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
 			(at 203.2 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -6975,7 +6782,7 @@
 		)
 	)
 	(symbol
-		(lib_id "74xx:74LS32")
+		(lib_id "Decodificador_7S:74HC32")
 		(at 203.2 90.17 0)
 		(unit 2)
 		(body_style 1)
@@ -6996,7 +6803,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "74LS32"
+		(property "Value" "74HC32"
 			(at 203.835 83.82 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7018,7 +6825,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://www.ti.com/lit/gpn/sn74LS32"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74hc32.pdf"
 			(at 203.2 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -7029,7 +6836,29 @@
 				)
 			)
 		)
-		(property "Description" "Quad 2-input OR"
+		(property "Description" "Cuatro OR de 2 entradas, salidas de 4 mA"
+			(at 203.2 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SN74HC32N"
+			(at 203.2 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
 			(at 203.2 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -7067,31 +6896,10 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "66b6278f-673a-514f-98c4-dce4022ca536")
+		(uuid "1e5be5fc-a700-5946-b69b-ccb9cbf4d038")
 	)
 	(label "D2"
 		(at 193.04 74.93 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "0c6a7d6e-bbff-5965-b98c-1b687649fde7")
-	)
-	(wire
-		(pts
-			(xy 195.58 80.01)
-			(xy 193.04 80.01)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1e5be5fc-a700-5946-b69b-ccb9cbf4d038")
-	)
-	(label "D3"
-		(at 193.04 80.01 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7102,8 +6910,8 @@
 	)
 	(wire
 		(pts
-			(xy 195.58 87.63)
-			(xy 193.04 87.63)
+			(xy 195.58 80.01)
+			(xy 193.04 80.01)
 		)
 		(stroke
 			(width 0)
@@ -7111,8 +6919,8 @@
 		)
 		(uuid "fb697f72-9cd0-5f9c-bba9-ca09b5965eff")
 	)
-	(label "D6"
-		(at 193.04 87.63 180)
+	(label "D3"
+		(at 193.04 80.01 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7123,6 +6931,27 @@
 	)
 	(wire
 		(pts
+			(xy 195.58 87.63)
+			(xy 193.04 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e7efa75d-4926-5de8-b405-0a8fb27fa5ae")
+	)
+	(label "D6"
+		(at 193.04 87.63 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "3d36dff1-0435-5e68-8341-cd1090406cb6")
+	)
+	(wire
+		(pts
 			(xy 195.58 92.71)
 			(xy 193.04 92.71)
 		)
@@ -7130,7 +6959,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e7efa75d-4926-5de8-b405-0a8fb27fa5ae")
+		(uuid "1acbc2c4-3ff3-5199-a1b7-466ecf072fc3")
 	)
 	(label "D7"
 		(at 193.04 92.71 180)
@@ -7140,10 +6969,10 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "3d36dff1-0435-5e68-8341-cd1090406cb6")
+		(uuid "32ce1e4b-1360-5f36-bb06-cdcc49826d42")
 	)
 	(symbol
-		(lib_id "74xx:74LS32")
+		(lib_id "Decodificador_7S:74HC32")
 		(at 241.3 83.82 0)
 		(unit 3)
 		(body_style 1)
@@ -7164,7 +6993,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "74LS32"
+		(property "Value" "74HC32"
 			(at 241.935 77.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7186,7 +7015,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://www.ti.com/lit/gpn/sn74LS32"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74hc32.pdf"
 			(at 241.3 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -7197,7 +7026,29 @@
 				)
 			)
 		)
-		(property "Description" "Quad 2-input OR"
+		(property "Description" "Cuatro OR de 2 entradas, salidas de 4 mA"
+			(at 241.3 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SN74HC32N"
+			(at 241.3 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
 			(at 241.3 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -7235,7 +7086,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1acbc2c4-3ff3-5199-a1b7-466ecf072fc3")
+		(uuid "dd280b61-9d0c-5c5a-8627-9ea19023dac5")
 	)
 	(wire
 		(pts
@@ -7246,7 +7097,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3396310f-589f-54ce-9967-4b0045e3f608")
+		(uuid "de5797b3-a27d-51d4-90b4-0627b6fdbe22")
 	)
 	(wire
 		(pts
@@ -7257,7 +7108,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "dd280b61-9d0c-5c5a-8627-9ea19023dac5")
+		(uuid "39b3e4c2-198c-550b-9502-44adae2ca4a0")
 	)
 	(wire
 		(pts
@@ -7268,7 +7119,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "de5797b3-a27d-51d4-90b4-0627b6fdbe22")
+		(uuid "318f18b5-4de6-57ef-aea3-e6e6c5690c7b")
 	)
 	(wire
 		(pts
@@ -7279,7 +7130,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "39b3e4c2-198c-550b-9502-44adae2ca4a0")
+		(uuid "c3999ecd-5f0d-5264-ae8e-d76af03969b4")
 	)
 	(wire
 		(pts
@@ -7290,7 +7141,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "318f18b5-4de6-57ef-aea3-e6e6c5690c7b")
+		(uuid "46e93715-21ba-521a-adb2-c16cfd098991")
 	)
 	(wire
 		(pts
@@ -7301,7 +7152,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c3999ecd-5f0d-5264-ae8e-d76af03969b4")
+		(uuid "fd7d075a-06c9-5fbe-bcd5-82049ed201c5")
 	)
 	(hierarchical_label "ENC1"
 		(shape output)
@@ -7312,7 +7163,7 @@
 			)
 			(justify left)
 		)
-		(uuid "0c17bbab-7155-5adf-9121-220dba7fc6e9")
+		(uuid "07a59eeb-56f3-5050-b3c7-ed00eb6cce2a")
 	)
 	(text "ENC2 = D4 + D5 + D6 + D7"
 		(exclude_from_sim no)
@@ -7324,10 +7175,10 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "0ff3c65c-eebe-56e3-b10b-bc88be0c5ffa")
+		(uuid "ad768d46-6d17-5e00-9bf1-94c84c826476")
 	)
 	(symbol
-		(lib_id "74xx:74LS32")
+		(lib_id "Decodificador_7S:74HC32")
 		(at 203.2 115.57 0)
 		(unit 1)
 		(body_style 1)
@@ -7348,7 +7199,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "74LS32"
+		(property "Value" "74HC32"
 			(at 203.835 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7370,7 +7221,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://www.ti.com/lit/gpn/sn74LS32"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74hc32.pdf"
 			(at 203.2 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -7381,7 +7232,29 @@
 				)
 			)
 		)
-		(property "Description" "Quad 2-input OR"
+		(property "Description" "Cuatro OR de 2 entradas, salidas de 4 mA"
+			(at 203.2 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SN74HC32N"
+			(at 203.2 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
 			(at 203.2 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -7411,7 +7284,7 @@
 		)
 	)
 	(symbol
-		(lib_id "74xx:74LS32")
+		(lib_id "Decodificador_7S:74HC32")
 		(at 203.2 128.27 0)
 		(unit 2)
 		(body_style 1)
@@ -7432,7 +7305,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "74LS32"
+		(property "Value" "74HC32"
 			(at 203.835 121.92 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7454,7 +7327,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://www.ti.com/lit/gpn/sn74LS32"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74hc32.pdf"
 			(at 203.2 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -7465,7 +7338,29 @@
 				)
 			)
 		)
-		(property "Description" "Quad 2-input OR"
+		(property "Description" "Cuatro OR de 2 entradas, salidas de 4 mA"
+			(at 203.2 128.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SN74HC32N"
+			(at 203.2 128.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
 			(at 203.2 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -7503,31 +7398,10 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ddf171d5-ef11-5708-8eeb-3d365c844b91")
+		(uuid "d081fc53-a28d-5ff9-9c85-84cd08bafbfb")
 	)
 	(label "D4"
 		(at 193.04 113.03 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "9b753308-1bfd-5ce6-9c80-9d908cdfb74a")
-	)
-	(wire
-		(pts
-			(xy 195.58 118.11)
-			(xy 193.04 118.11)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d081fc53-a28d-5ff9-9c85-84cd08bafbfb")
-	)
-	(label "D5"
-		(at 193.04 118.11 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7538,8 +7412,8 @@
 	)
 	(wire
 		(pts
-			(xy 195.58 125.73)
-			(xy 193.04 125.73)
+			(xy 195.58 118.11)
+			(xy 193.04 118.11)
 		)
 		(stroke
 			(width 0)
@@ -7547,8 +7421,8 @@
 		)
 		(uuid "0bc233c7-2d4a-507e-be0d-5dd1952d9e1c")
 	)
-	(label "D6"
-		(at 193.04 125.73 180)
+	(label "D5"
+		(at 193.04 118.11 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7559,6 +7433,27 @@
 	)
 	(wire
 		(pts
+			(xy 195.58 125.73)
+			(xy 193.04 125.73)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1c30dacb-b232-503a-8c9b-74af770788eb")
+	)
+	(label "D6"
+		(at 193.04 125.73 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a96e907e-e03c-5783-8d88-7481a780efb6")
+	)
+	(wire
+		(pts
 			(xy 195.58 130.81)
 			(xy 193.04 130.81)
 		)
@@ -7566,7 +7461,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1c30dacb-b232-503a-8c9b-74af770788eb")
+		(uuid "48307226-48f7-56f3-90aa-468312951160")
 	)
 	(label "D7"
 		(at 193.04 130.81 180)
@@ -7576,10 +7471,10 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "a96e907e-e03c-5783-8d88-7481a780efb6")
+		(uuid "1803726c-1521-592a-aa67-2c8a905157fd")
 	)
 	(symbol
-		(lib_id "74xx:74LS32")
+		(lib_id "Decodificador_7S:74HC32")
 		(at 241.3 121.92 0)
 		(unit 3)
 		(body_style 1)
@@ -7600,7 +7495,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "74LS32"
+		(property "Value" "74HC32"
 			(at 241.935 115.57 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7622,7 +7517,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://www.ti.com/lit/gpn/sn74LS32"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74hc32.pdf"
 			(at 241.3 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -7633,7 +7528,29 @@
 				)
 			)
 		)
-		(property "Description" "Quad 2-input OR"
+		(property "Description" "Cuatro OR de 2 entradas, salidas de 4 mA"
+			(at 241.3 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SN74HC32N"
+			(at 241.3 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
 			(at 241.3 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -7671,7 +7588,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "48307226-48f7-56f3-90aa-468312951160")
+		(uuid "4a204641-5918-5ecf-a3be-60b0983fd91e")
 	)
 	(wire
 		(pts
@@ -7682,7 +7599,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a147e6ef-455b-552a-a29b-88fe5c936aa1")
+		(uuid "727914a1-88e2-56c4-8ee2-d9e446eb8109")
 	)
 	(wire
 		(pts
@@ -7693,7 +7610,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4a204641-5918-5ecf-a3be-60b0983fd91e")
+		(uuid "b4d73c3c-8a40-58e9-a648-df9104342a74")
 	)
 	(wire
 		(pts
@@ -7704,7 +7621,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "727914a1-88e2-56c4-8ee2-d9e446eb8109")
+		(uuid "33f600e4-fea8-59f0-baf6-895ca3cc77be")
 	)
 	(wire
 		(pts
@@ -7715,7 +7632,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b4d73c3c-8a40-58e9-a648-df9104342a74")
+		(uuid "5232ad2b-6fbe-5076-83c6-3d1426e20335")
 	)
 	(wire
 		(pts
@@ -7726,7 +7643,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "33f600e4-fea8-59f0-baf6-895ca3cc77be")
+		(uuid "25585ea2-a09f-5950-af74-f00769d85b6f")
 	)
 	(wire
 		(pts
@@ -7737,7 +7654,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5232ad2b-6fbe-5076-83c6-3d1426e20335")
+		(uuid "becefed3-3599-53d4-9f60-f86d44b777b1")
 	)
 	(hierarchical_label "ENC2"
 		(shape output)
@@ -7748,7 +7665,7 @@
 			)
 			(justify left)
 		)
-		(uuid "e05f62bd-f9a2-5ce8-93f7-ac2e76bda2bd")
+		(uuid "ecf85ee3-0d78-55a8-bc5b-ca0d42555d1c")
 	)
 	(text "ENC3 = D8 + D9"
 		(exclude_from_sim no)
@@ -7760,10 +7677,10 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "edd1ae27-4015-55f2-b97b-7ff8583054b7")
+		(uuid "61728229-2f09-5acc-befd-03545669dae7")
 	)
 	(symbol
-		(lib_id "74xx:74LS32")
+		(lib_id "Decodificador_7S:74HC32")
 		(at 203.2 149.86 0)
 		(unit 4)
 		(body_style 1)
@@ -7784,7 +7701,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "74LS32"
+		(property "Value" "74HC32"
 			(at 203.835 143.51 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7806,7 +7723,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://www.ti.com/lit/gpn/sn74LS32"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74hc32.pdf"
 			(at 203.2 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -7817,7 +7734,29 @@
 				)
 			)
 		)
-		(property "Description" "Quad 2-input OR"
+		(property "Description" "Cuatro OR de 2 entradas, salidas de 4 mA"
+			(at 203.2 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SN74HC32N"
+			(at 203.2 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
 			(at 203.2 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -7855,31 +7794,10 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d39d4554-341d-597a-914c-ab0f44568c6f")
+		(uuid "953aa6a2-a3f2-5d33-8443-011b0b547f75")
 	)
 	(label "D8"
 		(at 193.04 147.32 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "6b3b0fe4-a1f3-5db0-b5d9-c6a43494dc10")
-	)
-	(wire
-		(pts
-			(xy 195.58 152.4)
-			(xy 193.04 152.4)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "953aa6a2-a3f2-5d33-8443-011b0b547f75")
-	)
-	(label "D9"
-		(at 193.04 152.4 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7890,6 +7808,27 @@
 	)
 	(wire
 		(pts
+			(xy 195.58 152.4)
+			(xy 193.04 152.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "58c88f7a-bf43-5865-a922-8093b152c84c")
+	)
+	(label "D9"
+		(at 193.04 152.4 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "bdb0e56c-b8d6-5c8b-94e0-5d91b6e481a1")
+	)
+	(wire
+		(pts
 			(xy 210.82 149.86)
 			(xy 213.36 149.86)
 		)
@@ -7897,7 +7836,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "58c88f7a-bf43-5865-a922-8093b152c84c")
+		(uuid "8f049bbe-8593-5558-a05b-bbcdc7067c46")
 	)
 	(hierarchical_label "ENC3"
 		(shape output)
@@ -7908,7 +7847,7 @@
 			)
 			(justify left)
 		)
-		(uuid "38753100-32c2-535a-8781-092b18dd3d25")
+		(uuid "c5acf858-842d-5ca2-bf61-b33b9689f479")
 	)
 	(text "D0 no entra a ninguna compuerta: el código del 0 es 0000, con todas las OR en bajo."
 		(exclude_from_sim no)
@@ -7919,7 +7858,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "508367a9-e5cd-5531-bc02-b62ae63295f8")
+		(uuid "6377ef30-82a1-563f-bd86-90cb98adcfdf")
 	)
 	(embedded_fonts no)
 )

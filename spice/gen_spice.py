@@ -2,12 +2,12 @@
 """Genera el netlist SPICE de la placa completa a partir del netlist de KiCad.
 
 Nada del circuito se escribe a mano: las compuertas salen del netlist exportado y
-del pinout de cada 74LS, y las capacitancias de red salen de las pistas de la PCB.
+del pinout de cada 74HC, y las capacitancias de red salen de las pistas de la PCB.
 
 Variantes:
   corregido   el circuito de la PCB
-  u50         reintroduce el error de Circuitos_Unidos.ms14 (U12 pin 2 en X_N)
-  flotante    deja al aire la entrada de las NOR (U4 pines 3 y 6), como en el original
+  u50         reintroduce el error de Circuitos_Unidos.ms14: el término T7 usa X_N en vez de Y_N
+  flotante    deja el MUX deshabilitado, como lo dejaba la entrada flotante del original
 """
 import json
 import os
@@ -19,16 +19,17 @@ import modelo as M
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "PCB_KiCad", "scripts"))
 from sexp import parse  # noqa: E402
-from display_5101as import CHANNELS  # noqa: E402
+from gen_sch import T  # noqa: E402
 
 QUAD = [((1, 2), 3), ((4, 5), 6), ((9, 10), 8), ((12, 13), 11)]
 PINOUT = {
-    "74LS32": QUAD,
-    "74LS08": QUAD,
-    "74LS02": [((2, 3), 1), ((5, 6), 4), ((8, 9), 10), ((11, 12), 13)],
-    "74LS04": [((1,), 2), ((3,), 4), ((5,), 6), ((9,), 8), ((11,), 10), ((13,), 12)],
-    "74LS11": [((1, 2, 13), 12), ((3, 4, 5), 6), ((9, 10, 11), 8)],
-    "74LS21": [((1, 2, 4, 5), 6), ((9, 10, 12, 13), 8)],
+    "74HC00": QUAD,
+    "74HC32": QUAD,
+    "74HC04": [((1,), 2), ((3,), 4), ((5,), 6), ((9,), 8), ((11,), 10), ((13,), 12)],
+    "74HC10": [((1, 2, 13), 12), ((3, 4, 5), 6), ((9, 10, 11), 8)],
+    "74HC11": [((1, 2, 13), 12), ((3, 4, 5), 6), ((9, 10, 11), 8)],
+    "74HC20": [((1, 2, 4, 5), 6), ((9, 10, 12, 13), 8)],
+    "74HC21": [((1, 2, 4, 5), 6), ((9, 10, 12, 13), 8)],
 }
 PIN_DS1 = {"a": 7, "b": 6, "c": 4, "d": 2, "e": 1, "f": 9, "g": 10, "dp": 5}
 
@@ -103,26 +104,39 @@ def generar(variante, esquina, ruta_cir, ruta_dat, net_path, parasitos, calibrac
     idx_icc = e["icc"]
 
     if variante == "u50":
+        chip, unidad, _ = T[7]
         xn = [n for n in pin2net.values() if n.endswith("/X_N")][0]
-        assert pin2net[("U12", "2")].endswith("/Y_N"), pin2net[("U12", "2")]
-        pin2net[("U12", "2")] = xn
+        entradas = PINOUT[comps[chip]][unidad - 1][0]
+        yn = [p for p in entradas if pin2net[(chip, str(p))].endswith("/Y_N")]
+        assert len(yn) == 1, yn
+        pin2net[(chip, str(yn[0]))] = xn
     elif variante == "flotante":
-        assert pin2net[("U4", "3")] == "GND" and pin2net[("U4", "6")] == "GND"
-        pin2net[("U4", "3")] = pin2net[("U4", "6")] = "/MUX/EN_FLOTANTE"
+        # Sin selección en las NAND de entrada del MUX: W, X, Y y Z quedan en 0
+        n = 0
+        for chip in ("U4", "U5", "U6"):
+            for ins, _ in PINOUT["74HC00"]:
+                for p in ins:
+                    if pin2net[(chip, str(p))].rsplit("/", 1)[-1] in ("SEG_DP", "SEL_N"):
+                        pin2net[(chip, str(p))] = "GND"
+                        n += 1
+        assert n == 8, n
 
     L = [f"* Decodificador 7 segmentos - variante {variante}, esquina {esquina}: {e['desc']}\n"]
     L.append("* Generado por gen_spice.py a partir de Decodificador_7S.net\n")
     L.append(M.params_globales(esquina))
-    L.append(f'.include "{os.path.join(HERE, "ls74_model.lib")}"\n')
-    L.append(f".model LEDR D(IS={M.led_is(e['vf'], i=10e-3):.4e} N=2 RS=8 BV=5 IBV=10u)\n\n")
-    # Batería -> J1 -> LM2940 -> +5V. El regulador es una fuente con caída mínima VDO; toma de su
-    # entrada la corriente de salida más IQ. Rreg da un tau de 0,1 us con los 102 uF del riel, mucho
-    # menor que el vector de 1 us: si no, i(V5) sería un promedio filtrado y no el consumo del vector.
-    assert pin2net[("VR1", "1")] == pin2net[("J1", "1")] and pin2net[("VR1", "3")] == "+5V"
-    vin_nodo = nom(pin2net[("J1", "1")])
-    L.append("* Batería, conector y regulador\n")
-    L.append(f"Vbat vb 0 {{VBAT}}\nRbat vb {vin_nodo} {{RBAT}}\n")
-    L.append(f"Breg vr 0 V = min(VCC, V({vin_nodo})-VDO)\nRreg vr vreg 0.001\nV5 vcc vreg 0\n")
+    L.append(f'.include "{os.path.join(HERE, "hc74_model.lib")}"\n')
+    L.append(f".model LEDR D(IS={M.led_is(e['vf'], i=10e-3):.4e} N=2 RS=8 BV=5 IBV=10u)\n")
+    L.append(f".model SCH D(IS={M.D_IS} N={M.D_N} RS={M.D_RS})\n\n")
+    # Batería -> J1 -> D1 -> MCP1702 -> +5V. El regulador es una fuente con caída mínima VDO; toma de
+    # su entrada la corriente de salida más IQ. Rreg da un tau de unos 14 ns con los 2,8 uF del riel,
+    # mucho menor que el vector de 1 us: si no, i(V5) sería un promedio filtrado y no el consumo del vector.
+    assert pin2net[("VR1", "2")] == pin2net[("D1", "1")] and pin2net[("VR1", "3")] == "+5V" and pin2net[("VR1", "1")] == "GND"
+    assert pin2net[("D1", "2")] == pin2net[("J1", "1")]
+    vbat_nodo = nom(pin2net[("J1", "1")])
+    vin_nodo = nom(pin2net[("VR1", "2")])
+    L.append("* Batería, conector, diodo y regulador\n")
+    L.append(f"Vbat vb 0 {{VBAT}}\nRbat vb {vbat_nodo} {{RBAT}}\nD1 {vbat_nodo} {vin_nodo} SCH\n")
+    L.append(f"Breg vr 0 V = min(VCC, V({vin_nodo})-VDO)\nRreg vr vreg 0.005\nV5 vcc vreg 0\n")
     L.append(f"Bq {vin_nodo} 0 I = max(-I(V5),0)+IQ\n\n")
 
     ngates = 0
@@ -130,34 +144,14 @@ def generar(variante, esquina, ruta_cir, ruta_dat, net_path, parasitos, calibrac
     for ref, val in sorted(comps.items(), key=lambda kv: (kv[0][0], int(re.sub(r"\D", "", kv[0]) or 0))):
         if not ref.startswith("U"):
             continue
-        if val == "SN74HCT540N":
-            # Modelo conductual, no macromodelo del fabricante. Entradas TTL,
-            # inversión, polo aproximado y resistencia de salida finita.
-            assert all(pin2net[(ref, str(p))] == "GND" for p in (1, 19, 10))
-            rhct = 110 if esquina == "lenta" else 35
-            tau = 25e-9 if esquina == "lenta" else 13e-9
-            L.append(f"* U26 HCT540 aproximado: VIH/VIL TTL, RoutH={rhct} ohm\n")
-            for seg, inp, out, _ in CHANNELS:
-                a, y = nom(pin2net[(ref, str(inp))]), nom(pin2net[(ref, str(out))])
-                state, filt = f"hct_{seg}", f"hctf_{seg}"
-                L.append(f"Bstate_{seg} {state} 0 V=(1-tanh((V({a})-1.3)/0.08))/2\n")
-                L.append(f"Rhct_{seg} {state} {filt} 1000\nChct_{seg} {filt} 0 {tau/0.693/1000:.4e}\n")
-                L.append(f"Bhi_{seg} vcc {y} I=(V(vcc)-V({y}))*V({filt})/{rhct}\n")
-                L.append(f"Blo_{seg} {y} 0 I=V({y})*(1-V({filt}))/55\n")
-                L.append(f"CinH_{seg} {a} 0 3p\nRinH_{seg} {a} 0 5.5meg\n")
-                # Delta ICC supuesto para entradas TTL intermedias; no certifica consumo.
-                L.append(f"Bttl_{seg} vcc 0 I=1u+1.4m*(1+tanh((V({a})-0.8)/0.1))/2*(1-tanh((V({a})-4)/0.1))/2\n")
-                ngates += 1
-            continue
         ds = M.DATASHEET[val]
         c = calibracion[val][nivel]
-        ich = ds["icch"][idx_icc] / ds["n"] * 1e-3
-        icl = ds["iccl"][idx_icc] / ds["n"] * 1e-3
+        icq = ds["icc"][idx_icc] / ds["n"] * 1e-6
         for k, (ins, out) in enumerate(PINOUT[val]):
             nodos = [nom(pin2net[(ref, str(p))]) for p in ins]
             y = nom(pin2net[(ref, str(out))]) if (ref, str(out)) in pin2net else f"nc_{ref}_{k}"
-            L.append(f"X{ref}_{k + 1} {' '.join(nodos)} {y} vcc LS_{ds['funcion']} "
-                     f"TR={c['tr']:.4e} TF={c['tf']:.4e} ICH={ich:.4e} ICL={icl:.4e}\n")
+            L.append(f"X{ref}_{k + 1} {' '.join(nodos)} {y} vcc HC_{ds['funcion']} "
+                     f"TR={c['tr']:.4e} TF={c['tf']:.4e} ICQ={icq:.4e}\n")
             ngates += 1
 
     L.append("\n* Resistencias y capacitores\n")
@@ -189,15 +183,15 @@ def generar(variante, esquina, ruta_cir, ruta_dat, net_path, parasitos, calibrac
     vec = vectores()
     L.append("\n* Interruptores controlados por vectores\n")
     d_nets = [nom(pin2net[("SW1", str(20 - i))]) for i in range(10)]
-    b_nets = [nom(pin2net[("SW2", str(8 - i))]) for i in range(4)]
+    b_nets = [nom(pin2net[("SW2", str(10 - i))]) for i in range(4)]
     for i, n in enumerate(d_nets):
         L.append(pwl(f"Vc_d{i}", f"c_d{i}", [1 if x[4] == i else 0 for x in vec]))
         L.append(f"Bsw_d{i} vcc {n} I=(V(vcc)-V({n}))*({M.GOFF}+{M.GON}*V(c_d{i}))\n")
     for i, n in enumerate(b_nets):
         L.append(pwl(f"Vc_b{i}", f"c_b{i}", [(x[3] >> i) & 1 for x in vec]))
         L.append(f"Bsw_b{i} vcc {n} I=(V(vcc)-V({n}))*({M.GOFF}+{M.GON}*V(c_b{i}))\n")
-    assert pin2net[("SW3", "1")] == "+5V"
-    sel = nom(pin2net[("SW3", "2")])
+    assert pin2net[("SW2", "5")] == "+5V"
+    sel = nom(pin2net[("SW2", "6")])
     L.append(pwl("Vc_s", "c_s", [x[2] for x in vec]))
     L.append(f"Bsw_s vcc {sel} I=(V(vcc)-V({sel}))*({M.GOFF}+{M.GON}*V(c_s))\n")
 
@@ -211,7 +205,8 @@ def generar(variante, esquina, ruta_cir, ruta_dat, net_path, parasitos, calibrac
 
     q = [nom(n) for n in pin2net.values() if re.search(r"/[WXYZ]$", n)]
     qq = sorted(set(q))
-    sel_n = nom(pin2net[("U26", "9")])
+    assert pin2net[("U7", "2")].endswith("/SEL_N")
+    sel_n = nom(pin2net[("U7", "2")])
     exp = ["vcc", vin_nodo, sel, sel_n] + d_nets + b_nets + qq + [seg_out[s_] for s_ in list("abcdefg") + ["dp"]] + [led_nodes[s_] for s_ in list("abcdefg") + ["dp"]]
     exp_txt = " ".join(f"v({n})" for n in exp)
     t_fin = T_INI + len(vec) * T_SLOT

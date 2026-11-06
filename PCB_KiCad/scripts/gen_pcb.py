@@ -25,11 +25,11 @@ NET = os.path.join(OUT, PROJ + ".net")
 FPDIR = "/Applications/KiCad/KiCad.app/Contents/SharedSupport/footprints/"
 
 # ---------------------------------------------------------------- geometría (mm)
-W, H = 118.11, 160.02
+W, H = 118.11, 132.08
 Y0 = -3.81                                            # borde superior: franja para el conector de barril
 XC = [10.16 + 15.24 * i for i in range(7)]            # columna del pin 1 de cada slot
-RY = [22.86, 50.8, 78.74, 106.68]                     # fila del pin 1 de cada slot
-RAIL_E = RY[3] + 21.59                                # riel GND inferior (deja lugar a la etiqueta de los CI)
+RY = [22.86, 50.8, 78.74]                             # fila del pin 1 de cada slot
+RAIL_E = RY[-1] + 21.59                               # riel GND inferior (deja lugar a la etiqueta de los CI)
 Y_RBOT = RAIL_E + 10.16                               # pad de señal de los pull-down
 Y_ST = Y_RBOT + 3.81                                  # fila superior de los DIP switch
 Y_SB = Y_ST + 7.62                                    # fila inferior (+5V)
@@ -45,26 +45,23 @@ def yg(ry):
 
 
 SLOTS = {
-    0: {0: "U11", 1: "U14", 2: "U18", 3: "U20", 4: "U23"},
-    1: {0: "U9", 1: "U12", 2: "U15", 3: "U17", 4: "U21", 5: "U24", 6: "U19"},
-    2: {0: "U10", 1: "U13", 2: "U8", 3: "U16", 4: "U22", 5: "U25"},
-    3: {0: "U4", 1: "U5", 2: "U7", 3: "U6", 4: "U1", 5: "U2", 6: "U3"},
+    0: {1: "U15", 2: "U16", 3: "U17", 4: "U18"},
+    1: {0: "U8", 1: "U9", 2: "U10", 3: "U11", 4: "U12", 5: "U13", 6: "U14"},
+    2: {0: "U4", 1: "U5", 2: "U6", 3: "U7", 4: "U1", 5: "U2", 6: "U3"},
 }
 FX_DS1, FY_DS1 = XC[6], RY[0] + 15.24                 # pin 1 del display (abajo a la izquierda)
 SILK_MIN = 0.15                                       # línea mínima de serigrafía en JLCPCB
-U26_X, U26_Y = XC[6], 74.16                           # pin 1 del adaptador
-C28_X, C28_Y = 112.2, 76.2                            # pad de +5V de C28
 SEG_R_ROWS = {"R16": 12.7, "R15": 16.51, "R20": 20.32, "R21": 24.13,
               "R19": 27.94, "R18": 31.75, "R17": 35.56, "R22": 39.37}
 X_RSEG = 85.09
 RPULL_X0, RPULL_STEP = 72.39, 3.81
 RBIN_X0 = 12.7
 SW1_X, SW2_X = 78.74, 13.97
-SW3_X = 34.29
 J1_X, J1_Y = 13.0, 10.19                              # pin central del PJ-202A; frente de la clavija en Y0 + 0,3
-VR1_X, VR1_Y = 27.94, 4.0                             # pin IN del LM2940; OUT queda en línea con el pin 14 de U14
-C27_Y = 8.0
-C26_X, C26_Y = 33.02, 9.0
+VR1_X, VR1_Y = 27.94, 2.6                             # pin 1 (GND) del TO-92; VOUT queda en línea con el pin 14 de U15
+VIN_X, VOUT_X = VR1_X + 2.54, VR1_X + 5.08
+D1_Y = J1_Y                                           # cátodo de D1 en VIN_X, ánodo hacia J1
+C_Y = 7.0                                             # C20 (entrada) y C19 (salida)
 LOGO_X, LOGO_Y, LOGO_ANCHO = 43.0, -1.0, 34.0         # logo del TEC en la franja superior
 MUX7_X, MUX7_Y = 81.0, -2.7                           # logo MUX7, trazado a su tamaño final por trazar_logo_mux7.py
 AUTORES = "Autores: Maickol Fernández y Jordi Pérez"
@@ -72,19 +69,25 @@ AUTORES_XC, AUTORES_Y = 60.0, 8.0
 ZONA_LOGO = (39.5, -2.0, 81.0, 9.2)                   # sin vías bajo el logo y los autores
 
 # Función de cada integrado, que se rotula junto a él
-FUNCION = {
-    "U1": "OR: ENC0", "U2": "OR: ENC1, ENC3", "U3": "OR: ENC2", "U4": "NOR: SEL", "U5": "AND: MUX",
-    "U6": "AND: MUX", "U7": "OR: MUX", "U8": "NOT: SEL, W X Y Z", "U9": "AND: segmento A", "U10": "AND: segmento A",
-    "U11": "OR: segmentos A, C", "U12": "AND: segmentos B, C", "U13": "AND: segmento B", "U14": "OR: segmentos B, C",
-    "U15": "AND: segmentos C, D", "U16": "AND: segmento D", "U17": "AND: segmentos D, E", "U18": "OR: segmento D", "U19": "AND: segmento E",
-    "U20": "OR: segmentos E, G", "U21": "AND: segmentos F, G", "U22": "AND: segmento F", "U23": "OR: segmento F", "U24": "AND: segmento G",
-    "U25": "AND: segmento G",
-}
+FUNCION = {"U1": "OR: ENC0", "U2": "OR: ENC1, ENC3", "U3": "OR: ENC2", "U4": "NAND: MUX Z, Y", "U5": "NAND: MUX Y, X",
+           "U6": "NAND: MUX X, W", "U7": "NOT: SEL, WXYZ, DP"}
+_terminos, _salidas = {}, {}
+for _sg, _, _, _ts, (_c, _) in SEGMENTS:
+    _salidas.setdefault(_c, []).append(_sg.upper())
+    for _t in _ts:
+        _terminos.setdefault(_t[0], [])
+        if _sg not in _terminos[_t[0]]:
+            _terminos[_t[0]].append(_sg)
+FUNCION.update({_c: "NAND: " + ", ".join(sorted(_v)) for _c, _v in _terminos.items()})
+FUNCION.update({_c: "AND: salidas " + ", ".join(_v) for _c, _v in _salidas.items()})
+MUX_IC = ("U4", "U5", "U6")
+INV_IC = "U7"
 LETRA_R = {"R15": "A", "R16": "B", "R17": "C", "R18": "D", "R19": "E", "R20": "F", "R21": "G", "R22": "DP"}
 # Límites de los bloques en la serigrafía
 X_I, X_I_ENTR, X_D, X_R = 5.08, 8.0, 83.3, 113.9      # X_I pasa entre las dos troncales de alimentación
-Y_DEC, Y_DISP, Y_ROW_B, Y_MEDIO, Y_ENTR, Y_FIN = 15.24, 9.5, 43.18, 99.06, 126.4, H - 1.6
-X_ENC, X_R_ENTR, X_BIN, X_SEL = 69.0, 110.6, 27.6, 41.0
+Y_DEC, Y_DISP, Y_ROW_B, Y_MEDIO, Y_ENTR, Y_FIN = 15.24, 9.5, 43.18, 71.12, 98.46, H - 1.6
+X_ENC, X_R_ENTR, X_SEL = 69.0, 110.6, 32.0
+DY = -27.94                                           # la placa perdió una fila de integrados
 
 
 PESO = {"W": 3, "X": 2, "Y": 1, "Z": 0}      # bus de salida del MUX: W es el bit más significativo
@@ -111,7 +114,7 @@ def producto(t):
 OX, OY = 76.2, 63.5                                   # ubicación de la placa dentro de la hoja A3
 # Pads de GND sin conexión al plano: su relleno en F.Cu queda como islita encerrada entre pistas
 # y ya están conectados por B.Cu. Si cambia el ruteo, el DRC avisa con "starved_thermal".
-NO_ZONE = {("C22", "2"), ("C25", "2"), ("DS1", "3"), ("U9", "7"), ("U11", "7"), ("U12", "7"), ("U20", "7"), ("U21", "7")}
+NO_ZONE = {("C9", "2"), ("C10", "2"), ("C11", "2"), ("C12", "2"), ("DS1", "3")}
 
 
 def mm(v):
@@ -274,46 +277,40 @@ class Builder:
                 a, c = w - a, w - c
             self.trazo(x + a, y + b, x + c, y + d, ancho, layer, reg=False)
 
-    def etiqueta_pin(self, ref, pin, texto, w=0.9):
+    def etiqueta_pin(self, ref, pin, texto):
         """Rotula una señal junto al pad de un integrado."""
-        if ref == "U26":
-            return  # Entradas TTL y salidas LED identificadas en el esquema.
         cx, ry = self.pos[ref]
         pin = int(pin)
         if pin <= 7:
-            self.text(texto, cx - 1.2, ry + (pin - 1) * 2.54, 1.1, w, justify="right")
+            self.text(texto, cx - 1.2, ry + (pin - 1) * 2.54, 1.1, 0.9, justify="right")
         else:
-            self.text(texto, cx + 8.82, ry + (14 - pin) * 2.54, 1.1, w, justify="left")
+            self.text(texto, cx + 8.82, ry + (14 - pin) * 2.54, 1.1, 0.9, justify="left")
 
     def etiquetas_de_senal(self):
-        """Salidas de segmento desde su compuerta, punto decimal y bus WXYZ."""
+        """Salidas de segmento desde su compuerta, bus WXYZ y selector."""
         for (ref, pin), net in sorted(self.pins.items()):
             if not ref.startswith("U"):
                 continue
             nombre = net.rsplit("/", 1)[-1]
-            if nombre.startswith("SEG_"):
+            if nombre.startswith("SEG_") and ref not in MUX_IC:
                 self.etiqueta_pin(ref, pin, nombre[4:])
-            elif ref == "U7" and nombre in PESO:
+            elif ref in MUX_IC + (INV_IC,) and nombre in PESO:
                 self.etiqueta_pin(ref, pin, nombre)
-            elif ref == "U8" and nombre in PESO:
-                self.etiqueta_pin(ref, pin, nombre)
-            elif ref == "U8" and nombre[:1] in PESO and nombre.endswith("_N"):
+            elif ref == INV_IC and nombre[:1] in PESO and nombre.endswith("_N"):
                 self.etiqueta_pin(ref, pin, "~{" + nombre[0] + "}")
-            # Bus del selector. Con la habilitación en GND, SEL_ENC = SEL y SEL_BIN = /SEL
-            elif nombre in ("SEL", "SEL_ENC"):
+            elif ref == INV_IC and nombre == "SEL":
                 self.etiqueta_pin(ref, pin, "SEL")
-            elif nombre == "SEL_BIN" or (nombre == "SEL_N" and ref != "U8"):
+            elif ref == INV_IC and nombre == "SEL_N":
                 self.etiqueta_pin(ref, pin, "~{SEL}")
-        self.etiqueta_pin("U8", "2", "~{SEL}/DP", w=0.78)     # además de ir a U4, enciende el punto por R22
 
     def serigrafia_superior(self):
         huecos = {}
         self.etiquetas_de_senal()
         # Datos del curso, bajo el logo MUX7
-        self.text("EL-3307 Diseño Lógico   Rev D", 96.0, 5.9, 1.0, 0.8)
+        self.text("EL-3307 Diseño Lógico   Rev E", 96.0, 5.9, 1.0, 0.8)
         # Entrada de alimentación
         self.text("BATERÍA 9 V", 21.6, -2.4, 1.1, 0.72, bold=True)
-        self.text("7 a 12 V", 21.6, -0.4, 1.0, 0.75)
+        self.text("6 a 12 V", 21.6, -0.4, 1.0, 0.75)
         self.text("Centro +", 21.6, 1.5, 1.0, 0.75)
         self.text("REGULADOR 5 V", VR1_X + 3.2, -2.6, 1.1, 0.85, bold=True)
         # Leyendas de los bloques
@@ -321,8 +318,7 @@ class Builder:
         self.leyenda("DISPLAY", 98.6, Y_DISP, huecos=huecos)
         self.leyenda("MULTIPLEXOR 2 A 1 DE 4 BITS", 28.0, Y_MEDIO, huecos=huecos)
         self.leyenda("CODIFICADOR 10 A 4", 91.5, Y_MEDIO, huecos=huecos)
-        self.leyenda("ENTRADA BINARIA", (X_I_ENTR + X_BIN) / 2, Y_FIN, huecos=huecos, w=0.85)
-        self.leyenda("SELECTOR SEL", (X_BIN + X_SEL) / 2, Y_FIN, huecos=huecos, w=0.85)
+        self.leyenda("BINARIA Y SEL", (X_I_ENTR + X_SEL) / 2, Y_FIN, huecos=huecos, w=0.85)
         self.leyenda("GUÍA DE USO", (X_SEL + X_ENC) / 2, Y_FIN, huecos=huecos, w=0.85)
         self.leyenda("ENTRADA DECIMAL", (X_ENC + X_R_ENTR) / 2, Y_FIN, huecos=huecos, w=0.85)
         # Contorno de los bloques, con esquinas achaflanadas
@@ -340,19 +336,19 @@ class Builder:
         self.tramo(X_I_ENTR - c, Y_ENTR, X_R_ENTR + c, Y_ENTR, huecos)
         for x in (X_ENC,):
             self.tramo(x, Y_MEDIO, x, Y_FIN, huecos)
-        for x in (X_BIN, X_SEL):
+        for x in (X_SEL,):
             self.tramo(x, Y_ENTR, x, Y_FIN, huecos)
         # Flujo de la señal
-        self.flecha(81.9, 129.6, 81.9, 122.4)
-        self.text("D0-D9", 83.65, 124.0, 1.0, 0.75, angle=90)
-        self.flecha(22.2, 129.6, 22.2, 122.4)
-        self.text("B0-B3", 23.7, 124.0, 1.0, 0.75, angle=90)
-        self.flecha(36.6, 129.6, 36.6, 122.4)
-        self.text("SEL", 38.1, 124.4, 1.0, 0.75, angle=90)
-        self.flecha(70.0, 103.2, 65.2, 103.2)
-        self.text("ENC", 67.1, 104.6, 1.0, 0.75)
-        self.flecha(51.0, 102.2, 51.0, 96.2)
-        self.text("W X Y Z", 54.2, 101.9, 1.1, 0.9, bold=True)
+        self.flecha(81.9, 129.6 + DY, 81.9, 122.4 + DY)
+        self.text("D0-D9", 83.65, 124.0 + DY, 1.0, 0.75, angle=90)
+        self.flecha(22.2, 129.6 + DY, 22.2, 122.4 + DY)
+        self.text("B0-B3", 23.7, 124.0 + DY, 1.0, 0.75, angle=90)
+        self.flecha(31.0, 129.6 + DY, 31.0, 126.9 + DY)
+        self.text("SEL", 29.6, 128.3 + DY, 1.0, 0.75, angle=90)
+        self.flecha(70.0, 103.2 + DY, 65.2, 103.2 + DY)
+        self.text("ENC", 67.1, 104.6 + DY, 1.0, 0.75)
+        self.flecha(51.0, 102.2 + DY, 51.0, 96.2 + DY)
+        self.text("W X Y Z", 54.2, 101.9 + DY, 1.1, 0.9, bold=True)
         self.flecha(80.2, 18.4, 85.8, 18.4)
         self.text("A-G", 81.4, 17.2, 1.0, 0.75)
         # Letra de segmento en cada resistencia
@@ -360,41 +356,46 @@ class Builder:
             self.text(LETRA_R[ref], 98.0, y, 1.1, 0.9)
         # Junto a la referencia, como en los integrados: bajo el display pasa el riel de GND con sus vías.
         self.text("5101AS CC", FX_DS1 + 7.6, FY_DS1 - 18.2, 1.0, 0.8)
+        # Tabla de caracteres, en la ranura libre de la fila superior
+        self.text("CARACTERES", 16.8, 18.7, 1.0, 0.8, reg=False)
+        tabla = {sg: terminos for sg, _, _, terminos, _ in SEGMENTS}
+        for v in range(16):
+            on = [sg for sg in "abcdefg" if not funcion(tabla[sg], v)]
+            self.glifo(10.3 + (v % 4) * 3.4, 20.8 + (v // 4) * 4.8, 2.0, 3.2, on)
+        self.zonas_silk.append((9.0, 17.6, 23.7, 40.8))
         # Etiquetas de las entradas
         for n in range(10):
             self.text(f"D{n}", SW1_X + n * 2.54, Y_SB + 2.6, 1.0, 0.7, reg=False)
         for n in range(4):
             self.text(f"B{n}", SW2_X + n * 2.54, Y_SB + 2.6, 1.0, 0.7, reg=False)
             self.text(str(2 ** n), SW2_X + n * 2.54, Y_SB + 4.4, 1.0, 0.7, reg=False)
+        self.text("SEL", SW2_X + 4 * 2.54 + 0.5, Y_SB + 2.6, 1.0, 0.7, reg=False)
         self.text("Peso", SW2_X - 3.2, Y_SB + 4.4, 1.0, 0.7, reg=False)
         self.text("Activar una sola línea a la vez", SW1_X + 11.43, Y_SB + 4.4, 1.0, 0.75, reg=False)
-        self.text("OFF: BINARIA", (X_BIN + X_SEL) / 2, Y_SB + 2.6, 1.0, 0.72, reg=False)
-        self.text("ON: DECIMAL", (X_BIN + X_SEL) / 2, Y_SB + 4.4, 1.0, 0.72, reg=False)
-        self.zonas_silk += [(SW2_X - 5.2, Y_SB + 1.7, X_BIN - 0.3, Y_SB + 5.3), (X_BIN + 0.3, Y_SB + 1.7, X_SEL - 0.3, Y_SB + 5.3),
-                            (X_ENC + 0.3, Y_SB + 1.7, X_R_ENTR - 0.3, Y_SB + 5.3)]
+        self.zonas_silk += [(SW2_X - 5.2, Y_SB + 1.7, X_SEL - 0.3, Y_SB + 5.3), (X_ENC + 0.3, Y_SB + 1.7, X_R_ENTR - 0.3, Y_SB + 5.3)]
         # Guía de uso con un diagrama de bloques mínimo
         x0 = X_SEL + 1.6
         for k, nombre in enumerate(("COD", "MUX", "DEC", "7S")):
             xb = x0 + k * 6.6
-            for a, b, cc, d in ((xb, 128.0, xb + 5, 128.0), (xb + 5, 128.0, xb + 5, 130.6), (xb + 5, 130.6, xb, 130.6), (xb, 130.6, xb, 128.0)):
+            for a, b, cc, d in ((xb, 128.0 + DY, xb + 5, 128.0 + DY), (xb + 5, 128.0 + DY, xb + 5, 130.6 + DY), (xb + 5, 130.6 + DY, xb, 130.6 + DY), (xb, 130.6 + DY, xb, 128.0 + DY)):
                 self.trazo(a, b, cc, d, 0.18, reg=False)
-            self.text(nombre, xb + 2.5, 129.3, 1.0, 0.75, reg=False)
+            self.text(nombre, xb + 2.5, 129.3 + DY, 1.0, 0.75, reg=False)
             if k < 3:
-                self.flecha(xb + 5.1, 129.3, xb + 6.5, 129.3, 0.18)
+                self.flecha(xb + 5.1, 129.3 + DY, xb + 6.5, 129.3 + DY, 0.18)
         lineas = ("1. Batería de 9 V en J1, centro +", "2. SEL en OFF: muestra B3-B0", "    como un dígito de 0 a F", "3. SEL en ON: muestra D0-D9",
-                  "    y enciende el punto", "4. Usar una línea D a la vez", "R1-R14, R23: 470 ohm", "R15-R22: 1 kohm, 1/4 W", "C1-C25, C28: 100 nF", "C26: 100 uF, C27: 470 nF")
+                  "    y enciende el punto", "4. Usar una línea D a la vez", "R1-R14, R23: 4,7 kohm", "R15-R22: 1 kohm, 1/4 W", "C1-C18: 100 nF", "C19, C20: 1 uF")
         for k, ln in enumerate(lineas):
             if ln:
-                self.text(ln, x0 - 0.3, 133.1 + k * 1.95, 1.0, 0.75, justify="left", reg=False)
-        self.zonas_silk.append((X_SEL + 0.3, 127.0, X_ENC - 0.3, Y_FIN - 0.9))
+                self.text(ln, x0 - 0.3, 133.1 + DY + k * 1.95, 1.0, 0.75, justify="left", reg=False)
+        self.zonas_silk.append((X_SEL + 0.3, 127.0 + DY, X_ENC - 0.3, Y_FIN - 0.9))
 
     def serigrafia_inferior(self):
         tabla = {sg: terminos for sg, _, _, terminos, _ in SEGMENTS}
         # Ecuaciones del decodificador
         xa = 83.5
-        self.text("DECODIFICADOR  (1 = SEGMENTO APAGADO)", xa, 1.1, 1.0, 0.8, justify="left", bold=True, layer=B_SilkS, reg=False)
+        self.text("DECODIFICADOR  (A-G: 1 = ENCENDIDO)", xa, 1.1, 1.0, 0.8, justify="left", bold=True, layer=B_SilkS, reg=False)
         for k, (sg, _, _, terminos, _) in enumerate(SEGMENTS):
-            eq = f"{sg.upper()} = " + " + ".join(producto(t[2]) for t in terminos)
+            eq = f"~{{{sg.upper()}}} = " + " + ".join(producto(t[2]) for t in terminos)
             self.text(eq, xa, 3.25 + k * 1.58, 1.0, 0.8, justify="left", layer=B_SilkS, reg=False)
         self.zonas_silk.append((49.0, 0.8, 83.8, 13.0))
         # Codificador y multiplexor
@@ -407,24 +408,29 @@ class Builder:
         # Tabla de verdad, leída desde la cara inferior
         col = [68.4 - k * 2.35 for k in range(12)]
         cab = ["V", "W", "X", "Y", "Z", "A", "B", "C", "D", "E", "F", "G"]
-        y0 = 129.9
+        y0 = 129.9 + DY
         for x, c in zip(col, cab):
             self.text(c, x, y0, 1.0, 0.72, bold=True, layer=B_SilkS, reg=False)
         for v in range(16):
             y = y0 + 2.0 + v * 1.5
-            fila = [f"{v:X}"] + [str((v >> i) & 1) for i in (3, 2, 1, 0)] + ["1" if funcion(tabla[sg], v) else "0" for sg in "abcdefg"]
+            fila = [f"{v:X}"] + [str((v >> i) & 1) for i in (3, 2, 1, 0)] + ["0" if funcion(tabla[sg], v) else "1" for sg in "abcdefg"]
             for x, c in zip(col, fila):
                 self.text(c, x, y, 1.0, 0.72, layer=B_SilkS, reg=False)
         self.trazo(col[0] + 1.2, y0 + 1.05, col[-1] - 1.2, y0 + 1.05, 0.15, B_SilkS, reg=False)
         for k in (1, 5):
             xl = (col[k - 1] + col[k]) / 2
             self.trazo(xl, y0 - 0.7, xl, y0 + 2.0 + 15 * 1.5 + 0.6, 0.15, B_SilkS, reg=False)
-        self.text("TABLA DE VERDAD  (1 = SEGMENTO APAGADO)", 55.5, y0 + 26.7, 1.0, 0.75, bold=True, layer=B_SilkS, reg=False)
-        self.zonas_silk.append((41.0, 128.8, 70.0, y0 + 27.4))
-        # Entre las dos hileras del DIP-20, fuera de las coronas de soldadura.
-        for word, y in (("U26", 80.0), ("HCT", 83.0), ("540", 86.0), ("CC", 89.0)):
-            self.text(word, 105.41, y, 1.0, 0.8, layer=B_SilkS, reg=False)
-        self.zonas_silk.append((103.0, 79.0, 107.8, 90.0))
+        self.text("TABLA DE VERDAD  (1 = SEGMENTO ENCENDIDO)", 55.5, y0 + 26.7, 1.0, 0.75, bold=True, layer=B_SilkS, reg=False)
+        self.zonas_silk.append((41.0, 128.8 + DY, 70.0, y0 + 27.4))
+        # Nombres de los segmentos, en la ranura libre
+        xg, yg_, wg, hg = 13.1, 21.6, 7.2, 12.0
+        self.text("SEGMENTOS", 16.7, 19.3, 1.1, 0.9, bold=True, layer=B_SilkS, reg=False)
+        self.glifo(xg, yg_, wg, hg, "abcdefg", 0.45, B_SilkS, invertir=True)
+        for letra, dx, dy in (("A", wg / 2, 1.2), ("B", 1.3, hg / 4), ("C", 1.3, 3 * hg / 4), ("D", wg / 2, hg - 1.2), ("E", wg - 1.3, 3 * hg / 4),
+                              ("F", wg - 1.3, hg / 4), ("G", wg / 2, hg / 2 + 1.2)):
+            self.text(letra, xg + dx, yg_ + dy, 1.2, 1.0, layer=B_SilkS, reg=False)
+        self.text("DP: entrada decimal", 16.7, 36.0, 1.0, 0.72, layer=B_SilkS, reg=False)
+        self.zonas_silk.append((9.4, 18.2, 24.0, 37.2))
 
     def line(self, x1, y1, x2, y2, layer=Edge_Cuts, width=0.1):
         s = pcbnew.PCB_SHAPE(self.board)
@@ -552,9 +558,9 @@ class Builder:
             self.nets[n] = ni
 
         tb = b.GetTitleBlock()
-        tb.SetTitle("Decodificador hexadecimal de 7 segmentos con compuertas 74LS")
+        tb.SetTitle("Decodificador hexadecimal de 7 segmentos con compuertas 74HC")
         tb.SetDate("2026-11-06")
-        tb.SetRevision("D")
+        tb.SetRevision("E")
         tb.SetCompany("Tecnológico de Costa Rica - EL-3307 Diseño Lógico")
 
         # contorno con esquinas redondeadas
@@ -569,8 +575,8 @@ class Builder:
         self.arc(r, H - r, r, H, 90)
 
         # circuitos integrados y desacople
-        vcc_taps = {i: [X_VCC] for i in range(4)}
-        gnd_taps = {i: [X_GND] for i in range(5)}
+        vcc_taps = {i: [X_VCC] for i in range(len(RY))}
+        gnd_taps = {i: [X_GND] for i in range(len(RY) + 1)}
         for row, cols in SLOTS.items():
             ry = RY[row]
             for col, ref in cols.items():
@@ -582,8 +588,8 @@ class Builder:
                 self.zonas_silk.append((cx - 0.6, ry + 17.1, cx + 8.2, ry + 18.2))
                 self.pos[ref] = (cx, ry)
                 # La función se separa más donde hay etiquetas de señal en los pines vecinos
-                dx = {"U4": 9.9, "U5": 12.2, "U6": 12.2, "U7": 10.75, "U8": 12.2}.get(ref, 10.7)
-                dy = {"U5": 8.89, "U6": 8.89, "U7": 11.4, "U13": 8.9}.get(ref, 7.62)   # en el hueco entre etiquetas
+                dx = {"U7": 11.7}.get(ref, 10.7)
+                dy = {"U6": 10.0, "U7": 9.0}.get(ref, 7.62)   # debajo de las etiquetas de U7
                 self.text(FUNCION[ref], cx + dx, ry + dy, 1.0, 0.75, angle=90)
                 cref = "C" + ref[1:]
                 cap = self.place(cref, cx + 7.62, ry - 3.81, 180)
@@ -599,35 +605,40 @@ class Builder:
                 self.via(cx + 2.62, yg(ry), "GND")
                 gnd_taps[row].append(cx + 2.62)
                 # pin 7 -> riel GND de la fila siguiente, por B.Cu
-                self.track(cx, ry + 15.24, cx, RAIL_E if row == 3 else ry + 19.05, B_Cu, 0.6, "GND")
+                self.track(cx, ry + 15.24, cx, RAIL_E if row == len(RY) - 1 else ry + 19.05, B_Cu, 0.6, "GND")
                 gnd_taps[row + 1].append(cx)
 
-        # conector de barril, regulador y capacitores
-        vin = self.pins[("J1", "1")]
+        # Conector de barril, diodo de protección, regulador y capacitores
+        vbat, vin = self.pins[("J1", "1")], self.pins[("VR1", "2")]
         fp = self.place("J1", J1_X, J1_Y, 270)      # la entrada de la clavija mira al borde superior
         self.field(fp.Reference(), 21.5, 3.9)
+        fp = self.place("D1", VIN_X, D1_Y, 180)     # cátodo a la derecha, hacia VIN
+        self.field(fp.Reference(), VIN_X - 7.6, D1_Y + 2.2, 0, 1.0, 0.8)
+        self.field(fp.Value(), VIN_X - 4.2, D1_Y + 2.2, 0, 1.0, 0.75)
+        self.zonas_silk.append((VIN_X - 9.2, D1_Y + 1.7, VIN_X - 0.2, D1_Y + 2.7))
         fp = self.place("VR1", VR1_X, VR1_Y)
-        self.field(fp.Reference(), VR1_X - 1.0, -0.8)
-        self.field(fp.Value(), VR1_X + 6.0, -0.8, 0, 1.0, 0.75)
-        cap = self.place("C27", VR1_X, C27_Y, 180)
-        self.field(cap.Reference(), VR1_X - 2.5, C27_Y, 0, 1.0, 0.8)
-        fp = self.place("C26", C26_X, C26_Y)
-        self.field(fp.Reference(), C26_X + 6.0, C26_Y)
-        # VIN por F.Cu: pin central -> C27 -> entrada del regulador
-        self.track(J1_X, J1_Y, VR1_X, J1_Y, F_Cu, 1.0, vin)
-        self.track(VR1_X, J1_Y, VR1_X, C27_Y, F_Cu, 1.0, vin)
-        self.track(VR1_X, C27_Y, VR1_X, VR1_Y, F_Cu, 1.0, vin)
-        # Salida por F.Cu: regulador -> C26 -> vía del riel +5V, en línea con el pin 14 de U14
-        self.track(C26_X, VR1_Y, C26_X, C26_Y, F_Cu, 1.0, "+5V")
-        self.track(C26_X, C26_Y, C26_X, yv(RY[0]), F_Cu, 1.0, "+5V")
-        # Retorno por B.Cu: manga del jack -> C27 -> riel GND; regulador y C26 directo al riel
-        xgc27 = VR1_X - 5.0
-        self.track(J1_X, J1_Y - 6.0, xgc27, J1_Y - 6.0, B_Cu, 1.0, "GND")
-        self.track(xgc27, J1_Y - 6.0, xgc27, C27_Y, B_Cu, 1.0, "GND")
-        self.track(xgc27, C27_Y, xgc27, yg(RY[0]), B_Cu, 1.0, "GND")
-        self.track(VR1_X + 2.54, VR1_Y, VR1_X + 2.54, yg(RY[0]), B_Cu, 1.0, "GND")
-        self.track(C26_X + 2.5, C26_Y, C26_X + 2.5, yg(RY[0]), B_Cu, 1.0, "GND")
-        gnd_taps[0] += [xgc27, VR1_X + 2.54, C26_X + 2.5]
+        self.field(fp.Reference(), VOUT_X + 2.6, 1.3)
+        self.field(fp.Value(), VOUT_X + 2.2, -0.8, 0, 1.0, 0.72)
+        self.zonas_silk += [(VOUT_X + 1.3, 0.8, VOUT_X + 3.9, 1.8), (VOUT_X - 4.0, -1.3, VOUT_X + 8.4, -0.3)]
+        cap = self.place("C20", VIN_X, C_Y, 180)
+        self.field(cap.Reference(), VIN_X - 2.5, C_Y, 0, 1.0, 0.8)
+        cap = self.place("C19", VOUT_X, C_Y)
+        self.field(cap.Reference(), VOUT_X + 2.5, C_Y, 0, 1.0, 0.8)
+        # VBAT y VIN por F.Cu: pin central -> D1 -> C20 -> entrada del regulador
+        self.track(J1_X, J1_Y, VIN_X - 10.16, J1_Y, F_Cu, 1.0, vbat)
+        self.track(VIN_X, D1_Y, VIN_X, C_Y, F_Cu, 1.0, vin)
+        self.track(VIN_X, C_Y, VIN_X, VR1_Y, F_Cu, 1.0, vin)
+        # Salida por F.Cu: regulador -> C19 -> vía del riel +5V, en línea con el pin 14 de U15
+        self.track(VOUT_X, VR1_Y, VOUT_X, C_Y, F_Cu, 1.0, "+5V")
+        self.track(VOUT_X, C_Y, VOUT_X, yv(RY[0]), F_Cu, 1.0, "+5V")
+        # Retorno por B.Cu: manga del jack -> C20 -> riel GND; regulador y C19 directo al riel
+        xgc = VIN_X - 5.0
+        self.track(J1_X, J1_Y - 6.0, xgc, J1_Y - 6.0, B_Cu, 1.0, "GND")
+        self.track(xgc, J1_Y - 6.0, xgc, C_Y, B_Cu, 1.0, "GND")
+        self.track(xgc, C_Y, xgc, yg(RY[0]), B_Cu, 1.0, "GND")
+        self.track(VR1_X, VR1_Y, VR1_X, yg(RY[0]), B_Cu, 1.0, "GND")
+        self.track(VOUT_X + 5.0, C_Y, VOUT_X + 5.0, yg(RY[0]), B_Cu, 1.0, "GND")
+        gnd_taps[0] += [xgc, VR1_X, VOUT_X + 5.0]
 
         # display
         fp = self.place("DS1", FX_DS1, FY_DS1, 90)
@@ -639,29 +650,6 @@ class Builder:
         self.track(xca, y3, xca, yg(RY[1]), F_Cu, 0.6, "GND")
         self.via(xca, yg(RY[1]), "GND")
         gnd_taps[1].append(xca)
-
-        # Octal inversor TTL: bloque libre de la derecha, bajo U19.
-        fp = self.place("U26", U26_X, U26_Y)
-        self.field(fp.Reference(), 99.7, 84.0, angle=90, h=1.0, w=0.75)
-        self.field(fp.Value(), 111.2, 86.0, angle=90, h=1.0, w=0.6)
-        self.text("INV: A-G, DP", 112.7, 86.0, 1.0, 0.75, angle=90)
-        self.zonas_silk += [(99.2, 82.0, 100.2, 86.0), (110.7, 82.5, 111.7, 89.5)]
-        # Desacople como en los demás integrados: pin 20 -> capacitor, GND del capacitor al riel.
-        # C28 queda dentro del marco de serigrafía (X_R).
-        x20 = U26_X + 7.62
-        cap = self.place("C28", C28_X, C28_Y, 90)
-        self.field(cap.Reference(), C28_X + 2.7, C28_Y - 2.5, angle=90)
-        self.zonas_silk.append((C28_X + 2.2, C28_Y - 4.0, C28_X + 3.2, C28_Y - 1.0))
-        self.track(x20, U26_Y, C28_X, U26_Y, F_Cu, 0.6, "+5V")
-        self.track(C28_X, U26_Y, C28_X, C28_Y, F_Cu, 0.6, "+5V")
-        self.track(x20, U26_Y, x20, yv(RY[2]), F_Cu, 0.6, "+5V")
-        self.via(x20, yv(RY[2]), "+5V")
-        vcc_taps[2].append(x20)
-        self.track(C28_X, C28_Y - 5.0, C28_X, yg(RY[2]), B_Cu, 0.6, "GND")
-        gnd_taps[2].append(C28_X)
-        # Pin 10 al riel GND de la fila siguiente, igual que el pin 7 de los DIP-14
-        self.track(U26_X, U26_Y + 22.86, U26_X, yg(RY[3]), B_Cu, 0.6, "GND")
-        gnd_taps[3].append(U26_X)
 
         # resistencias de segmentos
         for ref, y in SEG_R_ROWS.items():
@@ -676,22 +664,20 @@ class Builder:
             x = RPULL_X0 + n * RPULL_STEP
             fp = self.place(f"R{n + 1}", x, Y_RBOT, 90)
             self.field(fp.Reference(), x, Y_RBOT - 5.08, 90, 1.0, 0.8)
-            gnd_taps[4].append(x)
+            gnd_taps[len(RY)].append(x)
         for n in range(4):
             x = RBIN_X0 + n * RPULL_STEP
             fp = self.place(f"R{n + 11}", x, Y_RBOT, 90)
             self.field(fp.Reference(), x, Y_RBOT - 5.08, 90, 1.0, 0.8)
-            gnd_taps[4].append(x)
+            gnd_taps[len(RY)].append(x)
 
         fp = self.place("SW1", SW1_X, Y_SB, 90)
         self.field(fp.Reference(), SW1_X - 4.2, Y_ST + 3.81, 90)
         fp = self.place("SW2", SW2_X, Y_SB, 90)
         self.field(fp.Reference(), SW2_X - 4.2, Y_ST + 3.81, 90)
-        fp = self.place("SW3", SW3_X, Y_SB, 90)
-        self.field(fp.Reference(), SW3_X - 3.6, Y_ST + 3.81, 90)
-        fp = self.place("R23", SW3_X, Y_RBOT, 90)
-        self.field(fp.Reference(), SW3_X, Y_RBOT - 5.08, 90, 1.0, 0.8)
-        gnd_taps[4].append(SW3_X)
+        fp = self.place("R23", RBIN_X0 + 4 * RPULL_STEP, Y_RBOT, 90)
+        self.field(fp.Reference(), RBIN_X0 + 4 * RPULL_STEP, Y_RBOT - 5.08, 90, 1.0, 0.8)
+        gnd_taps[len(RY)].append(RBIN_X0 + 4 * RPULL_STEP)
 
         # agujeros de montaje
         for ref, x, y in (("H1", 3.81, Y0 + 3.81), ("H2", W - 3.81, Y0 + 3.81), ("H3", 3.81, H - 3.81), ("H4", W - 3.81, H - 3.81)):
@@ -710,16 +696,16 @@ class Builder:
                 self.keepout(*z)
 
         # rieles horizontales de B.Cu
-        for row in range(4):
+        for row in range(len(RY)):
             self.chain_h(yv(RY[row]), vcc_taps[row], B_Cu, 0.8, "+5V")
             self.chain_h(yg(RY[row]), gnd_taps[row], B_Cu, 0.8, "GND")
             self.via(X_VCC, yv(RY[row]), "+5V")
             self.via(X_GND, yg(RY[row]), "GND")
-        self.chain_h(RAIL_E, gnd_taps[4], B_Cu, 0.8, "GND")
+        self.chain_h(RAIL_E, gnd_taps[len(RY)], B_Cu, 0.8, "GND")
         self.via(X_GND, RAIL_E, "GND")
 
         # riel +5V de los conmutadores
-        sw_x = [X_VCC] + [SW1_X + n * 2.54 for n in range(10)] + [SW2_X + n * 2.54 for n in range(4)] + [SW3_X]
+        sw_x = [X_VCC] + [SW1_X + n * 2.54 for n in range(10)] + [SW2_X + n * 2.54 for n in range(5)]
         self.chain_h(Y_SB, sw_x, B_Cu, 0.8, "+5V")
         self.via(X_VCC, Y_SB, "+5V")
 

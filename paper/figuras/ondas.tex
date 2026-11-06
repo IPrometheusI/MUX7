@@ -6,7 +6,7 @@
 
 % ===== TUNABLES =====
 \def\vnorm{6.5}     % escala de voltaje por carril
-\def\tmax{350}      % ns
+\def\tmax{300}      % ns
 % ====================
 \newcommand{\carril}[4]{% archivo, columna, carril, color
   \addplot[#4, line width=0.7pt, no markers] table[col sep=comma, x=t_ns, y expr=\thisrow{#2}/\vnorm+#3] {#1};

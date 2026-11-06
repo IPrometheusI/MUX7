@@ -1,1 +1,1 @@
-(sym_lib_table (version 7) (lib (name "Decodificador_7S") (type "KiCad") (uri "${KIPRJMOD}/Decodificador_7S.kicad_sym") (options "") (descr "Project display and TTL adapter")))
+(sym_lib_table (version 7) (lib (name "Decodificador_7S") (type "KiCad") (uri "${KIPRJMOD}/Decodificador_7S.kicad_sym") (options "") (descr "Compuertas 74HC, regulador y display")))

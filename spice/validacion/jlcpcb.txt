@@ -1,10 +1,6 @@
-Placa contra los límites publicados de JLCPCB para 2 capas, FR-4, 1,6 mm y 1 oz.
-Límites: https://jlcpcb.com/capabilities/pcb-capabilities, consulta del 2026-11-06.
-Medición propia: no sustituye la revisión que hace JLCPCB al subir los gerbers.
-
 Medida                                                        Placa   Límite  
 Ancho de placa (mm), máx. 670                               118.210  670.000  OK  
-Alto de placa (mm), máx. 600                                163.930  600.000  OK  
+Alto de placa (mm), máx. 600                                135.990  600.000  OK  
 Ancho mínimo de pista                                         0.250    0.100  OK  
 Taladro mínimo de vía                                         0.400    0.150  OK  preferido 0,20
 Diámetro mínimo de vía                                        0.800    0.250  OK  
@@ -15,24 +11,18 @@ Agujero PTH máximo                                            1.100    6.300  O
 Agujero NPTH mínimo                                           3.200    0.500  OK  
 Ranura metalizada, ancho mínimo (J1-1)                        1.000    0.500  OK  
 Ranura: largo / ancho mínimo                                  3.000    2.000  OK  3 ranuras
-Agujero de pad a agujero de pad (VR1-2 / VR1-3)               1.440    0.450  OK  
-Agujero de pad a agujero de vía (U23-5 / vía)                 0.836    0.450  OK  se aplica el límite de pad, el más exigente
-Agujero de vía a agujero de vía (vía / vía)                   0.620    0.200  OK  
-Agujero PTH a pista (U1-2 / ENC3)                             0.602    0.280  OK  recomendado 0,35
-Agujero de vía a pista (vía / Net-(U20-Pad9))                 0.402    0.200  OK  
+Agujero de pad a agujero de pad (C19-1 / C20-1)               1.740    0.450  OK  
+Agujero de pad a agujero de vía (U11-8 / vía)                 0.835    0.450  OK  se aplica el límite de pad, el más exigente
+Agujero de vía a agujero de vía (vía / vía)                   1.398    0.200  OK  
+Agujero PTH a pista (C18-2 / SEG_A)                           0.602    0.280  OK  recomendado 0,35
+Agujero de vía a pista (vía / T16)                            0.402    0.200  OK  
 Agujero NPTH a pista (H3- / +5V)                              4.739    0.200  OK  
-Separación mínima entre pads (VR1-1 / VR1-2)                  0.635    0.100  OK  cota inferior por caja
+Separación mínima entre pads (DS1-1 / DS1-2)                  0.840    0.100  OK  cota inferior por caja
 Expansión de máscara del diseño (mm), 1:1                     0.000    0.000  OK  
 Línea mínima de serigrafía                                    0.150    0.150  OK  0 líneas bajo 0,15
 Alto mínimo de texto                                          1.000    1.000  OK  
 Trazo mínimo de texto                                         0.150    0.150  OK  
-Serigrafía a pad (serigrafía de C6 / C6-2)                    0.165    0.150  OK  0 pares bajo 0,15
-Cobre al borde (pista)                                        2.946    0.200  OK  
-Anchos de línea de serigrafía por origen: [(('tablero', 0.15), 3), (('Package_TO_SOT_THT', 0.15), 7), (('Resistor_THT', 0.15), 69), (('Capacitor_THT', 0.15), 299), (('Package_DIP', 0.15), 156), (('Button_Switch_THT', 0.15), 63), (('Decodificador_7S', 0.15), 10), (('tablero', 0.18), 25), (('tablero', 0.2), 35), (('tablero', 0.25), 18)]
+Serigrafía a pad (serigrafía de C7 / C7-2)                    0.165    0.150  OK  0 pares bajo 0,15
+Cobre al borde (pista)                                        3.310    0.200  OK  
+Anchos de línea de serigrafía por origen: [(('tablero', 0.15), 3), (('Capacitor_THT', 0.15), 120), (('Package_DIP', 0.15), 108), (('Resistor_THT', 0.15), 69), (('Decodificador_7S', 0.15), 10), (('Button_Switch_THT', 0.15), 57), (('Package_TO_SOT_THT', 0.15), 5), (('Diode_THT', 0.15), 6), (('tablero', 0.18), 25), (('tablero', 0.2), 33)]
 Fallos: 0 de 25
-
-Separación de cobre: 0,20 mm como mínimo, por el DRC del proyecto (JLCPCB pide 0,10 mm).
-Cobre al borde en zonas: 0,30 mm como mínimo, por el DRC del proyecto (JLCPCB pide 0,20 mm).
-Vías tapadas por máscara: 522 aperturas por cara, las de los pads.
-Logos, medidos aparte sobre sus polígonos: MUX7 no tiene tramos bajo 0,15 mm. El logo del
-Tecnológico sí: 5,7 % de su tinta, en 11 tramos largos. Se imprimen, pero pueden salir tenues.

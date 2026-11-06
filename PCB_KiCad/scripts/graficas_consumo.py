@@ -13,11 +13,11 @@ OUT = os.path.dirname(HERE)
 RES = os.path.join(os.path.dirname(OUT), "spice", "results")
 IMG = os.path.join(os.path.dirname(OUT), "docs", "images")
 
-# Límites: hojas de datos de LM2940, SN74HCT540 y 5101AS. RθJA es el mismo valor supuesto del paper.
-I_VR1 = 1.0                 # A
-TJ_MAX, TA, RTH = 125, 25, 60
-P_VR1 = (TJ_MAX - TA) / RTH  # W, en TO-220 sin disipador
-I_U26 = 6e-3                # A, corriente de salida en alto
+# Límites: hojas de datos de MCP1702, 74HC y 5101AS
+I_VR1 = 0.25                # A
+TJ_MAX, TA, RTH = 125, 25, 131.9
+P_VR1 = (TJ_MAX - TA) / RTH  # W, en TO-92
+I_SAL = 4e-3                # A, corriente con la que las hojas especifican VOH
 I_LED = 30e-3               # A, continua por segmento
 VBAT, RBAT = 9.0, 1.5       # esquina típica
 
@@ -80,11 +80,11 @@ def indicadores(tip, alta):
     cy, r = 182, 76
     datos = [
         (tip["ibat_max"], alta["ibat_max"], I_VR1, "Corriente de VR1",
-         f"{tip['ibat_max'] * 1e3:.0f}{NBSP}mA de 1{NBSP}A", f"peor esquina: {alta['ibat_max'] * 1e3:.0f}{NBSP}mA"),
+         f"{tip['ibat_max'] * 1e3:.0f}{NBSP}mA de 250{NBSP}mA", f"peor esquina: {alta['ibat_max'] * 1e3:.0f}{NBSP}mA"),
         (tip["preg_max"], alta["preg_max"], P_VR1, "Disipación de VR1",
          f"{coma(tip['preg_max'])}{NBSP}W de {coma(P_VR1)}{NBSP}W", f"peor esquina: {coma(alta['preg_max'])}{NBSP}W"),
-        (tip["i_seg_max"], alta["i_seg_max"], I_U26, "Salida de U26",
-         f"{coma(tip['i_seg_max'] * 1e3)}{NBSP}mA de 6{NBSP}mA", f"peor esquina: {coma(alta['i_seg_max'] * 1e3)}{NBSP}mA"),
+        (tip["i_seg_max"], alta["i_seg_max"], I_SAL, "Salida de compuerta",
+         f"{coma(tip['i_seg_max'] * 1e3)}{NBSP}mA de 4{NBSP}mA", f"peor esquina: {coma(alta['i_seg_max'] * 1e3)}{NBSP}mA"),
         (tip["i_seg_max"], alta["i_seg_max"], I_LED, "Segmento del display",
          f"{coma(tip['i_seg_max'] * 1e3)}{NBSP}mA de 30{NBSP}mA", f"peor esquina: {coma(alta['i_seg_max'] * 1e3)}{NBSP}mA"),
     ]
@@ -102,9 +102,9 @@ def balance(tip):
     f = max(tip["filas"], key=lambda x: x["ibat"])
     leds = sum(f["seg"].values())
     partes = [("Regulador VR1 (calor)", f["preg"]),
-              ("Compuertas 74LS y U26", (f["icc"] - leds) * f["vcc"]),
               ("Segmentos y resistencias", leds * f["vcc"]),
-              ("Resistencia de la batería", f["ibat"] ** 2 * RBAT)]
+              ("Pull-down y compuertas", (f["icc"] - leds) * f["vcc"]),
+              ("Diodo D1 y batería", f["vd"] * f["ibat"] + f["ibat"] ** 2 * RBAT)]
     total = VBAT * f["ibat"]
     assert abs(sum(p for _, p in partes) - total) / total < 0.01, "El balance de potencia no cierra"
     ancho, alto = 860, 214
@@ -135,11 +135,11 @@ def digitos(tip):
     filas = [f for f in tip["filas"] if f["etq"].startswith("BIN")]
     ancho, alto = 860, 336
     x0, x1, y0, y1 = 66, ancho - 28, 84, 288
-    tope = 200.0
+    tope = 40.0
     y = lambda v: y1 - (y1 - y0) * v / tope
     c = (f'<text class="h" x="28" y="38">Corriente de batería por dígito, en mA</text>'
-         f'<text class="s" x="28" y="60">Entrada binaria, condición típica. Depende de qué compuertas quedan en bajo y de cuántos segmentos encienden.</text>\n')
-    for v in (0, 50, 100, 150, 200):
+         f'<text class="s" x="28" y="60">Entrada binaria, condición típica. Casi toda la corriente es de los segmentos encendidos.</text>\n')
+    for v in (0, 10, 20, 30, 40):
         c += (f'<line x1="{x0}" y1="{y(v):.1f}" x2="{x1}" y2="{y(v):.1f}" stroke="{BASE if v == 0 else REJILLA}"/>'
               f'<text class="e" x="{x0 - 10}" y="{y(v) + 4:.1f}" text-anchor="end" style="font-variant-numeric:tabular-nums">{v}</text>\n')
     banda = (x1 - x0) / len(filas)
@@ -181,9 +181,9 @@ def main():
     for f in filas:
         print(f"| `{f['valor']:X}` | {f['ibat'] * 1e3:.0f} mA | {coma(VBAT * f['ibat'])} W |")
     print("Límites:", f"VR1 {tip['ibat_max'] / I_VR1:.1%}/{alta['ibat_max'] / I_VR1:.1%}", f"P {tip['preg_max'] / P_VR1:.1%}/{alta['preg_max'] / P_VR1:.1%}",
-          f"U26 {tip['i_seg_max'] / I_U26:.1%}/{alta['i_seg_max'] / I_U26:.1%}", f"LED {tip['i_seg_max'] / I_LED:.1%}/{alta['i_seg_max'] / I_LED:.1%}",
+          f"salida {tip['i_seg_max'] / I_SAL:.1%}/{alta['i_seg_max'] / I_SAL:.1%}", f"LED {tip['i_seg_max'] / I_LED:.1%}/{alta['i_seg_max'] / I_LED:.1%}",
           "Tj", round(TA + tip["preg_max"] * RTH), round(TA + alta["preg_max"] * RTH), "ibat", round(tip["ibat_min"] * 1e3, 1), round(tip["ibat_max"] * 1e3, 1),
-          "Pin", round(VBAT * tip["ibat_min"], 2), round(VBAT * tip["ibat_max"], 2), "autonomía", round(200 / (tip["ibat_max"] * 1e3), 1), round(300 / (tip["ibat_min"] * 1e3), 1))
+          "Pin", round(VBAT * tip["ibat_min"], 2), round(VBAT * tip["ibat_max"], 2), "autonomía", round(450 / (tip["ibat_max"] * 1e3), 1), round(450 / (tip["ibat_min"] * 1e3), 1))
 
 
 if __name__ == "__main__":

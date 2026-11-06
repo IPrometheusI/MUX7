@@ -19,8 +19,8 @@ for L in F B; do
 done
 $CLI pcb export pdf --layers "F.SilkS,Edge.Cuts" --mode-single --black-and-white -o figuras/pcb_serigrafia.pdf "$K/Decodificador_7S.kicad_pcb" >/dev/null 2>&1
 $CLI pcb export pdf --layers "B.SilkS,Edge.Cuts" --mode-single --black-and-white --mirror -o figuras/pcb_serigrafia_inf.pdf "$K/Decodificador_7S.kicad_pcb" >/dev/null 2>&1
-$CLI pcb render --side bottom --width 1500 --height 2090 --background opaque --quality high --floor -o figuras/pcb_3d_inf.png "$K/Decodificador_7S.kicad_pcb" >/dev/null 2>&1
-$CLI pcb render --side top --width 1500 --height 2090 --background opaque --quality high --floor -o figuras/pcb_3d_sup.png "$K/Decodificador_7S.kicad_pcb" >/dev/null 2>&1
+$CLI pcb render --side bottom --width 1500 --height 1730 --background opaque --quality high --floor -o figuras/pcb_3d_inf.png "$K/Decodificador_7S.kicad_pcb" >/dev/null 2>&1
+$CLI pcb render --side top --width 1500 --height 1730 --background opaque --quality high --floor -o figuras/pcb_3d_sup.png "$K/Decodificador_7S.kicad_pcb" >/dev/null 2>&1
 $CLI pcb render --rotate '-35,0,20' --zoom 0.92 --width 1700 --height 1300 --background opaque --quality high --floor -o figuras/pcb_3d_iso.png "$K/Decodificador_7S.kicad_pcb" >/dev/null 2>&1
 $CLI sch export pdf --no-background-color -o figuras/esquematico.pdf "$K/Decodificador_7S.kicad_sch" >/dev/null 2>&1
 

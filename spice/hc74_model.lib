@@ -1,0 +1,122 @@
+* Modelo de comportamiento de compuertas 74HC para ngspice.
+*
+* No es un modelo de transistores: reproduce lo que garantizan las hojas de datos de TI
+* (niveles, corriente de entrada, consumo y retardo). Cada compuerta tiene:
+*   - Entrada: fuga (RIN) y capacitancia (CIN).
+*   - Umbral: funcion suave centrada en VTH.
+*   - Retardo: un polo de primer orden con constante TR en subida y TF en bajada.
+*   - Salida: CMOS, con una resistencia RH hacia VCC y otra RL hacia tierra.
+*   - Consumo: ICQ de reposo, repartido entre las compuertas del integrado.
+*
+* Los parametros globales (VTH, VSW, RIN, CIN, RH, RL) los define el banco de prueba
+* segun la esquina que se simule.
+
+.func xin(v) {0.5*(1+tanh((v-VTH)/VSW))}
+
+.subckt HC_NOT a y vcc TR=10n TF=10n ICQ=0.3u
+Ria a 0 {RIN}
+Cia a 0 {CIN}
+Bf f 0 V = 1-xin(V(a))
+Bd 0 n I = (V(f)-V(n))*1p/((V(f)>V(n)) ? TR : TF)
+Cn n 0 1p
+Bhi vcc y I = V(n)*(V(vcc)-V(y))/RH
+Blo y 0 I = (1-V(n))*V(y)/RL
+Rlk y 0 100Meg
+Bcc vcc 0 I = ICQ
+.ends
+
+.subckt HC_OR2 a b y vcc TR=10n TF=10n ICQ=0.5u
+Ria a 0 {RIN}
+Rib b 0 {RIN}
+Cia a 0 {CIN}
+Cib b 0 {CIN}
+Bf f 0 V = 1-(1-xin(V(a)))*(1-xin(V(b)))
+Bd 0 n I = (V(f)-V(n))*1p/((V(f)>V(n)) ? TR : TF)
+Cn n 0 1p
+Bhi vcc y I = V(n)*(V(vcc)-V(y))/RH
+Blo y 0 I = (1-V(n))*V(y)/RL
+Rlk y 0 100Meg
+Bcc vcc 0 I = ICQ
+.ends
+
+.subckt HC_NAND2 a b y vcc TR=10n TF=10n ICQ=0.5u
+Ria a 0 {RIN}
+Rib b 0 {RIN}
+Cia a 0 {CIN}
+Cib b 0 {CIN}
+Bf f 0 V = 1-xin(V(a))*xin(V(b))
+Bd 0 n I = (V(f)-V(n))*1p/((V(f)>V(n)) ? TR : TF)
+Cn n 0 1p
+Bhi vcc y I = V(n)*(V(vcc)-V(y))/RH
+Blo y 0 I = (1-V(n))*V(y)/RL
+Rlk y 0 100Meg
+Bcc vcc 0 I = ICQ
+.ends
+
+.subckt HC_NAND3 a b c y vcc TR=10n TF=10n ICQ=0.7u
+Ria a 0 {RIN}
+Rib b 0 {RIN}
+Ric c 0 {RIN}
+Cia a 0 {CIN}
+Cib b 0 {CIN}
+Cic c 0 {CIN}
+Bf f 0 V = 1-xin(V(a))*xin(V(b))*xin(V(c))
+Bd 0 n I = (V(f)-V(n))*1p/((V(f)>V(n)) ? TR : TF)
+Cn n 0 1p
+Bhi vcc y I = V(n)*(V(vcc)-V(y))/RH
+Blo y 0 I = (1-V(n))*V(y)/RL
+Rlk y 0 100Meg
+Bcc vcc 0 I = ICQ
+.ends
+
+.subckt HC_NAND4 a b c d y vcc TR=10n TF=10n ICQ=1u
+Ria a 0 {RIN}
+Rib b 0 {RIN}
+Ric c 0 {RIN}
+Rid d 0 {RIN}
+Cia a 0 {CIN}
+Cib b 0 {CIN}
+Cic c 0 {CIN}
+Cid d 0 {CIN}
+Bf f 0 V = 1-xin(V(a))*xin(V(b))*xin(V(c))*xin(V(d))
+Bd 0 n I = (V(f)-V(n))*1p/((V(f)>V(n)) ? TR : TF)
+Cn n 0 1p
+Bhi vcc y I = V(n)*(V(vcc)-V(y))/RH
+Blo y 0 I = (1-V(n))*V(y)/RL
+Rlk y 0 100Meg
+Bcc vcc 0 I = ICQ
+.ends
+
+.subckt HC_AND3 a b c y vcc TR=10n TF=10n ICQ=0.7u
+Ria a 0 {RIN}
+Rib b 0 {RIN}
+Ric c 0 {RIN}
+Cia a 0 {CIN}
+Cib b 0 {CIN}
+Cic c 0 {CIN}
+Bf f 0 V = xin(V(a))*xin(V(b))*xin(V(c))
+Bd 0 n I = (V(f)-V(n))*1p/((V(f)>V(n)) ? TR : TF)
+Cn n 0 1p
+Bhi vcc y I = V(n)*(V(vcc)-V(y))/RH
+Blo y 0 I = (1-V(n))*V(y)/RL
+Rlk y 0 100Meg
+Bcc vcc 0 I = ICQ
+.ends
+
+.subckt HC_AND4 a b c d y vcc TR=10n TF=10n ICQ=1u
+Ria a 0 {RIN}
+Rib b 0 {RIN}
+Ric c 0 {RIN}
+Rid d 0 {RIN}
+Cia a 0 {CIN}
+Cib b 0 {CIN}
+Cic c 0 {CIN}
+Cid d 0 {CIN}
+Bf f 0 V = xin(V(a))*xin(V(b))*xin(V(c))*xin(V(d))
+Bd 0 n I = (V(f)-V(n))*1p/((V(f)>V(n)) ? TR : TF)
+Cn n 0 1p
+Bhi vcc y I = V(n)*(V(vcc)-V(y))/RH
+Blo y 0 I = (1-V(n))*V(y)/RL
+Rlk y 0 100Meg
+Bcc vcc 0 I = ICQ
+.ends

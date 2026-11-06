@@ -27,23 +27,22 @@ API = "https://api.mouser.com/api/v1/search/partnumber?apiKey="
 
 # Valor en el esquemático -> (número de parte, nota). Dimensiones comprobadas en cada hoja de datos.
 PARTES = {
-    "74LS32": ("SN74LS32N", ""),
-    "74LS21": ("SN74LS21N", ""),
-    "74LS11": ("SN74LS11N", ""),
-    "74LS08": ("SN74LS08N", ""),
-    "74LS02": ("SN74LS02N", ""),
-    "74LS04": ("SN74LS04N", ""),
-    "SN74HCT540N": ("SN74HCT540N", ""),
-    "LM2940CT-5.0": ("LM2940CT-5.0/NOPB", ""),
+    "74HC00": ("SN74HC00N", ""),
+    "74HC04": ("SN74HC04N", ""),
+    "74HC10": ("SN74HC10N", ""),
+    "74HC11": ("SN74HC11N", ""),
+    "74HC20": ("SN74HC20N", ""),
+    "74HC21": ("SN74HC21N", ""),
+    "74HC32": ("SN74HC32N", ""),
+    "MCP1702-5002E/TO": ("MCP1702-5002E/TO", "TO-92 de 1,27 mm entre patas: abrirlas a 2,54 mm. Pines: 1 GND, 2 VIN, 3 VOUT"),
+    "1N5817": ("1N5817-TP", "Protección contra inversión de polaridad; la banda va hacia VR1"),
     "PJ-202A 5.5x2.1mm": ("PJ-202A", ""),
-    "470": ("MFR-25FBF52-470R", ""),
+    "4.7k": ("MFR-25FBF52-4K7", ""),
     "1k": ("MFR-25FBF52-1K", ""),
     "100nF": ("K104K15X7RF53H5", ""),
-    "470nF": ("FG28X7R1H474KRT06", ""),
-    "100uF 16V": ("EEU-FC1C101", ""),
+    "1uF": ("FG24X7R1H105KRT06", "Separación de patas de 5 mm"),
     "SW_DIP_x10": ("DS01C-254-L-10BE", "Paso de 2,54 mm y filas de 7,62 mm; cuerpo de 9,9 x 26,8 mm"),
-    "SW_DIP_x04": ("DS01-254-L-04BE", "Paso de 2,54 mm y filas de 7,62 mm; cuerpo de 9,9 x 11,6 mm"),
-    "SW_DIP_x01": ("DS01-254-S-01BE", "Paso de 2,54 mm y filas de 7,62 mm; cuerpo de 9,9 x 4,0 mm"),
+    "SW_DIP_x05": ("DS01C-254-L-05BE", "Paso de 2,54 mm y filas de 7,62 mm"),
 }
 
 # Lo que se compra fuera de Mouser. Precio leído a mano de la página: revisarlo al volver a generar.

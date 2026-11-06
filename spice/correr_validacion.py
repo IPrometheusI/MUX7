@@ -56,10 +56,11 @@ def evaluar(info, datos, vth, esq):
         fila["ok_niveles"] = all(i > I_ON or i < I_OFF for i in fila["seg"].values())
         fila["icc"] = -datos["i(v5)"][m].mean()
         fila["vcc"] = datos["vcc"][m].mean()
-        # Valores de continua: con 0,47 uF y la resistencia de la batería, tau ronda 0,7 us y
+        # Valores de continua: con 1 uF y la resistencia de la batería, tau supera 1 us y
         # la entrada no se asienta en un vector de 1 us, así que se calculan desde el consumo.
         fila["ibat"] = fila["icc"] + esq["IQ"]
-        fila["vin"] = esq["VBAT"] - esq["RBAT"] * fila["ibat"]
+        fila["vd"] = M.vd(fila["ibat"])
+        fila["vin"] = esq["VBAT"] - esq["RBAT"] * fila["ibat"] - fila["vd"]
         fila["preg"] = (fila["vin"] - fila["vcc"]) * fila["icc"] + fila["vin"] * esq["IQ"]
         # Asentamiento: de la primera entrada que cruza VTH al último cruce de una salida
         ent = list(info["d"]) + list(info["b"]) + [info["sel"]]

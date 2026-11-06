@@ -5,7 +5,7 @@ reglas, no mediciones: la placa aún no se ha fabricado.
 
 ## Simulación SPICE
 
-Simula la placa completa en ngspice con un modelo de comportamiento de las compuertas 74LS,
+Simula la placa completa en ngspice con un modelo de comportamiento de las compuertas 74HC,
 calibrado con las hojas de datos de TI. El netlist sale de `Decodificador_7S.net` y las
 capacitancias de red, de las pistas de la PCB.
 
@@ -20,7 +20,7 @@ python3 caracterizar.py
 python3 correr_validacion.py ../PCB_KiCad/Decodificador_7S.net
 ```
 
-- `ls74_model.lib`: modelo de las compuertas.
+- `hc74_model.lib`: modelo de las compuertas.
 - `modelo.py`: datos de las hojas de datos y definición de las esquinas.
 - `results/resumen.json`: resultado de cada corrida. Los netlists generados quedan en
   `results/corridas/`, que no se versiona.

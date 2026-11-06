@@ -2,25 +2,25 @@
 	(version "E")
 	(design
 		(source "/Users/lockheed/Desktop/Github/MUX7/PCB_KiCad/Decodificador_7S.kicad_sch")
-		(date "2026-11-06T04:27:33")
+		(date "2026-11-06T05:38:14")
 		(tool "Eeschema 10.0.1")
 		(sheet
 			(number "1")
 			(name "/")
 			(tstamps "/")
 			(title_block
-				(title "Decodificador hexadecimal de 7 segmentos con compuertas 74LS")
+				(title "Decodificador hexadecimal a 7 segmentos en 74HC")
 				(company "Tecnológico de Costa Rica - EL-3307 Diseño Lógico")
-				(rev "D")
+				(rev "E")
 				(date "2026-11-06")
 				(source "Decodificador_7S.kicad_sch")
 				(comment
 					(number "1")
-					(value "Réplica de multisim/Circuitos_Unidos.ms14 para PCB con integrados DIP")
+					(value "con integrados DIP")
 				)
 				(comment
 					(number "2")
-					(value "")
+					(value "Parte de multisim/Circuitos_Unidos.ms14, corregido y reescrito en 74HC, para PCB")
 				)
 				(comment
 					(number "3")
@@ -59,16 +59,16 @@
 			(title_block
 				(title "Entradas y codificador 10 a 4")
 				(company "Tecnológico de Costa Rica - EL-3307 Diseño Lógico")
-				(rev "D")
+				(rev "E")
 				(date "2026-11-06")
 				(source "entradas_codificador.kicad_sch")
 				(comment
 					(number "1")
-					(value "Interruptores con pull-down de 470 Ω: una entrada LS flotante se lee como 1")
+					(value "durar menos de 500 ns")
 				)
 				(comment
 					(number "2")
-					(value "")
+					(value "Pull-down de 4,7 kΩ: una entrada CMOS no puede flotar y su flanco de bajada debe")
 				)
 				(comment
 					(number "3")
@@ -107,16 +107,16 @@
 			(title_block
 				(title "Multiplexor 2 a 1 de 4 bits")
 				(company "Tecnológico de Costa Rica - EL-3307 Diseño Lógico")
-				(rev "D")
+				(rev "E")
 				(date "2026-11-06")
 				(source "mux.kicad_sch")
 				(comment
 					(number "1")
-					(value "La entrada de habilitación de las NOR va a GND: en Circuitos_Unidos.ms14 quedó flotando, y en TTL flotante = 1")
+					(value "se eliminó: en la PCB siempre estaba activa")
 				)
 				(comment
 					(number "2")
-					(value "")
+					(value "Forma NAND-NAND: salida = SEL * ENCn + ~SEL * BINn. La habilitación del original")
 				)
 				(comment
 					(number "3")
@@ -153,18 +153,18 @@
 			(name "/Decodificador/")
 			(tstamps "/20c6ac38-f11f-5d43-8a30-e9b03020fe23/")
 			(title_block
-				(title "Decodificador hexadecimal a 7 segmentos (ánodo común)")
+				(title "Decodificador a 7 segmentos (cátodo común)")
 				(company "Tecnológico de Costa Rica - EL-3307 Diseño Lógico")
-				(rev "D")
+				(rev "E")
 				(date "2026-11-06")
 				(source "decodificador.kicad_sch")
 				(comment
 					(number "1")
-					(value "Salida activa en bajo: la suma de minitérminos indica cuando el segmento se APAGA")
+					(value "enciende el segmento")
 				)
 				(comment
 					(number "2")
-					(value "")
+					(value "Cada término es una NAND y cada salida una AND: la salida, activa en alto,")
 				)
 				(comment
 					(number "3")
@@ -201,18 +201,18 @@
 			(name "/Display/")
 			(tstamps "/7cf504cb-6b90-5f45-a4ab-a61e6e85a850/")
 			(title_block
-				(title "Display 5101AS de cátodo común con adaptador TTL")
+				(title "Display 5101AS de cátodo común")
 				(company "Tecnológico de Costa Rica - EL-3307 Diseño Lógico")
-				(rev "D")
+				(rev "E")
 				(date "2026-11-06")
 				(source "display.kicad_sch")
 				(comment
 					(number "1")
-					(value "U26 SN74HCT540N invierte A-G y DP; R15-R22 = 1 kΩ, aproximadamente 3 mA por LED")
+					(value "datos admite 4 mA")
 				)
 				(comment
 					(number "2")
-					(value "")
+					(value "Cada compuerta 74HC entrega unos 3 mA por una resistencia de 1 kΩ; la hoja de")
 				)
 				(comment
 					(number "3")
@@ -251,16 +251,16 @@
 			(title_block
 				(title "Alimentación, desacople y compuertas libres")
 				(company "Tecnológico de Costa Rica - EL-3307 Diseño Lógico")
-				(rev "D")
+				(rev "E")
 				(date "2026-11-06")
 				(source "alimentacion.kicad_sch")
 				(comment
 					(number "1")
-					(value "Batería de 9 V por J1, regulador LM2940 a 5 V. Un capacitor de 100 nF por integrado.")
+					(value "V. Un capacitor de 100 nF por integrado.")
 				)
 				(comment
 					(number "2")
-					(value "")
+					(value "Batería de 9 V por J1, D1 contra inversión de polaridad y regulador MCP1702 a 5")
 				)
 				(comment
 					(number "3")
@@ -296,7 +296,7 @@
 	(components
 		(comp
 			(ref "R1")
-			(value "470")
+			(value "4.7k")
 			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
 			(description "Resistor")
 			(fields
@@ -350,7 +350,7 @@
 		)
 		(comp
 			(ref "R2")
-			(value "470")
+			(value "4.7k")
 			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
 			(description "Resistor")
 			(fields
@@ -404,7 +404,7 @@
 		)
 		(comp
 			(ref "R3")
-			(value "470")
+			(value "4.7k")
 			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
 			(description "Resistor")
 			(fields
@@ -458,7 +458,7 @@
 		)
 		(comp
 			(ref "R4")
-			(value "470")
+			(value "4.7k")
 			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
 			(description "Resistor")
 			(fields
@@ -512,7 +512,7 @@
 		)
 		(comp
 			(ref "R5")
-			(value "470")
+			(value "4.7k")
 			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
 			(description "Resistor")
 			(fields
@@ -566,7 +566,7 @@
 		)
 		(comp
 			(ref "R6")
-			(value "470")
+			(value "4.7k")
 			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
 			(description "Resistor")
 			(fields
@@ -620,7 +620,7 @@
 		)
 		(comp
 			(ref "R7")
-			(value "470")
+			(value "4.7k")
 			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
 			(description "Resistor")
 			(fields
@@ -674,7 +674,7 @@
 		)
 		(comp
 			(ref "R8")
-			(value "470")
+			(value "4.7k")
 			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
 			(description "Resistor")
 			(fields
@@ -728,7 +728,7 @@
 		)
 		(comp
 			(ref "R9")
-			(value "470")
+			(value "4.7k")
 			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
 			(description "Resistor")
 			(fields
@@ -782,7 +782,7 @@
 		)
 		(comp
 			(ref "R10")
-			(value "470")
+			(value "4.7k")
 			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
 			(description "Resistor")
 			(fields
@@ -836,7 +836,7 @@
 		)
 		(comp
 			(ref "R11")
-			(value "470")
+			(value "4.7k")
 			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
 			(description "Resistor")
 			(fields
@@ -890,7 +890,7 @@
 		)
 		(comp
 			(ref "R12")
-			(value "470")
+			(value "4.7k")
 			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
 			(description "Resistor")
 			(fields
@@ -944,7 +944,7 @@
 		)
 		(comp
 			(ref "R13")
-			(value "470")
+			(value "4.7k")
 			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
 			(description "Resistor")
 			(fields
@@ -998,7 +998,7 @@
 		)
 		(comp
 			(ref "R14")
-			(value "470")
+			(value "4.7k")
 			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
 			(description "Resistor")
 			(fields
@@ -1052,7 +1052,7 @@
 		)
 		(comp
 			(ref "R23")
-			(value "470")
+			(value "4.7k")
 			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
 			(description "Resistor")
 			(fields
@@ -1214,22 +1214,22 @@
 		)
 		(comp
 			(ref "SW2")
-			(value "SW_DIP_x04")
-			(footprint "Button_Switch_THT:SW_DIP_SPSTx04_Slide_9.78x12.34mm_W7.62mm_P2.54mm")
-			(description "4x DIP Switch, Single Pole Single Throw (SPST) switch, small symbol")
+			(value "SW_DIP_x05")
+			(footprint "Button_Switch_THT:SW_DIP_SPSTx05_Slide_9.78x14.88mm_W7.62mm_P2.54mm")
+			(description "5x DIP Switch, Single Pole Single Throw (SPST) switch, small symbol")
 			(fields
 				(field
-					(name "Footprint") "Button_Switch_THT:SW_DIP_SPSTx04_Slide_9.78x12.34mm_W7.62mm_P2.54mm")
+					(name "Footprint") "Button_Switch_THT:SW_DIP_SPSTx05_Slide_9.78x14.88mm_W7.62mm_P2.54mm")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "4x DIP Switch, Single Pole Single Throw (SPST) switch, small symbol")
+					(name "Description") "5x DIP Switch, Single Pole Single Throw (SPST) switch, small symbol")
 			)
 			(libsource
 				(lib "Switch")
-				(part "SW_DIP_x04")
-				(description "4x DIP Switch, Single Pole Single Throw (SPST) switch, small symbol")
+				(part "SW_DIP_x05")
+				(description "5x DIP Switch, Single Pole Single Throw (SPST) switch, small symbol")
 			)
 			(property
 				(name "Sheetname")
@@ -1245,7 +1245,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "SW?DIP?x4*")
+				(value "SW?DIP?x5*")
 			)
 			(sheetpath
 				(names "/Entradas/")
@@ -1269,6 +1269,15 @@
 							(num "4")
 						)
 						(pin
+							(num "5")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
 							(num "8")
 						)
 						(pin
@@ -1277,85 +1286,40 @@
 						(pin
 							(num "6")
 						)
-						(pin
-							(num "5")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "SW3")
-			(value "SW_DIP_x01")
-			(footprint "Button_Switch_THT:SW_DIP_SPSTx01_Slide_9.78x4.72mm_W7.62mm_P2.54mm")
-			(description "1x DIP Switch, Single Pole Single Throw (SPST) switch, small symbol")
-			(fields
-				(field
-					(name "Footprint") "Button_Switch_THT:SW_DIP_SPSTx01_Slide_9.78x4.72mm_W7.62mm_P2.54mm")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "1x DIP Switch, Single Pole Single Throw (SPST) switch, small symbol")
-			)
-			(libsource
-				(lib "Switch")
-				(part "SW_DIP_x01")
-				(description "1x DIP Switch, Single Pole Single Throw (SPST) switch, small symbol")
-			)
-			(property
-				(name "Sheetname")
-				(value "Entradas")
-			)
-			(property
-				(name "Sheetfile")
-				(value "entradas_codificador.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "dip switch")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "SW?DIP?x1*")
-			)
-			(sheetpath
-				(names "/Entradas/")
-				(tstamps "/d390fa95-67ba-5455-b7a2-436dffd96cf5/")
-			)
-			(tstamps "4f5c977e-8d16-5891-a295-6b361c76beb9")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
 					)
 				)
 			)
 		)
 		(comp
 			(ref "U1")
-			(value "74LS32")
+			(value "74HC32")
 			(footprint "Package_DIP:DIP-14_W7.62mm")
-			(datasheet "http://www.ti.com/lit/gpn/sn74LS32")
-			(description "Quad 2-input OR")
+			(datasheet "https://www.ti.com/lit/ds/symlink/sn74hc32.pdf")
+			(description "Cuatro OR de 2 entradas, salidas de 4 mA")
 			(fields
+				(field
+					(name "MPN") "SN74HC32N")
+				(field
+					(name "Manufacturer") "Texas Instruments")
 				(field
 					(name "Footprint") "Package_DIP:DIP-14_W7.62mm")
 				(field
-					(name "Datasheet") "http://www.ti.com/lit/gpn/sn74LS32")
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/sn74hc32.pdf")
 				(field
-					(name "Description") "Quad 2-input OR")
+					(name "Description") "Cuatro OR de 2 entradas, salidas de 4 mA")
 			)
 			(libsource
-				(lib "74xx")
-				(part "74LS32")
-				(description "Quad 2-input OR")
+				(lib "Decodificador_7S")
+				(part "74HC32")
+				(description "Cuatro OR de 2 entradas, salidas de 4 mA")
+			)
+			(property
+				(name "MPN")
+				(value "SN74HC32N")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Texas Instruments")
 			)
 			(property
 				(name "Sheetname")
@@ -1371,14 +1335,14 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "DIP?14*")
+				(value "DIP*W7.62mm*")
 			)
 			(sheetpath
 				(names "/Entradas/")
 				(tstamps "/d390fa95-67ba-5455-b7a2-436dffd96cf5/")
 			)
-			(tstamps "863bc007-c1e4-5aa3-b273-f8f85ee768a8" "95141dd1-b32b-5ed8-aafb-ce681383e1d5"
-				"4982201b-d3fb-59a0-854d-c894cb14f271" "1151debe-7630-589b-964a-6f1da85051cb"
+			(tstamps "863bc007-c1e4-5aa3-b273-f8f85ee768a8" "4982201b-d3fb-59a0-854d-c894cb14f271"
+				"95141dd1-b32b-5ed8-aafb-ce681383e1d5" "1151debe-7630-589b-964a-6f1da85051cb"
 			)
 			(units
 				(unit
@@ -1452,22 +1416,34 @@
 		)
 		(comp
 			(ref "U2")
-			(value "74LS32")
+			(value "74HC32")
 			(footprint "Package_DIP:DIP-14_W7.62mm")
-			(datasheet "http://www.ti.com/lit/gpn/sn74LS32")
-			(description "Quad 2-input OR")
+			(datasheet "https://www.ti.com/lit/ds/symlink/sn74hc32.pdf")
+			(description "Cuatro OR de 2 entradas, salidas de 4 mA")
 			(fields
+				(field
+					(name "MPN") "SN74HC32N")
+				(field
+					(name "Manufacturer") "Texas Instruments")
 				(field
 					(name "Footprint") "Package_DIP:DIP-14_W7.62mm")
 				(field
-					(name "Datasheet") "http://www.ti.com/lit/gpn/sn74LS32")
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/sn74hc32.pdf")
 				(field
-					(name "Description") "Quad 2-input OR")
+					(name "Description") "Cuatro OR de 2 entradas, salidas de 4 mA")
 			)
 			(libsource
-				(lib "74xx")
-				(part "74LS32")
-				(description "Quad 2-input OR")
+				(lib "Decodificador_7S")
+				(part "74HC32")
+				(description "Cuatro OR de 2 entradas, salidas de 4 mA")
+			)
+			(property
+				(name "MPN")
+				(value "SN74HC32N")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Texas Instruments")
 			)
 			(property
 				(name "Sheetname")
@@ -1483,14 +1459,14 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "DIP?14*")
+				(value "DIP*W7.62mm*")
 			)
 			(sheetpath
 				(names "/Entradas/")
 				(tstamps "/d390fa95-67ba-5455-b7a2-436dffd96cf5/")
 			)
-			(tstamps "48b11f35-d3dd-5681-95dc-170817f6803e" "6cb18e7c-5686-5cde-8775-da0832a2056e"
-				"5ab9d348-341a-5b53-bda2-f4db9f1f7f7d" "268987e9-35f9-5492-bacf-277bc3c6c532"
+			(tstamps "5ab9d348-341a-5b53-bda2-f4db9f1f7f7d" "48b11f35-d3dd-5681-95dc-170817f6803e"
+				"6cb18e7c-5686-5cde-8775-da0832a2056e" "268987e9-35f9-5492-bacf-277bc3c6c532"
 			)
 			(units
 				(unit
@@ -1564,22 +1540,34 @@
 		)
 		(comp
 			(ref "U3")
-			(value "74LS32")
+			(value "74HC32")
 			(footprint "Package_DIP:DIP-14_W7.62mm")
-			(datasheet "http://www.ti.com/lit/gpn/sn74LS32")
-			(description "Quad 2-input OR")
+			(datasheet "https://www.ti.com/lit/ds/symlink/sn74hc32.pdf")
+			(description "Cuatro OR de 2 entradas, salidas de 4 mA")
 			(fields
+				(field
+					(name "MPN") "SN74HC32N")
+				(field
+					(name "Manufacturer") "Texas Instruments")
 				(field
 					(name "Footprint") "Package_DIP:DIP-14_W7.62mm")
 				(field
-					(name "Datasheet") "http://www.ti.com/lit/gpn/sn74LS32")
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/sn74hc32.pdf")
 				(field
-					(name "Description") "Quad 2-input OR")
+					(name "Description") "Cuatro OR de 2 entradas, salidas de 4 mA")
 			)
 			(libsource
-				(lib "74xx")
-				(part "74LS32")
-				(description "Quad 2-input OR")
+				(lib "Decodificador_7S")
+				(part "74HC32")
+				(description "Cuatro OR de 2 entradas, salidas de 4 mA")
+			)
+			(property
+				(name "MPN")
+				(value "SN74HC32N")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Texas Instruments")
 			)
 			(property
 				(name "Sheetname")
@@ -1595,7 +1583,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "DIP?14*")
+				(value "DIP*W7.62mm*")
 			)
 			(sheetpath
 				(names "/Entradas/")
@@ -1676,22 +1664,34 @@
 		)
 		(comp
 			(ref "U4")
-			(value "74LS02")
+			(value "74HC00")
 			(footprint "Package_DIP:DIP-14_W7.62mm")
-			(datasheet "http://www.ti.com/lit/gpn/sn74ls02")
-			(description "quad 2-input NOR gate")
+			(datasheet "https://www.ti.com/lit/ds/symlink/sn74hc00.pdf")
+			(description "Cuatro NAND de 2 entradas, salidas de 4 mA")
 			(fields
+				(field
+					(name "MPN") "SN74HC00N")
+				(field
+					(name "Manufacturer") "Texas Instruments")
 				(field
 					(name "Footprint") "Package_DIP:DIP-14_W7.62mm")
 				(field
-					(name "Datasheet") "http://www.ti.com/lit/gpn/sn74ls02")
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/sn74hc00.pdf")
 				(field
-					(name "Description") "quad 2-input NOR gate")
+					(name "Description") "Cuatro NAND de 2 entradas, salidas de 4 mA")
 			)
 			(libsource
-				(lib "74xx")
-				(part "74LS02")
-				(description "quad 2-input NOR gate")
+				(lib "Decodificador_7S")
+				(part "74HC00")
+				(description "Cuatro NAND de 2 entradas, salidas de 4 mA")
+			)
+			(property
+				(name "MPN")
+				(value "SN74HC00N")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Texas Instruments")
 			)
 			(property
 				(name "Sheetname")
@@ -1703,29 +1703,31 @@
 			)
 			(property
 				(name "ki_keywords")
-				(value "TTL Nor2")
+				(value "TTL nand 2-input")
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "SO14* DIP*W7.62mm*")
+				(value "DIP*W7.62mm*")
 			)
 			(sheetpath
 				(names "/MUX/")
 				(tstamps "/b97d4fdb-5e6d-5e64-8e41-ac0a9374e2bc/")
 			)
-			(tstamps "ac143551-a13e-55e9-9e7d-1fbcd007aaa5" "531e8b8d-b31e-5eb1-859f-e77301adab94")
+			(tstamps "ac143551-a13e-55e9-9e7d-1fbcd007aaa5" "82a81e7c-85a2-507f-946d-d62b82d3f7db"
+				"97b0f68f-acc3-55a0-864b-9fc376659e9c" "531e8b8d-b31e-5eb1-859f-e77301adab94"
+			)
 			(units
 				(unit
 					(name "A")
 					(pins
 						(pin
+							(num "1")
+						)
+						(pin
 							(num "2")
 						)
 						(pin
 							(num "3")
-						)
-						(pin
-							(num "1")
 						)
 					)
 				)
@@ -1733,13 +1735,13 @@
 					(name "B")
 					(pins
 						(pin
+							(num "4")
+						)
+						(pin
 							(num "5")
 						)
 						(pin
 							(num "6")
-						)
-						(pin
-							(num "4")
 						)
 					)
 				)
@@ -1747,13 +1749,13 @@
 					(name "C")
 					(pins
 						(pin
-							(num "8")
-						)
-						(pin
 							(num "9")
 						)
 						(pin
 							(num "10")
+						)
+						(pin
+							(num "8")
 						)
 					)
 				)
@@ -1761,13 +1763,13 @@
 					(name "D")
 					(pins
 						(pin
-							(num "11")
-						)
-						(pin
 							(num "12")
 						)
 						(pin
 							(num "13")
+						)
+						(pin
+							(num "11")
 						)
 					)
 				)
@@ -1786,22 +1788,34 @@
 		)
 		(comp
 			(ref "U5")
-			(value "74LS08")
+			(value "74HC00")
 			(footprint "Package_DIP:DIP-14_W7.62mm")
-			(datasheet "http://www.ti.com/lit/gpn/sn74LS08")
-			(description "Quad And2")
+			(datasheet "https://www.ti.com/lit/ds/symlink/sn74hc00.pdf")
+			(description "Cuatro NAND de 2 entradas, salidas de 4 mA")
 			(fields
+				(field
+					(name "MPN") "SN74HC00N")
+				(field
+					(name "Manufacturer") "Texas Instruments")
 				(field
 					(name "Footprint") "Package_DIP:DIP-14_W7.62mm")
 				(field
-					(name "Datasheet") "http://www.ti.com/lit/gpn/sn74LS08")
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/sn74hc00.pdf")
 				(field
-					(name "Description") "Quad And2")
+					(name "Description") "Cuatro NAND de 2 entradas, salidas de 4 mA")
 			)
 			(libsource
-				(lib "74xx")
-				(part "74LS08")
-				(description "Quad And2")
+				(lib "Decodificador_7S")
+				(part "74HC00")
+				(description "Cuatro NAND de 2 entradas, salidas de 4 mA")
+			)
+			(property
+				(name "MPN")
+				(value "SN74HC00N")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Texas Instruments")
 			)
 			(property
 				(name "Sheetname")
@@ -1813,7 +1827,7 @@
 			)
 			(property
 				(name "ki_keywords")
-				(value "TTL and2")
+				(value "TTL nand 2-input")
 			)
 			(property
 				(name "ki_fp_filters")
@@ -1898,22 +1912,34 @@
 		)
 		(comp
 			(ref "U6")
-			(value "74LS08")
+			(value "74HC00")
 			(footprint "Package_DIP:DIP-14_W7.62mm")
-			(datasheet "http://www.ti.com/lit/gpn/sn74LS08")
-			(description "Quad And2")
+			(datasheet "https://www.ti.com/lit/ds/symlink/sn74hc00.pdf")
+			(description "Cuatro NAND de 2 entradas, salidas de 4 mA")
 			(fields
+				(field
+					(name "MPN") "SN74HC00N")
+				(field
+					(name "Manufacturer") "Texas Instruments")
 				(field
 					(name "Footprint") "Package_DIP:DIP-14_W7.62mm")
 				(field
-					(name "Datasheet") "http://www.ti.com/lit/gpn/sn74LS08")
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/sn74hc00.pdf")
 				(field
-					(name "Description") "Quad And2")
+					(name "Description") "Cuatro NAND de 2 entradas, salidas de 4 mA")
 			)
 			(libsource
-				(lib "74xx")
-				(part "74LS08")
-				(description "Quad And2")
+				(lib "Decodificador_7S")
+				(part "74HC00")
+				(description "Cuatro NAND de 2 entradas, salidas de 4 mA")
+			)
+			(property
+				(name "MPN")
+				(value "SN74HC00N")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Texas Instruments")
 			)
 			(property
 				(name "Sheetname")
@@ -1925,7 +1951,7 @@
 			)
 			(property
 				(name "ki_keywords")
-				(value "TTL and2")
+				(value "TTL nand 2-input")
 			)
 			(property
 				(name "ki_fp_filters")
@@ -1935,8 +1961,8 @@
 				(names "/MUX/")
 				(tstamps "/b97d4fdb-5e6d-5e64-8e41-ac0a9374e2bc/")
 			)
-			(tstamps "5ec152c2-2811-5fad-a5c8-9c31f1929069" "ecaf87ec-1ed4-5844-b41b-a5bb6eea8faf"
-				"21bf17d3-ffba-5190-a909-e4a1540acea6" "014d907a-9e7f-57d9-b635-b9794a432159"
+			(tstamps "ecaf87ec-1ed4-5844-b41b-a5bb6eea8faf" "21bf17d3-ffba-5190-a909-e4a1540acea6"
+				"5ec152c2-2811-5fad-a5c8-9c31f1929069" "014d907a-9e7f-57d9-b635-b9794a432159"
 			)
 			(units
 				(unit
@@ -2010,134 +2036,34 @@
 		)
 		(comp
 			(ref "U7")
-			(value "74LS32")
+			(value "74HC04")
 			(footprint "Package_DIP:DIP-14_W7.62mm")
-			(datasheet "http://www.ti.com/lit/gpn/sn74LS32")
-			(description "Quad 2-input OR")
+			(datasheet "https://www.ti.com/lit/ds/symlink/sn74hc04.pdf")
+			(description "Seis inversores, salidas de 4 mA")
 			(fields
+				(field
+					(name "MPN") "SN74HC04N")
+				(field
+					(name "Manufacturer") "Texas Instruments")
 				(field
 					(name "Footprint") "Package_DIP:DIP-14_W7.62mm")
 				(field
-					(name "Datasheet") "http://www.ti.com/lit/gpn/sn74LS32")
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/sn74hc04.pdf")
 				(field
-					(name "Description") "Quad 2-input OR")
+					(name "Description") "Seis inversores, salidas de 4 mA")
 			)
 			(libsource
-				(lib "74xx")
-				(part "74LS32")
-				(description "Quad 2-input OR")
+				(lib "Decodificador_7S")
+				(part "74HC04")
+				(description "Seis inversores, salidas de 4 mA")
 			)
 			(property
-				(name "Sheetname")
-				(value "MUX")
+				(name "MPN")
+				(value "SN74HC04N")
 			)
 			(property
-				(name "Sheetfile")
-				(value "mux.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "TTL Or2")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "DIP?14*")
-			)
-			(sheetpath
-				(names "/MUX/")
-				(tstamps "/b97d4fdb-5e6d-5e64-8e41-ac0a9374e2bc/")
-			)
-			(tstamps "cff5c9bc-8487-5add-8d42-01cb7d369e81" "d294c818-0255-5777-8812-357d384f5356"
-				"318fbf68-287d-5299-a3a7-52388639f860" "07eb2e48-f63f-5ad0-9a25-a2e9118fec17"
-			)
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "3")
-						)
-					)
-				)
-				(unit
-					(name "B")
-					(pins
-						(pin
-							(num "4")
-						)
-						(pin
-							(num "5")
-						)
-						(pin
-							(num "6")
-						)
-					)
-				)
-				(unit
-					(name "C")
-					(pins
-						(pin
-							(num "9")
-						)
-						(pin
-							(num "10")
-						)
-						(pin
-							(num "8")
-						)
-					)
-				)
-				(unit
-					(name "D")
-					(pins
-						(pin
-							(num "12")
-						)
-						(pin
-							(num "13")
-						)
-						(pin
-							(num "11")
-						)
-					)
-				)
-				(unit
-					(name "E")
-					(pins
-						(pin
-							(num "14")
-						)
-						(pin
-							(num "7")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "U8")
-			(value "74LS04")
-			(footprint "Package_DIP:DIP-14_W7.62mm")
-			(datasheet "http://www.ti.com/lit/gpn/sn74LS04")
-			(description "Hex Inverter")
-			(fields
-				(field
-					(name "Footprint") "Package_DIP:DIP-14_W7.62mm")
-				(field
-					(name "Datasheet") "http://www.ti.com/lit/gpn/sn74LS04")
-				(field
-					(name "Description") "Hex Inverter")
-			)
-			(libsource
-				(lib "74xx")
-				(part "74LS04")
-				(description "Hex Inverter")
+				(name "Manufacturer")
+				(value "Texas Instruments")
 			)
 			(property
 				(name "Sheetname")
@@ -2153,13 +2079,13 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "DIP*W7.62mm* SSOP?14* TSSOP?14*")
+				(value "DIP*W7.62mm*")
 			)
 			(sheetpath
 				(names "/MUX/")
 				(tstamps "/b97d4fdb-5e6d-5e64-8e41-ac0a9374e2bc/")
 			)
-			(tstamps "4038aec8-e555-5fa9-a607-583d349a018e")
+			(tstamps "cff5c9bc-8487-5add-8d42-01cb7d369e81" "1b6f8c9e-fa14-5a05-b7d6-157b4c12525b")
 			(units
 				(unit
 					(name "A")
@@ -2241,23 +2167,35 @@
 			)
 		)
 		(comp
-			(ref "U9")
-			(value "74LS21")
+			(ref "U8")
+			(value "74HC20")
 			(footprint "Package_DIP:DIP-14_W7.62mm")
-			(datasheet "http://www.ti.com/lit/gpn/sn74LS21")
-			(description "Dual 4-input AND")
+			(datasheet "https://www.ti.com/lit/ds/symlink/sn74hc20.pdf")
+			(description "Dos NAND de 4 entradas, salidas de 4 mA")
 			(fields
+				(field
+					(name "MPN") "SN74HC20N")
+				(field
+					(name "Manufacturer") "Texas Instruments")
 				(field
 					(name "Footprint") "Package_DIP:DIP-14_W7.62mm")
 				(field
-					(name "Datasheet") "http://www.ti.com/lit/gpn/sn74LS21")
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/sn74hc20.pdf")
 				(field
-					(name "Description") "Dual 4-input AND")
+					(name "Description") "Dos NAND de 4 entradas, salidas de 4 mA")
 			)
 			(libsource
-				(lib "74xx")
-				(part "74LS21")
-				(description "Dual 4-input AND")
+				(lib "Decodificador_7S")
+				(part "74HC20")
+				(description "Dos NAND de 4 entradas, salidas de 4 mA")
+			)
+			(property
+				(name "MPN")
+				(value "SN74HC20N")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Texas Instruments")
 			)
 			(property
 				(name "Sheetname")
@@ -2269,11 +2207,117 @@
 			)
 			(property
 				(name "ki_keywords")
-				(value "TTL And4")
+				(value "TTL Nand4")
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "DIP?14*")
+				(value "DIP*W7.62mm*")
+			)
+			(sheetpath
+				(names "/Decodificador/")
+				(tstamps "/20c6ac38-f11f-5d43-8a30-e9b03020fe23/")
+			)
+			(tstamps "533e0bc9-d507-5b93-b759-bfbfe6063d17" "4562ce5b-172e-518e-8ee3-a74b12d306b0")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+					)
+				)
+				(unit
+					(name "B")
+					(pins
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "8")
+						)
+					)
+				)
+				(unit
+					(name "C")
+					(pins
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "7")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U9")
+			(value "74HC20")
+			(footprint "Package_DIP:DIP-14_W7.62mm")
+			(datasheet "https://www.ti.com/lit/ds/symlink/sn74hc20.pdf")
+			(description "Dos NAND de 4 entradas, salidas de 4 mA")
+			(fields
+				(field
+					(name "MPN") "SN74HC20N")
+				(field
+					(name "Manufacturer") "Texas Instruments")
+				(field
+					(name "Footprint") "Package_DIP:DIP-14_W7.62mm")
+				(field
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/sn74hc20.pdf")
+				(field
+					(name "Description") "Dos NAND de 4 entradas, salidas de 4 mA")
+			)
+			(libsource
+				(lib "Decodificador_7S")
+				(part "74HC20")
+				(description "Dos NAND de 4 entradas, salidas de 4 mA")
+			)
+			(property
+				(name "MPN")
+				(value "SN74HC20N")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Texas Instruments")
+			)
+			(property
+				(name "Sheetname")
+				(value "Decodificador")
+			)
+			(property
+				(name "Sheetfile")
+				(value "decodificador.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "TTL Nand4")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "DIP*W7.62mm*")
 			)
 			(sheetpath
 				(names "/Decodificador/")
@@ -2336,22 +2380,34 @@
 		)
 		(comp
 			(ref "U10")
-			(value "74LS21")
+			(value "74HC20")
 			(footprint "Package_DIP:DIP-14_W7.62mm")
-			(datasheet "http://www.ti.com/lit/gpn/sn74LS21")
-			(description "Dual 4-input AND")
+			(datasheet "https://www.ti.com/lit/ds/symlink/sn74hc20.pdf")
+			(description "Dos NAND de 4 entradas, salidas de 4 mA")
 			(fields
+				(field
+					(name "MPN") "SN74HC20N")
+				(field
+					(name "Manufacturer") "Texas Instruments")
 				(field
 					(name "Footprint") "Package_DIP:DIP-14_W7.62mm")
 				(field
-					(name "Datasheet") "http://www.ti.com/lit/gpn/sn74LS21")
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/sn74hc20.pdf")
 				(field
-					(name "Description") "Dual 4-input AND")
+					(name "Description") "Dos NAND de 4 entradas, salidas de 4 mA")
 			)
 			(libsource
-				(lib "74xx")
-				(part "74LS21")
-				(description "Dual 4-input AND")
+				(lib "Decodificador_7S")
+				(part "74HC20")
+				(description "Dos NAND de 4 entradas, salidas de 4 mA")
+			)
+			(property
+				(name "MPN")
+				(value "SN74HC20N")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Texas Instruments")
 			)
 			(property
 				(name "Sheetname")
@@ -2363,11 +2419,11 @@
 			)
 			(property
 				(name "ki_keywords")
-				(value "TTL And4")
+				(value "TTL Nand4")
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "DIP?14*")
+				(value "DIP*W7.62mm*")
 			)
 			(sheetpath
 				(names "/Decodificador/")
@@ -2430,22 +2486,34 @@
 		)
 		(comp
 			(ref "U11")
-			(value "74LS32")
+			(value "74HC20")
 			(footprint "Package_DIP:DIP-14_W7.62mm")
-			(datasheet "http://www.ti.com/lit/gpn/sn74LS32")
-			(description "Quad 2-input OR")
+			(datasheet "https://www.ti.com/lit/ds/symlink/sn74hc20.pdf")
+			(description "Dos NAND de 4 entradas, salidas de 4 mA")
 			(fields
+				(field
+					(name "MPN") "SN74HC20N")
+				(field
+					(name "Manufacturer") "Texas Instruments")
 				(field
 					(name "Footprint") "Package_DIP:DIP-14_W7.62mm")
 				(field
-					(name "Datasheet") "http://www.ti.com/lit/gpn/sn74LS32")
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/sn74hc20.pdf")
 				(field
-					(name "Description") "Quad 2-input OR")
+					(name "Description") "Dos NAND de 4 entradas, salidas de 4 mA")
 			)
 			(libsource
-				(lib "74xx")
-				(part "74LS32")
-				(description "Quad 2-input OR")
+				(lib "Decodificador_7S")
+				(part "74HC20")
+				(description "Dos NAND de 4 entradas, salidas de 4 mA")
+			)
+			(property
+				(name "MPN")
+				(value "SN74HC20N")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Texas Instruments")
 			)
 			(property
 				(name "Sheetname")
@@ -2457,19 +2525,17 @@
 			)
 			(property
 				(name "ki_keywords")
-				(value "TTL Or2")
+				(value "TTL Nand4")
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "DIP?14*")
+				(value "DIP*W7.62mm*")
 			)
 			(sheetpath
 				(names "/Decodificador/")
 				(tstamps "/20c6ac38-f11f-5d43-8a30-e9b03020fe23/")
 			)
-			(tstamps "80c7a8f3-1124-539c-a0d2-c08d1304a6e0" "cd1917ac-1f13-50a4-ad9f-8089315a7cc3"
-				"51840998-f8ee-56e1-b078-ffcf590545b1" "3ce7edc6-e7c3-56c7-90e0-def7ab932215"
-			)
+			(tstamps "cd1917ac-1f13-50a4-ad9f-8089315a7cc3" "80c7a8f3-1124-539c-a0d2-c08d1304a6e0")
 			(units
 				(unit
 					(name "A")
@@ -2480,14 +2546,6 @@
 						(pin
 							(num "2")
 						)
-						(pin
-							(num "3")
-						)
-					)
-				)
-				(unit
-					(name "B")
-					(pins
 						(pin
 							(num "4")
 						)
@@ -2500,7 +2558,7 @@
 					)
 				)
 				(unit
-					(name "C")
+					(name "B")
 					(pins
 						(pin
 							(num "9")
@@ -2509,26 +2567,18 @@
 							(num "10")
 						)
 						(pin
-							(num "8")
-						)
-					)
-				)
-				(unit
-					(name "D")
-					(pins
-						(pin
 							(num "12")
 						)
 						(pin
 							(num "13")
 						)
 						(pin
-							(num "11")
+							(num "8")
 						)
 					)
 				)
 				(unit
-					(name "E")
+					(name "C")
 					(pins
 						(pin
 							(num "14")
@@ -2542,22 +2592,34 @@
 		)
 		(comp
 			(ref "U12")
-			(value "74LS21")
+			(value "74HC20")
 			(footprint "Package_DIP:DIP-14_W7.62mm")
-			(datasheet "http://www.ti.com/lit/gpn/sn74LS21")
-			(description "Dual 4-input AND")
+			(datasheet "https://www.ti.com/lit/ds/symlink/sn74hc20.pdf")
+			(description "Dos NAND de 4 entradas, salidas de 4 mA")
 			(fields
+				(field
+					(name "MPN") "SN74HC20N")
+				(field
+					(name "Manufacturer") "Texas Instruments")
 				(field
 					(name "Footprint") "Package_DIP:DIP-14_W7.62mm")
 				(field
-					(name "Datasheet") "http://www.ti.com/lit/gpn/sn74LS21")
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/sn74hc20.pdf")
 				(field
-					(name "Description") "Dual 4-input AND")
+					(name "Description") "Dos NAND de 4 entradas, salidas de 4 mA")
 			)
 			(libsource
-				(lib "74xx")
-				(part "74LS21")
-				(description "Dual 4-input AND")
+				(lib "Decodificador_7S")
+				(part "74HC20")
+				(description "Dos NAND de 4 entradas, salidas de 4 mA")
+			)
+			(property
+				(name "MPN")
+				(value "SN74HC20N")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Texas Instruments")
 			)
 			(property
 				(name "Sheetname")
@@ -2569,11 +2631,11 @@
 			)
 			(property
 				(name "ki_keywords")
-				(value "TTL And4")
+				(value "TTL Nand4")
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "DIP?14*")
+				(value "DIP*W7.62mm*")
 			)
 			(sheetpath
 				(names "/Decodificador/")
@@ -2636,22 +2698,34 @@
 		)
 		(comp
 			(ref "U13")
-			(value "74LS11")
+			(value "74HC20")
 			(footprint "Package_DIP:DIP-14_W7.62mm")
-			(datasheet "http://www.ti.com/lit/gpn/sn74LS11")
-			(description "Triple 3-input AND")
+			(datasheet "https://www.ti.com/lit/ds/symlink/sn74hc20.pdf")
+			(description "Dos NAND de 4 entradas, salidas de 4 mA")
 			(fields
+				(field
+					(name "MPN") "SN74HC20N")
+				(field
+					(name "Manufacturer") "Texas Instruments")
 				(field
 					(name "Footprint") "Package_DIP:DIP-14_W7.62mm")
 				(field
-					(name "Datasheet") "http://www.ti.com/lit/gpn/sn74LS11")
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/sn74hc20.pdf")
 				(field
-					(name "Description") "Triple 3-input AND")
+					(name "Description") "Dos NAND de 4 entradas, salidas de 4 mA")
 			)
 			(libsource
-				(lib "74xx")
-				(part "74LS11")
-				(description "Triple 3-input AND")
+				(lib "Decodificador_7S")
+				(part "74HC20")
+				(description "Dos NAND de 4 entradas, salidas de 4 mA")
+			)
+			(property
+				(name "MPN")
+				(value "SN74HC20N")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Texas Instruments")
 			)
 			(property
 				(name "Sheetname")
@@ -2663,7 +2737,7 @@
 			)
 			(property
 				(name "ki_keywords")
-				(value "TTL And3")
+				(value "TTL Nand4")
 			)
 			(property
 				(name "ki_fp_filters")
@@ -2673,9 +2747,7 @@
 				(names "/Decodificador/")
 				(tstamps "/20c6ac38-f11f-5d43-8a30-e9b03020fe23/")
 			)
-			(tstamps "556475fc-e1c5-5067-94ff-f9fce71d711b" "4893b13f-f5e8-5003-9167-732d67cb95cf"
-				"37c036a6-a6d8-5567-8c08-43f1904199c2"
-			)
+			(tstamps "556475fc-e1c5-5067-94ff-f9fce71d711b" "4893b13f-f5e8-5003-9167-732d67cb95cf")
 			(units
 				(unit
 					(name "A")
@@ -2685,20 +2757,6 @@
 						)
 						(pin
 							(num "2")
-						)
-						(pin
-							(num "13")
-						)
-						(pin
-							(num "12")
-						)
-					)
-				)
-				(unit
-					(name "B")
-					(pins
-						(pin
-							(num "3")
 						)
 						(pin
 							(num "4")
@@ -2712,7 +2770,7 @@
 					)
 				)
 				(unit
-					(name "C")
+					(name "B")
 					(pins
 						(pin
 							(num "9")
@@ -2721,7 +2779,10 @@
 							(num "10")
 						)
 						(pin
-							(num "11")
+							(num "12")
+						)
+						(pin
+							(num "13")
 						)
 						(pin
 							(num "8")
@@ -2729,7 +2790,7 @@
 					)
 				)
 				(unit
-					(name "D")
+					(name "C")
 					(pins
 						(pin
 							(num "14")
@@ -2743,22 +2804,34 @@
 		)
 		(comp
 			(ref "U14")
-			(value "74LS32")
+			(value "74HC20")
 			(footprint "Package_DIP:DIP-14_W7.62mm")
-			(datasheet "http://www.ti.com/lit/gpn/sn74LS32")
-			(description "Quad 2-input OR")
+			(datasheet "https://www.ti.com/lit/ds/symlink/sn74hc20.pdf")
+			(description "Dos NAND de 4 entradas, salidas de 4 mA")
 			(fields
+				(field
+					(name "MPN") "SN74HC20N")
+				(field
+					(name "Manufacturer") "Texas Instruments")
 				(field
 					(name "Footprint") "Package_DIP:DIP-14_W7.62mm")
 				(field
-					(name "Datasheet") "http://www.ti.com/lit/gpn/sn74LS32")
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/sn74hc20.pdf")
 				(field
-					(name "Description") "Quad 2-input OR")
+					(name "Description") "Dos NAND de 4 entradas, salidas de 4 mA")
 			)
 			(libsource
-				(lib "74xx")
-				(part "74LS32")
-				(description "Quad 2-input OR")
+				(lib "Decodificador_7S")
+				(part "74HC20")
+				(description "Dos NAND de 4 entradas, salidas de 4 mA")
+			)
+			(property
+				(name "MPN")
+				(value "SN74HC20N")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Texas Instruments")
 			)
 			(property
 				(name "Sheetname")
@@ -2770,19 +2843,17 @@
 			)
 			(property
 				(name "ki_keywords")
-				(value "TTL Or2")
+				(value "TTL Nand4")
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "DIP?14*")
+				(value "DIP*W7.62mm*")
 			)
 			(sheetpath
 				(names "/Decodificador/")
 				(tstamps "/20c6ac38-f11f-5d43-8a30-e9b03020fe23/")
 			)
-			(tstamps "182e0e30-9a28-5327-8da5-e7ac86e4ff0c" "4d371e35-eb20-50a0-9472-7d1e6dc58552"
-				"8f4a9e1e-dc9c-597b-b9c3-6682a5e5b546" "0d49982e-892e-583f-8d4d-ff38c2ef7443"
-			)
+			(tstamps "182e0e30-9a28-5327-8da5-e7ac86e4ff0c" "0d49982e-892e-583f-8d4d-ff38c2ef7443")
 			(units
 				(unit
 					(name "A")
@@ -2793,14 +2864,6 @@
 						(pin
 							(num "2")
 						)
-						(pin
-							(num "3")
-						)
-					)
-				)
-				(unit
-					(name "B")
-					(pins
 						(pin
 							(num "4")
 						)
@@ -2813,7 +2876,7 @@
 					)
 				)
 				(unit
-					(name "C")
+					(name "B")
 					(pins
 						(pin
 							(num "9")
@@ -2822,26 +2885,18 @@
 							(num "10")
 						)
 						(pin
-							(num "8")
-						)
-					)
-				)
-				(unit
-					(name "D")
-					(pins
-						(pin
 							(num "12")
 						)
 						(pin
 							(num "13")
 						)
 						(pin
-							(num "11")
+							(num "8")
 						)
 					)
 				)
 				(unit
-					(name "E")
+					(name "C")
 					(pins
 						(pin
 							(num "14")
@@ -2855,22 +2910,34 @@
 		)
 		(comp
 			(ref "U15")
-			(value "74LS11")
+			(value "74HC10")
 			(footprint "Package_DIP:DIP-14_W7.62mm")
-			(datasheet "http://www.ti.com/lit/gpn/sn74LS11")
-			(description "Triple 3-input AND")
+			(datasheet "https://www.ti.com/lit/ds/symlink/sn74hc10.pdf")
+			(description "Tres NAND de 3 entradas, salidas de 4 mA")
 			(fields
+				(field
+					(name "MPN") "SN74HC10N")
+				(field
+					(name "Manufacturer") "Texas Instruments")
 				(field
 					(name "Footprint") "Package_DIP:DIP-14_W7.62mm")
 				(field
-					(name "Datasheet") "http://www.ti.com/lit/gpn/sn74LS11")
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/sn74hc10.pdf")
 				(field
-					(name "Description") "Triple 3-input AND")
+					(name "Description") "Tres NAND de 3 entradas, salidas de 4 mA")
 			)
 			(libsource
-				(lib "74xx")
-				(part "74LS11")
-				(description "Triple 3-input AND")
+				(lib "Decodificador_7S")
+				(part "74HC10")
+				(description "Tres NAND de 3 entradas, salidas de 4 mA")
+			)
+			(property
+				(name "MPN")
+				(value "SN74HC10N")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Texas Instruments")
 			)
 			(property
 				(name "Sheetname")
@@ -2882,7 +2949,7 @@
 			)
 			(property
 				(name "ki_keywords")
-				(value "TTL And3")
+				(value "TTL Nand3")
 			)
 			(property
 				(name "ki_fp_filters")
@@ -2962,22 +3029,34 @@
 		)
 		(comp
 			(ref "U16")
-			(value "74LS21")
+			(value "74HC21")
 			(footprint "Package_DIP:DIP-14_W7.62mm")
-			(datasheet "http://www.ti.com/lit/gpn/sn74LS21")
-			(description "Dual 4-input AND")
+			(datasheet "https://www.ti.com/lit/ds/symlink/sn74hc21.pdf")
+			(description "Dos AND de 4 entradas, salidas de 4 mA")
 			(fields
+				(field
+					(name "MPN") "SN74HC21N")
+				(field
+					(name "Manufacturer") "Texas Instruments")
 				(field
 					(name "Footprint") "Package_DIP:DIP-14_W7.62mm")
 				(field
-					(name "Datasheet") "http://www.ti.com/lit/gpn/sn74LS21")
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/sn74hc21.pdf")
 				(field
-					(name "Description") "Dual 4-input AND")
+					(name "Description") "Dos AND de 4 entradas, salidas de 4 mA")
 			)
 			(libsource
-				(lib "74xx")
-				(part "74LS21")
-				(description "Dual 4-input AND")
+				(lib "Decodificador_7S")
+				(part "74HC21")
+				(description "Dos AND de 4 entradas, salidas de 4 mA")
+			)
+			(property
+				(name "MPN")
+				(value "SN74HC21N")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Texas Instruments")
 			)
 			(property
 				(name "Sheetname")
@@ -2993,7 +3072,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "DIP?14*")
+				(value "DIP*W7.62mm*")
 			)
 			(sheetpath
 				(names "/Decodificador/")
@@ -3056,22 +3135,140 @@
 		)
 		(comp
 			(ref "U17")
-			(value "74LS11")
+			(value "74HC21")
 			(footprint "Package_DIP:DIP-14_W7.62mm")
-			(datasheet "http://www.ti.com/lit/gpn/sn74LS11")
-			(description "Triple 3-input AND")
+			(datasheet "https://www.ti.com/lit/ds/symlink/sn74hc21.pdf")
+			(description "Dos AND de 4 entradas, salidas de 4 mA")
 			(fields
+				(field
+					(name "MPN") "SN74HC21N")
+				(field
+					(name "Manufacturer") "Texas Instruments")
 				(field
 					(name "Footprint") "Package_DIP:DIP-14_W7.62mm")
 				(field
-					(name "Datasheet") "http://www.ti.com/lit/gpn/sn74LS11")
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/sn74hc21.pdf")
 				(field
-					(name "Description") "Triple 3-input AND")
+					(name "Description") "Dos AND de 4 entradas, salidas de 4 mA")
 			)
 			(libsource
-				(lib "74xx")
-				(part "74LS11")
-				(description "Triple 3-input AND")
+				(lib "Decodificador_7S")
+				(part "74HC21")
+				(description "Dos AND de 4 entradas, salidas de 4 mA")
+			)
+			(property
+				(name "MPN")
+				(value "SN74HC21N")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Texas Instruments")
+			)
+			(property
+				(name "Sheetname")
+				(value "Decodificador")
+			)
+			(property
+				(name "Sheetfile")
+				(value "decodificador.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "TTL And4")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "DIP*W7.62mm*")
+			)
+			(sheetpath
+				(names "/Decodificador/")
+				(tstamps "/20c6ac38-f11f-5d43-8a30-e9b03020fe23/")
+			)
+			(tstamps "5b3ace49-39b9-5a7a-8eb5-862795c30cb3" "31c988c0-c0a3-5c8d-b167-1aa7c1e895ed")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+					)
+				)
+				(unit
+					(name "B")
+					(pins
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "8")
+						)
+					)
+				)
+				(unit
+					(name "C")
+					(pins
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "7")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U18")
+			(value "74HC11")
+			(footprint "Package_DIP:DIP-14_W7.62mm")
+			(datasheet "https://www.ti.com/lit/ds/symlink/sn74hc11.pdf")
+			(description "Tres AND de 3 entradas, salidas de 4 mA")
+			(fields
+				(field
+					(name "MPN") "SN74HC11N")
+				(field
+					(name "Manufacturer") "Texas Instruments")
+				(field
+					(name "Footprint") "Package_DIP:DIP-14_W7.62mm")
+				(field
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/sn74hc11.pdf")
+				(field
+					(name "Description") "Tres AND de 3 entradas, salidas de 4 mA")
+			)
+			(libsource
+				(lib "Decodificador_7S")
+				(part "74HC11")
+				(description "Tres AND de 3 entradas, salidas de 4 mA")
+			)
+			(property
+				(name "MPN")
+				(value "SN74HC11N")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Texas Instruments")
 			)
 			(property
 				(name "Sheetname")
@@ -3088,113 +3285,6 @@
 			(property
 				(name "ki_fp_filters")
 				(value "DIP*W7.62mm*")
-			)
-			(sheetpath
-				(names "/Decodificador/")
-				(tstamps "/20c6ac38-f11f-5d43-8a30-e9b03020fe23/")
-			)
-			(tstamps "ac2b1d1c-79f6-51c2-bda2-89dd82cda469" "5b3ace49-39b9-5a7a-8eb5-862795c30cb3"
-				"31c988c0-c0a3-5c8d-b167-1aa7c1e895ed"
-			)
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "13")
-						)
-						(pin
-							(num "12")
-						)
-					)
-				)
-				(unit
-					(name "B")
-					(pins
-						(pin
-							(num "3")
-						)
-						(pin
-							(num "4")
-						)
-						(pin
-							(num "5")
-						)
-						(pin
-							(num "6")
-						)
-					)
-				)
-				(unit
-					(name "C")
-					(pins
-						(pin
-							(num "9")
-						)
-						(pin
-							(num "10")
-						)
-						(pin
-							(num "11")
-						)
-						(pin
-							(num "8")
-						)
-					)
-				)
-				(unit
-					(name "D")
-					(pins
-						(pin
-							(num "14")
-						)
-						(pin
-							(num "7")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "U18")
-			(value "74LS32")
-			(footprint "Package_DIP:DIP-14_W7.62mm")
-			(datasheet "http://www.ti.com/lit/gpn/sn74LS32")
-			(description "Quad 2-input OR")
-			(fields
-				(field
-					(name "Footprint") "Package_DIP:DIP-14_W7.62mm")
-				(field
-					(name "Datasheet") "http://www.ti.com/lit/gpn/sn74LS32")
-				(field
-					(name "Description") "Quad 2-input OR")
-			)
-			(libsource
-				(lib "74xx")
-				(part "74LS32")
-				(description "Quad 2-input OR")
-			)
-			(property
-				(name "Sheetname")
-				(value "Decodificador")
-			)
-			(property
-				(name "Sheetfile")
-				(value "decodificador.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "TTL Or2")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "DIP?14*")
 			)
 			(sheetpath
 				(names "/Decodificador/")
@@ -3214,434 +3304,6 @@
 							(num "2")
 						)
 						(pin
-							(num "3")
-						)
-					)
-				)
-				(unit
-					(name "B")
-					(pins
-						(pin
-							(num "4")
-						)
-						(pin
-							(num "5")
-						)
-						(pin
-							(num "6")
-						)
-					)
-				)
-				(unit
-					(name "C")
-					(pins
-						(pin
-							(num "9")
-						)
-						(pin
-							(num "10")
-						)
-						(pin
-							(num "8")
-						)
-					)
-				)
-				(unit
-					(name "D")
-					(pins
-						(pin
-							(num "12")
-						)
-						(pin
-							(num "13")
-						)
-						(pin
-							(num "11")
-						)
-					)
-				)
-				(unit
-					(name "E")
-					(pins
-						(pin
-							(num "14")
-						)
-						(pin
-							(num "7")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "U19")
-			(value "74LS08")
-			(footprint "Package_DIP:DIP-14_W7.62mm")
-			(datasheet "http://www.ti.com/lit/gpn/sn74LS08")
-			(description "Quad And2")
-			(fields
-				(field
-					(name "Footprint") "Package_DIP:DIP-14_W7.62mm")
-				(field
-					(name "Datasheet") "http://www.ti.com/lit/gpn/sn74LS08")
-				(field
-					(name "Description") "Quad And2")
-			)
-			(libsource
-				(lib "74xx")
-				(part "74LS08")
-				(description "Quad And2")
-			)
-			(property
-				(name "Sheetname")
-				(value "Decodificador")
-			)
-			(property
-				(name "Sheetfile")
-				(value "decodificador.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "TTL and2")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "DIP*W7.62mm*")
-			)
-			(sheetpath
-				(names "/Decodificador/")
-				(tstamps "/20c6ac38-f11f-5d43-8a30-e9b03020fe23/")
-			)
-			(tstamps "31171b36-8509-5823-9441-7ad13c24b6c4")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "3")
-						)
-					)
-				)
-				(unit
-					(name "B")
-					(pins
-						(pin
-							(num "4")
-						)
-						(pin
-							(num "5")
-						)
-						(pin
-							(num "6")
-						)
-					)
-				)
-				(unit
-					(name "C")
-					(pins
-						(pin
-							(num "9")
-						)
-						(pin
-							(num "10")
-						)
-						(pin
-							(num "8")
-						)
-					)
-				)
-				(unit
-					(name "D")
-					(pins
-						(pin
-							(num "12")
-						)
-						(pin
-							(num "13")
-						)
-						(pin
-							(num "11")
-						)
-					)
-				)
-				(unit
-					(name "E")
-					(pins
-						(pin
-							(num "14")
-						)
-						(pin
-							(num "7")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "U20")
-			(value "74LS32")
-			(footprint "Package_DIP:DIP-14_W7.62mm")
-			(datasheet "http://www.ti.com/lit/gpn/sn74LS32")
-			(description "Quad 2-input OR")
-			(fields
-				(field
-					(name "Footprint") "Package_DIP:DIP-14_W7.62mm")
-				(field
-					(name "Datasheet") "http://www.ti.com/lit/gpn/sn74LS32")
-				(field
-					(name "Description") "Quad 2-input OR")
-			)
-			(libsource
-				(lib "74xx")
-				(part "74LS32")
-				(description "Quad 2-input OR")
-			)
-			(property
-				(name "Sheetname")
-				(value "Decodificador")
-			)
-			(property
-				(name "Sheetfile")
-				(value "decodificador.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "TTL Or2")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "DIP?14*")
-			)
-			(sheetpath
-				(names "/Decodificador/")
-				(tstamps "/20c6ac38-f11f-5d43-8a30-e9b03020fe23/")
-			)
-			(tstamps "f5f1a58a-4dd1-593e-968b-f71a590753bc" "add84dc1-fff8-5fd7-a367-9783183796b0"
-				"8eede192-2407-5332-9885-c603dc017935" "68f0c8d3-2acf-5461-b011-64a000389bd4"
-			)
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "3")
-						)
-					)
-				)
-				(unit
-					(name "B")
-					(pins
-						(pin
-							(num "4")
-						)
-						(pin
-							(num "5")
-						)
-						(pin
-							(num "6")
-						)
-					)
-				)
-				(unit
-					(name "C")
-					(pins
-						(pin
-							(num "9")
-						)
-						(pin
-							(num "10")
-						)
-						(pin
-							(num "8")
-						)
-					)
-				)
-				(unit
-					(name "D")
-					(pins
-						(pin
-							(num "12")
-						)
-						(pin
-							(num "13")
-						)
-						(pin
-							(num "11")
-						)
-					)
-				)
-				(unit
-					(name "E")
-					(pins
-						(pin
-							(num "14")
-						)
-						(pin
-							(num "7")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "U21")
-			(value "74LS21")
-			(footprint "Package_DIP:DIP-14_W7.62mm")
-			(datasheet "http://www.ti.com/lit/gpn/sn74LS21")
-			(description "Dual 4-input AND")
-			(fields
-				(field
-					(name "Footprint") "Package_DIP:DIP-14_W7.62mm")
-				(field
-					(name "Datasheet") "http://www.ti.com/lit/gpn/sn74LS21")
-				(field
-					(name "Description") "Dual 4-input AND")
-			)
-			(libsource
-				(lib "74xx")
-				(part "74LS21")
-				(description "Dual 4-input AND")
-			)
-			(property
-				(name "Sheetname")
-				(value "Decodificador")
-			)
-			(property
-				(name "Sheetfile")
-				(value "decodificador.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "TTL And4")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "DIP?14*")
-			)
-			(sheetpath
-				(names "/Decodificador/")
-				(tstamps "/20c6ac38-f11f-5d43-8a30-e9b03020fe23/")
-			)
-			(tstamps "cdb83123-2ec7-5c67-83b7-9c26c77109f7" "5588b30f-362a-5645-be10-a030c6def8ae")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "4")
-						)
-						(pin
-							(num "5")
-						)
-						(pin
-							(num "6")
-						)
-					)
-				)
-				(unit
-					(name "B")
-					(pins
-						(pin
-							(num "9")
-						)
-						(pin
-							(num "10")
-						)
-						(pin
-							(num "12")
-						)
-						(pin
-							(num "13")
-						)
-						(pin
-							(num "8")
-						)
-					)
-				)
-				(unit
-					(name "C")
-					(pins
-						(pin
-							(num "14")
-						)
-						(pin
-							(num "7")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "U22")
-			(value "74LS11")
-			(footprint "Package_DIP:DIP-14_W7.62mm")
-			(datasheet "http://www.ti.com/lit/gpn/sn74LS11")
-			(description "Triple 3-input AND")
-			(fields
-				(field
-					(name "Footprint") "Package_DIP:DIP-14_W7.62mm")
-				(field
-					(name "Datasheet") "http://www.ti.com/lit/gpn/sn74LS11")
-				(field
-					(name "Description") "Triple 3-input AND")
-			)
-			(libsource
-				(lib "74xx")
-				(part "74LS11")
-				(description "Triple 3-input AND")
-			)
-			(property
-				(name "Sheetname")
-				(value "Decodificador")
-			)
-			(property
-				(name "Sheetfile")
-				(value "decodificador.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "TTL And3")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "DIP*W7.62mm*")
-			)
-			(sheetpath
-				(names "/Decodificador/")
-				(tstamps "/20c6ac38-f11f-5d43-8a30-e9b03020fe23/")
-			)
-			(tstamps "f27e34fa-6a71-51d9-98da-f7fdbfeb440b" "eff9dc91-2fd3-50f8-a5ec-34842b95b58d"
-				"544708a1-6fa2-5768-bc4d-ea858ee7361d"
-			)
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-						(pin
 							(num "13")
 						)
 						(pin
@@ -3691,371 +3353,6 @@
 						)
 						(pin
 							(num "7")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "U23")
-			(value "74LS32")
-			(footprint "Package_DIP:DIP-14_W7.62mm")
-			(datasheet "http://www.ti.com/lit/gpn/sn74LS32")
-			(description "Quad 2-input OR")
-			(fields
-				(field
-					(name "Footprint") "Package_DIP:DIP-14_W7.62mm")
-				(field
-					(name "Datasheet") "http://www.ti.com/lit/gpn/sn74LS32")
-				(field
-					(name "Description") "Quad 2-input OR")
-			)
-			(libsource
-				(lib "74xx")
-				(part "74LS32")
-				(description "Quad 2-input OR")
-			)
-			(property
-				(name "Sheetname")
-				(value "Decodificador")
-			)
-			(property
-				(name "Sheetfile")
-				(value "decodificador.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "TTL Or2")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "DIP?14*")
-			)
-			(sheetpath
-				(names "/Decodificador/")
-				(tstamps "/20c6ac38-f11f-5d43-8a30-e9b03020fe23/")
-			)
-			(tstamps "69b1fbf2-bb01-5732-a233-249b95f5508a" "f9d10040-9ef6-55ba-b623-b7e5da1586e4"
-				"167164d8-5f5a-58eb-a6bf-892cf5aa6d42"
-			)
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "3")
-						)
-					)
-				)
-				(unit
-					(name "B")
-					(pins
-						(pin
-							(num "4")
-						)
-						(pin
-							(num "5")
-						)
-						(pin
-							(num "6")
-						)
-					)
-				)
-				(unit
-					(name "C")
-					(pins
-						(pin
-							(num "9")
-						)
-						(pin
-							(num "10")
-						)
-						(pin
-							(num "8")
-						)
-					)
-				)
-				(unit
-					(name "D")
-					(pins
-						(pin
-							(num "12")
-						)
-						(pin
-							(num "13")
-						)
-						(pin
-							(num "11")
-						)
-					)
-				)
-				(unit
-					(name "E")
-					(pins
-						(pin
-							(num "14")
-						)
-						(pin
-							(num "7")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "U24")
-			(value "74LS21")
-			(footprint "Package_DIP:DIP-14_W7.62mm")
-			(datasheet "http://www.ti.com/lit/gpn/sn74LS21")
-			(description "Dual 4-input AND")
-			(fields
-				(field
-					(name "Footprint") "Package_DIP:DIP-14_W7.62mm")
-				(field
-					(name "Datasheet") "http://www.ti.com/lit/gpn/sn74LS21")
-				(field
-					(name "Description") "Dual 4-input AND")
-			)
-			(libsource
-				(lib "74xx")
-				(part "74LS21")
-				(description "Dual 4-input AND")
-			)
-			(property
-				(name "Sheetname")
-				(value "Decodificador")
-			)
-			(property
-				(name "Sheetfile")
-				(value "decodificador.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "TTL And4")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "DIP?14*")
-			)
-			(sheetpath
-				(names "/Decodificador/")
-				(tstamps "/20c6ac38-f11f-5d43-8a30-e9b03020fe23/")
-			)
-			(tstamps "ba2d7cb7-1b89-50ef-aaf5-cdb247c55e22")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "4")
-						)
-						(pin
-							(num "5")
-						)
-						(pin
-							(num "6")
-						)
-					)
-				)
-				(unit
-					(name "B")
-					(pins
-						(pin
-							(num "9")
-						)
-						(pin
-							(num "10")
-						)
-						(pin
-							(num "12")
-						)
-						(pin
-							(num "13")
-						)
-						(pin
-							(num "8")
-						)
-					)
-				)
-				(unit
-					(name "C")
-					(pins
-						(pin
-							(num "14")
-						)
-						(pin
-							(num "7")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "U25")
-			(value "74LS11")
-			(footprint "Package_DIP:DIP-14_W7.62mm")
-			(datasheet "http://www.ti.com/lit/gpn/sn74LS11")
-			(description "Triple 3-input AND")
-			(fields
-				(field
-					(name "Footprint") "Package_DIP:DIP-14_W7.62mm")
-				(field
-					(name "Datasheet") "http://www.ti.com/lit/gpn/sn74LS11")
-				(field
-					(name "Description") "Triple 3-input AND")
-			)
-			(libsource
-				(lib "74xx")
-				(part "74LS11")
-				(description "Triple 3-input AND")
-			)
-			(property
-				(name "Sheetname")
-				(value "Decodificador")
-			)
-			(property
-				(name "Sheetfile")
-				(value "decodificador.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "TTL And3")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "DIP*W7.62mm*")
-			)
-			(sheetpath
-				(names "/Decodificador/")
-				(tstamps "/20c6ac38-f11f-5d43-8a30-e9b03020fe23/")
-			)
-			(tstamps "4435e7c8-f6bb-5113-aa4f-fd4e73faf15d")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "13")
-						)
-						(pin
-							(num "12")
-						)
-					)
-				)
-				(unit
-					(name "B")
-					(pins
-						(pin
-							(num "3")
-						)
-						(pin
-							(num "4")
-						)
-						(pin
-							(num "5")
-						)
-						(pin
-							(num "6")
-						)
-					)
-				)
-				(unit
-					(name "C")
-					(pins
-						(pin
-							(num "9")
-						)
-						(pin
-							(num "10")
-						)
-						(pin
-							(num "11")
-						)
-						(pin
-							(num "8")
-						)
-					)
-				)
-				(unit
-					(name "D")
-					(pins
-						(pin
-							(num "14")
-						)
-						(pin
-							(num "7")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C28")
-			(value "100nF")
-			(footprint "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm")
-			(description "Unpolarized capacitor")
-			(fields
-				(field
-					(name "Footprint") "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Unpolarized capacitor")
-			)
-			(libsource
-				(lib "Device")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "Sheetname")
-				(value "Display")
-			)
-			(property
-				(name "Sheetfile")
-				(value "display.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/Display/")
-				(tstamps "/7cf504cb-6b90-5f45-a4ab-a61e6e85a850/")
-			)
-			(tstamps "55af1cbc-76ae-5374-ad3a-25b98116f005")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
 						)
 					)
 				)
@@ -4578,126 +3875,6 @@
 						)
 						(pin
 							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "U26")
-			(value "SN74HCT540N")
-			(footprint "Package_DIP:DIP-20_W7.62mm")
-			(datasheet "https://www.ti.com/lit/ds/symlink/sn74hct540.pdf")
-			(description "TTL-compatible octal inverting buffer; 5V; PDIP-20; source drive 6mA")
-			(fields
-				(field
-					(name "MPN") "SN74HCT540N")
-				(field
-					(name "Manufacturer") "Texas Instruments")
-				(field
-					(name "Footprint") "Package_DIP:DIP-20_W7.62mm")
-				(field
-					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/sn74hct540.pdf")
-				(field
-					(name "Description") "TTL-compatible octal inverting buffer; 5V; PDIP-20; source drive 6mA")
-			)
-			(libsource
-				(lib "Decodificador_7S")
-				(part "SN74HCT540N")
-				(description "TTL-compatible octal inverting buffer; 5V; PDIP-20; source drive 6mA")
-			)
-			(property
-				(name "MPN")
-				(value "SN74HCT540N")
-			)
-			(property
-				(name "Manufacturer")
-				(value "Texas Instruments")
-			)
-			(property
-				(name "Sheetname")
-				(value "Display")
-			)
-			(property
-				(name "Sheetfile")
-				(value "display.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "BUFFER BUS TTL 3State")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "DIP?20*")
-			)
-			(sheetpath
-				(names "/Display/")
-				(tstamps "/7cf504cb-6b90-5f45-a4ab-a61e6e85a850/")
-			)
-			(tstamps "0c2395f9-8046-5176-b01c-0525f0ce2214")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "3")
-						)
-						(pin
-							(num "4")
-						)
-						(pin
-							(num "5")
-						)
-						(pin
-							(num "6")
-						)
-						(pin
-							(num "7")
-						)
-						(pin
-							(num "8")
-						)
-						(pin
-							(num "9")
-						)
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "19")
-						)
-						(pin
-							(num "20")
-						)
-						(pin
-							(num "10")
-						)
-						(pin
-							(num "18")
-						)
-						(pin
-							(num "17")
-						)
-						(pin
-							(num "16")
-						)
-						(pin
-							(num "15")
-						)
-						(pin
-							(num "14")
-						)
-						(pin
-							(num "13")
-						)
-						(pin
-							(num "12")
-						)
-						(pin
-							(num "11")
 						)
 					)
 				)
@@ -5677,7 +4854,7 @@
 		)
 		(comp
 			(ref "C19")
-			(value "100nF")
+			(value "1uF")
 			(footprint "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm")
 			(description "Unpolarized capacitor")
 			(fields
@@ -5731,7 +4908,7 @@
 		)
 		(comp
 			(ref "C20")
-			(value "100nF")
+			(value "1uF")
 			(footprint "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm")
 			(description "Unpolarized capacitor")
 			(fields
@@ -5784,23 +4961,23 @@
 			)
 		)
 		(comp
-			(ref "C21")
-			(value "100nF")
-			(footprint "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm")
-			(description "Unpolarized capacitor")
+			(ref "D1")
+			(value "1N5817")
+			(footprint "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal")
+			(description "Schottky diode")
 			(fields
 				(field
-					(name "Footprint") "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm")
+					(name "Footprint") "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Unpolarized capacitor")
+					(name "Description") "Schottky diode")
 			)
 			(libsource
 				(lib "Device")
-				(part "C")
-				(description "Unpolarized capacitor")
+				(part "D_Schottky")
+				(description "Schottky diode")
 			)
 			(property
 				(name "Sheetname")
@@ -5812,341 +4989,17 @@
 			)
 			(property
 				(name "ki_keywords")
-				(value "cap capacitor")
+				(value "diode Schottky")
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "C_*")
+				(value "TO-???* *_Diode_* *SingleDiode* D_*")
 			)
 			(sheetpath
 				(names "/Alimentacion/")
 				(tstamps "/2f9693e4-6fd0-5da8-bf6a-a020a8dc9d0a/")
 			)
-			(tstamps "5a64c56e-d6ce-5396-b750-09b20095a871")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C22")
-			(value "100nF")
-			(footprint "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm")
-			(description "Unpolarized capacitor")
-			(fields
-				(field
-					(name "Footprint") "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Unpolarized capacitor")
-			)
-			(libsource
-				(lib "Device")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "Sheetname")
-				(value "Alimentacion")
-			)
-			(property
-				(name "Sheetfile")
-				(value "alimentacion.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/Alimentacion/")
-				(tstamps "/2f9693e4-6fd0-5da8-bf6a-a020a8dc9d0a/")
-			)
-			(tstamps "c9303159-082f-57b5-9b97-7908e77598de")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C23")
-			(value "100nF")
-			(footprint "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm")
-			(description "Unpolarized capacitor")
-			(fields
-				(field
-					(name "Footprint") "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Unpolarized capacitor")
-			)
-			(libsource
-				(lib "Device")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "Sheetname")
-				(value "Alimentacion")
-			)
-			(property
-				(name "Sheetfile")
-				(value "alimentacion.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/Alimentacion/")
-				(tstamps "/2f9693e4-6fd0-5da8-bf6a-a020a8dc9d0a/")
-			)
-			(tstamps "f6bca1a4-cfb6-54d0-91d4-277b8fe63f4b")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C24")
-			(value "100nF")
-			(footprint "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm")
-			(description "Unpolarized capacitor")
-			(fields
-				(field
-					(name "Footprint") "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Unpolarized capacitor")
-			)
-			(libsource
-				(lib "Device")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "Sheetname")
-				(value "Alimentacion")
-			)
-			(property
-				(name "Sheetfile")
-				(value "alimentacion.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/Alimentacion/")
-				(tstamps "/2f9693e4-6fd0-5da8-bf6a-a020a8dc9d0a/")
-			)
-			(tstamps "2947c816-a3aa-52d6-b3ea-36c3b417848b")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C25")
-			(value "100nF")
-			(footprint "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm")
-			(description "Unpolarized capacitor")
-			(fields
-				(field
-					(name "Footprint") "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Unpolarized capacitor")
-			)
-			(libsource
-				(lib "Device")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "Sheetname")
-				(value "Alimentacion")
-			)
-			(property
-				(name "Sheetfile")
-				(value "alimentacion.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/Alimentacion/")
-				(tstamps "/2f9693e4-6fd0-5da8-bf6a-a020a8dc9d0a/")
-			)
-			(tstamps "4787d18d-e9d6-51f3-83e3-34fbf3dfe244")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C26")
-			(value "100uF 16V")
-			(footprint "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm")
-			(description "Polarized capacitor")
-			(fields
-				(field
-					(name "Footprint") "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Polarized capacitor")
-			)
-			(libsource
-				(lib "Device")
-				(part "C_Polarized")
-				(description "Polarized capacitor")
-			)
-			(property
-				(name "Sheetname")
-				(value "Alimentacion")
-			)
-			(property
-				(name "Sheetfile")
-				(value "alimentacion.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "CP_*")
-			)
-			(sheetpath
-				(names "/Alimentacion/")
-				(tstamps "/2f9693e4-6fd0-5da8-bf6a-a020a8dc9d0a/")
-			)
-			(tstamps "28e5fcb2-89b8-5823-9dcf-b75edde0baaf")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C27")
-			(value "470nF")
-			(footprint "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm")
-			(description "Unpolarized capacitor")
-			(fields
-				(field
-					(name "Footprint") "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Unpolarized capacitor")
-			)
-			(libsource
-				(lib "Device")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "Sheetname")
-				(value "Alimentacion")
-			)
-			(property
-				(name "Sheetfile")
-				(value "alimentacion.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/Alimentacion/")
-				(tstamps "/2f9693e4-6fd0-5da8-bf6a-a020a8dc9d0a/")
-			)
-			(tstamps "56baba66-8032-5aba-96c0-9ae27bf567ed")
+			(tstamps "84191d3f-682b-5393-a95e-a9809318e8e4")
 			(units
 				(unit
 					(name "A")
@@ -6432,22 +5285,34 @@
 		)
 		(comp
 			(ref "VR1")
-			(value "LM2940CT-5.0")
-			(footprint "Package_TO_SOT_THT:TO-220-3_Vertical")
-			(datasheet "https://www.onsemi.cn/PowerSolutions/document/MC7800-D.PDF")
-			(description "Positive 1A 35V Linear Regulator, Fixed Output 5V, TO-220")
+			(value "MCP1702-5002E/TO")
+			(footprint "Package_TO_SOT_THT:TO-92_Inline_Wide")
+			(datasheet "https://ww1.microchip.com/downloads/en/DeviceDoc/22008E.pdf")
+			(description "LDO de 5 V y 250 mA, IQ de 2 uA, entrada hasta 13,2 V; TO-92: 1 GND, 2 VIN, 3 VOUT")
 			(fields
 				(field
-					(name "Footprint") "Package_TO_SOT_THT:TO-220-3_Vertical")
+					(name "MPN") "MCP1702-5002E/TO")
 				(field
-					(name "Datasheet") "https://www.onsemi.cn/PowerSolutions/document/MC7800-D.PDF")
+					(name "Manufacturer") "Microchip")
 				(field
-					(name "Description") "Positive 1A 35V Linear Regulator, Fixed Output 5V, TO-220")
+					(name "Footprint") "Package_TO_SOT_THT:TO-92_Inline_Wide")
+				(field
+					(name "Datasheet") "https://ww1.microchip.com/downloads/en/DeviceDoc/22008E.pdf")
+				(field
+					(name "Description") "LDO de 5 V y 250 mA, IQ de 2 uA, entrada hasta 13,2 V; TO-92: 1 GND, 2 VIN, 3 VOUT")
 			)
 			(libsource
-				(lib "Regulator_Linear")
-				(part "LM7805_TO220")
-				(description "Positive 1A 35V Linear Regulator, Fixed Output 5V, TO-220")
+				(lib "Decodificador_7S")
+				(part "MCP1702-5002E-TO")
+				(description "LDO de 5 V y 250 mA, IQ de 2 uA, entrada hasta 13,2 V; TO-92: 1 GND, 2 VIN, 3 VOUT")
+			)
+			(property
+				(name "MPN")
+				(value "MCP1702-5002E/TO")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Microchip")
 			)
 			(property
 				(name "Sheetname")
@@ -6459,11 +5324,11 @@
 			)
 			(property
 				(name "ki_keywords")
-				(value "Voltage Regulator 1A Positive")
+				(value "Voltage Regulator 100mA Positive")
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "TO?220*")
+				(value "TO?92*")
 			)
 			(sheetpath
 				(names "/Alimentacion/")
@@ -6475,10 +5340,10 @@
 					(name "A")
 					(pins
 						(pin
-							(num "1")
+							(num "2")
 						)
 						(pin
-							(num "2")
+							(num "1")
 						)
 						(pin
 							(num "3")
@@ -6491,563 +5356,6 @@
 	(groups)
 	(variants)
 	(libparts
-		(libpart
-			(lib "74xx")
-			(part "74LS02")
-			(description "quad 2-input NOR gate")
-			(docs "http://www.ti.com/lit/gpn/sn74ls02")
-			(footprints
-				(fp "SO14*")
-				(fp "DIP*W7.62mm*")
-			)
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "74LS02")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet") "http://www.ti.com/lit/gpn/sn74ls02")
-				(field
-					(name "Description") "quad 2-input NOR gate")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "")
-					(type "output")
-				)
-				(pin
-					(num "2")
-					(name "")
-					(type "input")
-				)
-				(pin
-					(num "3")
-					(name "")
-					(type "input")
-				)
-				(pin
-					(num "4")
-					(name "")
-					(type "output")
-				)
-				(pin
-					(num "5")
-					(name "")
-					(type "input")
-				)
-				(pin
-					(num "6")
-					(name "")
-					(type "input")
-				)
-				(pin
-					(num "7")
-					(name "GND")
-					(type "power_in")
-				)
-				(pin
-					(num "8")
-					(name "")
-					(type "input")
-				)
-				(pin
-					(num "9")
-					(name "")
-					(type "input")
-				)
-				(pin
-					(num "10")
-					(name "")
-					(type "output")
-				)
-				(pin
-					(num "11")
-					(name "")
-					(type "input")
-				)
-				(pin
-					(num "12")
-					(name "")
-					(type "input")
-				)
-				(pin
-					(num "13")
-					(name "")
-					(type "output")
-				)
-				(pin
-					(num "14")
-					(name "VCC")
-					(type "power_in")
-				)
-			)
-		)
-		(libpart
-			(lib "74xx")
-			(part "74LS04")
-			(description "Hex Inverter")
-			(docs "http://www.ti.com/lit/gpn/sn74LS04")
-			(footprints
-				(fp "DIP*W7.62mm*")
-				(fp "SSOP?14*")
-				(fp "TSSOP?14*")
-			)
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "74LS04")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet") "http://www.ti.com/lit/gpn/sn74LS04")
-				(field
-					(name "Description") "Hex Inverter")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "")
-					(type "input")
-				)
-				(pin
-					(num "2")
-					(name "")
-					(type "output")
-				)
-				(pin
-					(num "3")
-					(name "")
-					(type "input")
-				)
-				(pin
-					(num "4")
-					(name "")
-					(type "output")
-				)
-				(pin
-					(num "5")
-					(name "")
-					(type "input")
-				)
-				(pin
-					(num "6")
-					(name "")
-					(type "output")
-				)
-				(pin
-					(num "7")
-					(name "GND")
-					(type "power_in")
-				)
-				(pin
-					(num "8")
-					(name "")
-					(type "output")
-				)
-				(pin
-					(num "9")
-					(name "")
-					(type "input")
-				)
-				(pin
-					(num "10")
-					(name "")
-					(type "output")
-				)
-				(pin
-					(num "11")
-					(name "")
-					(type "input")
-				)
-				(pin
-					(num "12")
-					(name "")
-					(type "output")
-				)
-				(pin
-					(num "13")
-					(name "")
-					(type "input")
-				)
-				(pin
-					(num "14")
-					(name "VCC")
-					(type "power_in")
-				)
-			)
-		)
-		(libpart
-			(lib "74xx")
-			(part "74LS08")
-			(description "Quad And2")
-			(docs "http://www.ti.com/lit/gpn/sn74LS08")
-			(footprints
-				(fp "DIP*W7.62mm*")
-			)
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "74LS08")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet") "http://www.ti.com/lit/gpn/sn74LS08")
-				(field
-					(name "Description") "Quad And2")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "")
-					(type "input")
-				)
-				(pin
-					(num "2")
-					(name "")
-					(type "input")
-				)
-				(pin
-					(num "3")
-					(name "")
-					(type "output")
-				)
-				(pin
-					(num "4")
-					(name "")
-					(type "input")
-				)
-				(pin
-					(num "5")
-					(name "")
-					(type "input")
-				)
-				(pin
-					(num "6")
-					(name "")
-					(type "output")
-				)
-				(pin
-					(num "7")
-					(name "GND")
-					(type "power_in")
-				)
-				(pin
-					(num "8")
-					(name "")
-					(type "output")
-				)
-				(pin
-					(num "9")
-					(name "")
-					(type "input")
-				)
-				(pin
-					(num "10")
-					(name "")
-					(type "input")
-				)
-				(pin
-					(num "11")
-					(name "")
-					(type "output")
-				)
-				(pin
-					(num "12")
-					(name "")
-					(type "input")
-				)
-				(pin
-					(num "13")
-					(name "")
-					(type "input")
-				)
-				(pin
-					(num "14")
-					(name "VCC")
-					(type "power_in")
-				)
-			)
-		)
-		(libpart
-			(lib "74xx")
-			(part "74LS11")
-			(description "Triple 3-input AND")
-			(docs "http://www.ti.com/lit/gpn/sn74LS11")
-			(footprints
-				(fp "DIP*W7.62mm*")
-			)
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "74LS11")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet") "http://www.ti.com/lit/gpn/sn74LS11")
-				(field
-					(name "Description") "Triple 3-input AND")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "")
-					(type "input")
-				)
-				(pin
-					(num "2")
-					(name "")
-					(type "input")
-				)
-				(pin
-					(num "3")
-					(name "")
-					(type "input")
-				)
-				(pin
-					(num "4")
-					(name "")
-					(type "input")
-				)
-				(pin
-					(num "5")
-					(name "")
-					(type "input")
-				)
-				(pin
-					(num "6")
-					(name "")
-					(type "output")
-				)
-				(pin
-					(num "7")
-					(name "GND")
-					(type "power_in")
-				)
-				(pin
-					(num "8")
-					(name "")
-					(type "output")
-				)
-				(pin
-					(num "9")
-					(name "")
-					(type "input")
-				)
-				(pin
-					(num "10")
-					(name "")
-					(type "input")
-				)
-				(pin
-					(num "11")
-					(name "")
-					(type "input")
-				)
-				(pin
-					(num "12")
-					(name "")
-					(type "output")
-				)
-				(pin
-					(num "13")
-					(name "")
-					(type "input")
-				)
-				(pin
-					(num "14")
-					(name "VCC")
-					(type "power_in")
-				)
-			)
-		)
-		(libpart
-			(lib "74xx")
-			(part "74LS21")
-			(description "Dual 4-input AND")
-			(docs "http://www.ti.com/lit/gpn/sn74LS21")
-			(footprints
-				(fp "DIP?14*")
-			)
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "74LS21")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet") "http://www.ti.com/lit/gpn/sn74LS21")
-				(field
-					(name "Description") "Dual 4-input AND")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "")
-					(type "input")
-				)
-				(pin
-					(num "2")
-					(name "")
-					(type "input")
-				)
-				(pin
-					(num "4")
-					(name "")
-					(type "input")
-				)
-				(pin
-					(num "5")
-					(name "")
-					(type "input")
-				)
-				(pin
-					(num "6")
-					(name "")
-					(type "output")
-				)
-				(pin
-					(num "7")
-					(name "GND")
-					(type "power_in")
-				)
-				(pin
-					(num "8")
-					(name "")
-					(type "output")
-				)
-				(pin
-					(num "9")
-					(name "")
-					(type "input")
-				)
-				(pin
-					(num "10")
-					(name "")
-					(type "input")
-				)
-				(pin
-					(num "12")
-					(name "")
-					(type "input")
-				)
-				(pin
-					(num "13")
-					(name "")
-					(type "input")
-				)
-				(pin
-					(num "14")
-					(name "VCC")
-					(type "power_in")
-				)
-			)
-		)
-		(libpart
-			(lib "74xx")
-			(part "74LS32")
-			(description "Quad 2-input OR")
-			(docs "http://www.ti.com/lit/gpn/sn74LS32")
-			(footprints
-				(fp "DIP?14*")
-			)
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "74LS32")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet") "http://www.ti.com/lit/gpn/sn74LS32")
-				(field
-					(name "Description") "Quad 2-input OR")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "")
-					(type "input")
-				)
-				(pin
-					(num "2")
-					(name "")
-					(type "input")
-				)
-				(pin
-					(num "3")
-					(name "")
-					(type "output")
-				)
-				(pin
-					(num "4")
-					(name "")
-					(type "input")
-				)
-				(pin
-					(num "5")
-					(name "")
-					(type "input")
-				)
-				(pin
-					(num "6")
-					(name "")
-					(type "output")
-				)
-				(pin
-					(num "7")
-					(name "GND")
-					(type "power_in")
-				)
-				(pin
-					(num "8")
-					(name "")
-					(type "output")
-				)
-				(pin
-					(num "9")
-					(name "")
-					(type "input")
-				)
-				(pin
-					(num "10")
-					(name "")
-					(type "input")
-				)
-				(pin
-					(num "11")
-					(name "")
-					(type "output")
-				)
-				(pin
-					(num "12")
-					(name "")
-					(type "input")
-				)
-				(pin
-					(num "13")
-					(name "")
-					(type "input")
-				)
-				(pin
-					(num "14")
-					(name "VCC")
-					(type "power_in")
-				)
-			)
-		)
 		(libpart
 			(lib "Connector")
 			(part "Barrel_Jack_Switch")
@@ -7166,128 +5474,702 @@
 		)
 		(libpart
 			(lib "Decodificador_7S")
-			(part "SN74HCT540N")
-			(description "TTL-compatible octal inverting buffer; 5V; PDIP-20; source drive 6mA")
-			(docs "https://www.ti.com/lit/ds/symlink/sn74hct540.pdf")
+			(part "74HC00")
+			(description "Cuatro NAND de 2 entradas, salidas de 4 mA")
+			(docs "https://www.ti.com/lit/ds/symlink/sn74hc00.pdf")
 			(footprints
-				(fp "DIP?20*")
+				(fp "DIP*W7.62mm*")
 			)
 			(fields
 				(field
 					(name "Reference") "U")
 				(field
-					(name "Value") "SN74HCT540N")
+					(name "Value") "74HC00")
 				(field
-					(name "Footprint") "Package_DIP:DIP-20_W7.62mm")
+					(name "Footprint") "Package_DIP:DIP-14_W7.62mm")
 				(field
-					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/sn74hct540.pdf")
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/sn74hc00.pdf")
 				(field
-					(name "Description") "TTL-compatible octal inverting buffer; 5V; PDIP-20; source drive 6mA")
+					(name "Description") "Cuatro NAND de 2 entradas, salidas de 4 mA")
 				(field
-					(name "MPN") "SN74HCT540N")
+					(name "MPN") "SN74HC00N")
 				(field
 					(name "Manufacturer") "Texas Instruments")
 			)
 			(pins
 				(pin
 					(num "1")
-					(name "G1")
+					(name "")
 					(type "input")
 				)
 				(pin
 					(num "2")
-					(name "A0")
+					(name "")
 					(type "input")
 				)
 				(pin
 					(num "3")
-					(name "A1")
-					(type "input")
+					(name "")
+					(type "output")
 				)
 				(pin
 					(num "4")
-					(name "A2")
+					(name "")
 					(type "input")
 				)
 				(pin
 					(num "5")
-					(name "A3")
+					(name "")
 					(type "input")
 				)
 				(pin
 					(num "6")
-					(name "A4")
-					(type "input")
+					(name "")
+					(type "output")
 				)
 				(pin
 					(num "7")
-					(name "A5")
-					(type "input")
-				)
-				(pin
-					(num "8")
-					(name "A6")
-					(type "input")
-				)
-				(pin
-					(num "9")
-					(name "A7")
-					(type "input")
-				)
-				(pin
-					(num "10")
 					(name "GND")
 					(type "power_in")
 				)
 				(pin
-					(num "11")
-					(name "Y7")
-					(type "tri_state")
+					(num "8")
+					(name "")
+					(type "output")
 				)
 				(pin
-					(num "12")
-					(name "Y6")
-					(type "tri_state")
-				)
-				(pin
-					(num "13")
-					(name "Y5")
-					(type "tri_state")
-				)
-				(pin
-					(num "14")
-					(name "Y4")
-					(type "tri_state")
-				)
-				(pin
-					(num "15")
-					(name "Y3")
-					(type "tri_state")
-				)
-				(pin
-					(num "16")
-					(name "Y2")
-					(type "tri_state")
-				)
-				(pin
-					(num "17")
-					(name "Y1")
-					(type "tri_state")
-				)
-				(pin
-					(num "18")
-					(name "Y0")
-					(type "tri_state")
-				)
-				(pin
-					(num "19")
-					(name "G2")
+					(num "9")
+					(name "")
 					(type "input")
 				)
 				(pin
-					(num "20")
+					(num "10")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "11")
+					(name "")
+					(type "output")
+				)
+				(pin
+					(num "12")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "13")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "14")
 					(name "VCC")
 					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "Decodificador_7S")
+			(part "74HC04")
+			(description "Seis inversores, salidas de 4 mA")
+			(docs "https://www.ti.com/lit/ds/symlink/sn74hc04.pdf")
+			(footprints
+				(fp "DIP*W7.62mm*")
+			)
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "74HC04")
+				(field
+					(name "Footprint") "Package_DIP:DIP-14_W7.62mm")
+				(field
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/sn74hc04.pdf")
+				(field
+					(name "Description") "Seis inversores, salidas de 4 mA")
+				(field
+					(name "MPN") "SN74HC04N")
+				(field
+					(name "Manufacturer") "Texas Instruments")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "output")
+				)
+				(pin
+					(num "3")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "4")
+					(name "")
+					(type "output")
+				)
+				(pin
+					(num "5")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "6")
+					(name "")
+					(type "output")
+				)
+				(pin
+					(num "7")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "8")
+					(name "")
+					(type "output")
+				)
+				(pin
+					(num "9")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "10")
+					(name "")
+					(type "output")
+				)
+				(pin
+					(num "11")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "12")
+					(name "")
+					(type "output")
+				)
+				(pin
+					(num "13")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "14")
+					(name "VCC")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "Decodificador_7S")
+			(part "74HC10")
+			(description "Tres NAND de 3 entradas, salidas de 4 mA")
+			(docs "https://www.ti.com/lit/ds/symlink/sn74hc10.pdf")
+			(footprints
+				(fp "DIP*W7.62mm*")
+			)
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "74HC10")
+				(field
+					(name "Footprint") "Package_DIP:DIP-14_W7.62mm")
+				(field
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/sn74hc10.pdf")
+				(field
+					(name "Description") "Tres NAND de 3 entradas, salidas de 4 mA")
+				(field
+					(name "MPN") "SN74HC10N")
+				(field
+					(name "Manufacturer") "Texas Instruments")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "3")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "4")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "5")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "6")
+					(name "")
+					(type "output")
+				)
+				(pin
+					(num "7")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "8")
+					(name "")
+					(type "output")
+				)
+				(pin
+					(num "9")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "10")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "11")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "12")
+					(name "")
+					(type "output")
+				)
+				(pin
+					(num "13")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "14")
+					(name "VCC")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "Decodificador_7S")
+			(part "74HC11")
+			(description "Tres AND de 3 entradas, salidas de 4 mA")
+			(docs "https://www.ti.com/lit/ds/symlink/sn74hc11.pdf")
+			(footprints
+				(fp "DIP*W7.62mm*")
+			)
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "74HC11")
+				(field
+					(name "Footprint") "Package_DIP:DIP-14_W7.62mm")
+				(field
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/sn74hc11.pdf")
+				(field
+					(name "Description") "Tres AND de 3 entradas, salidas de 4 mA")
+				(field
+					(name "MPN") "SN74HC11N")
+				(field
+					(name "Manufacturer") "Texas Instruments")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "3")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "4")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "5")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "6")
+					(name "")
+					(type "output")
+				)
+				(pin
+					(num "7")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "8")
+					(name "")
+					(type "output")
+				)
+				(pin
+					(num "9")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "10")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "11")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "12")
+					(name "")
+					(type "output")
+				)
+				(pin
+					(num "13")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "14")
+					(name "VCC")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "Decodificador_7S")
+			(part "74HC20")
+			(description "Dos NAND de 4 entradas, salidas de 4 mA")
+			(docs "https://www.ti.com/lit/ds/symlink/sn74hc20.pdf")
+			(footprints
+				(fp "DIP*W7.62mm*")
+			)
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "74HC20")
+				(field
+					(name "Footprint") "Package_DIP:DIP-14_W7.62mm")
+				(field
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/sn74hc20.pdf")
+				(field
+					(name "Description") "Dos NAND de 4 entradas, salidas de 4 mA")
+				(field
+					(name "MPN") "SN74HC20N")
+				(field
+					(name "Manufacturer") "Texas Instruments")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "4")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "5")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "6")
+					(name "")
+					(type "output")
+				)
+				(pin
+					(num "7")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "8")
+					(name "")
+					(type "output")
+				)
+				(pin
+					(num "9")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "10")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "12")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "13")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "14")
+					(name "VCC")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "Decodificador_7S")
+			(part "74HC21")
+			(description "Dos AND de 4 entradas, salidas de 4 mA")
+			(docs "https://www.ti.com/lit/ds/symlink/sn74hc21.pdf")
+			(footprints
+				(fp "DIP*W7.62mm*")
+			)
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "74HC21")
+				(field
+					(name "Footprint") "Package_DIP:DIP-14_W7.62mm")
+				(field
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/sn74hc21.pdf")
+				(field
+					(name "Description") "Dos AND de 4 entradas, salidas de 4 mA")
+				(field
+					(name "MPN") "SN74HC21N")
+				(field
+					(name "Manufacturer") "Texas Instruments")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "4")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "5")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "6")
+					(name "")
+					(type "output")
+				)
+				(pin
+					(num "7")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "8")
+					(name "")
+					(type "output")
+				)
+				(pin
+					(num "9")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "10")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "12")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "13")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "14")
+					(name "VCC")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "Decodificador_7S")
+			(part "74HC32")
+			(description "Cuatro OR de 2 entradas, salidas de 4 mA")
+			(docs "https://www.ti.com/lit/ds/symlink/sn74hc32.pdf")
+			(footprints
+				(fp "DIP*W7.62mm*")
+			)
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "74HC32")
+				(field
+					(name "Footprint") "Package_DIP:DIP-14_W7.62mm")
+				(field
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/sn74hc32.pdf")
+				(field
+					(name "Description") "Cuatro OR de 2 entradas, salidas de 4 mA")
+				(field
+					(name "MPN") "SN74HC32N")
+				(field
+					(name "Manufacturer") "Texas Instruments")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "3")
+					(name "")
+					(type "output")
+				)
+				(pin
+					(num "4")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "5")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "6")
+					(name "")
+					(type "output")
+				)
+				(pin
+					(num "7")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "8")
+					(name "")
+					(type "output")
+				)
+				(pin
+					(num "9")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "10")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "11")
+					(name "")
+					(type "output")
+				)
+				(pin
+					(num "12")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "13")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "14")
+					(name "VCC")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "Decodificador_7S")
+			(part "MCP1702-5002E-TO")
+			(description "LDO de 5 V y 250 mA, IQ de 2 uA, entrada hasta 13,2 V; TO-92: 1 GND, 2 VIN, 3 VOUT")
+			(docs "https://ww1.microchip.com/downloads/en/DeviceDoc/22008E.pdf")
+			(footprints
+				(fp "TO?92*")
+			)
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "MCP1702-5002E-TO")
+				(field
+					(name "Footprint") "Package_TO_SOT_THT:TO-92_Inline_Wide")
+				(field
+					(name "Datasheet") "https://ww1.microchip.com/downloads/en/DeviceDoc/22008E.pdf")
+				(field
+					(name "Description") "LDO de 5 V y 250 mA, IQ de 2 uA, entrada hasta 13,2 V; TO-92: 1 GND, 2 VIN, 3 VOUT")
+				(field
+					(name "MPN") "MCP1702-5002E/TO")
+				(field
+					(name "Manufacturer") "Microchip")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "2")
+					(name "VI")
+					(type "power_in")
+				)
+				(pin
+					(num "3")
+					(name "VO")
+					(type "power_out")
 				)
 			)
 		)
@@ -7327,16 +6209,19 @@
 		)
 		(libpart
 			(lib "Device")
-			(part "C_Polarized")
-			(description "Polarized capacitor")
+			(part "D_Schottky")
+			(description "Schottky diode")
 			(footprints
-				(fp "CP_*")
+				(fp "TO-???*")
+				(fp "*_Diode_*")
+				(fp "*SingleDiode*")
+				(fp "D_*")
 			)
 			(fields
 				(field
-					(name "Reference") "C")
+					(name "Reference") "D")
 				(field
-					(name "Value") "C_Polarized")
+					(name "Value") "D_Schottky")
 				(field
 					(name "Footprint")
 				)
@@ -7344,17 +6229,17 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Polarized capacitor")
+					(name "Description") "Schottky diode")
 			)
 			(pins
 				(pin
 					(num "1")
-					(name "")
+					(name "K")
 					(type "passive")
 				)
 				(pin
 					(num "2")
-					(name "")
+					(name "A")
 					(type "passive")
 				)
 			)
@@ -7416,55 +6301,17 @@
 			)
 		)
 		(libpart
-			(lib "Regulator_Linear")
-			(part "LM7805_TO220")
-			(description "Positive 1A 35V Linear Regulator, Fixed Output 5V, TO-220")
-			(docs "https://www.onsemi.cn/PowerSolutions/document/MC7800-D.PDF")
-			(footprints
-				(fp "TO?220*")
-			)
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "LM7805_TO220")
-				(field
-					(name "Footprint") "Package_TO_SOT_THT:TO-220-3_Vertical")
-				(field
-					(name "Datasheet") "https://www.onsemi.cn/PowerSolutions/document/MC7800-D.PDF")
-				(field
-					(name "Description") "Positive 1A 35V Linear Regulator, Fixed Output 5V, TO-220")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "VI")
-					(type "power_in")
-				)
-				(pin
-					(num "2")
-					(name "GND")
-					(type "power_in")
-				)
-				(pin
-					(num "3")
-					(name "VO")
-					(type "power_out")
-				)
-			)
-		)
-		(libpart
 			(lib "Switch")
-			(part "SW_DIP_x01")
-			(description "1x DIP Switch, Single Pole Single Throw (SPST) switch, small symbol")
+			(part "SW_DIP_x05")
+			(description "5x DIP Switch, Single Pole Single Throw (SPST) switch, small symbol")
 			(footprints
-				(fp "SW?DIP?x1*")
+				(fp "SW?DIP?x5*")
 			)
 			(fields
 				(field
 					(name "Reference") "SW")
 				(field
-					(name "Value") "SW_DIP_x01")
+					(name "Value") "SW_DIP_x05")
 				(field
 					(name "Footprint")
 				)
@@ -7472,41 +6319,7 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "1x DIP Switch, Single Pole Single Throw (SPST) switch, small symbol")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
-			(lib "Switch")
-			(part "SW_DIP_x04")
-			(description "4x DIP Switch, Single Pole Single Throw (SPST) switch, small symbol")
-			(footprints
-				(fp "SW?DIP?x4*")
-			)
-			(fields
-				(field
-					(name "Reference") "SW")
-				(field
-					(name "Value") "SW_DIP_x04")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "4x DIP Switch, Single Pole Single Throw (SPST) switch, small symbol")
+					(name "Description") "5x DIP Switch, Single Pole Single Throw (SPST) switch, small symbol")
 			)
 			(pins
 				(pin
@@ -7546,6 +6359,16 @@
 				)
 				(pin
 					(num "8")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "9")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "10")
 					(name "")
 					(type "passive")
 				)
@@ -7678,10 +6501,6 @@
 	)
 	(libraries
 		(library
-			(logical "74xx")
-			(uri "${KICAD10_SYMBOL_DIR}/74xx.kicad_sym")
-		)
-		(library
 			(logical "Connector")
 			(uri "${KICAD10_SYMBOL_DIR}/Connector.kicad_sym")
 		)
@@ -7696,10 +6515,6 @@
 		(library
 			(logical "Mechanical")
 			(uri "${KICAD10_SYMBOL_DIR}/Mechanical.kicad_sym")
-		)
-		(library
-			(logical "Regulator_Linear")
-			(uri "${KICAD10_SYMBOL_DIR}/Regulator_Linear.kicad_sym")
 		)
 		(library
 			(logical "Switch")
@@ -7768,46 +6583,6 @@
 			)
 			(node
 				(ref "C2")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C20")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C21")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C22")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C23")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C24")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C25")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C26")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C28")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -7917,8 +6692,8 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "SW3")
-				(pin "1")
+				(ref "SW2")
+				(pin "5")
 				(pintype "passive")
 			)
 			(node
@@ -7977,162 +6752,14 @@
 			)
 			(node
 				(ref "U18")
-				(pin "12")
-				(pintype "input")
-			)
-			(node
-				(ref "U18")
-				(pin "13")
-				(pintype "input")
-			)
-			(node
-				(ref "U18")
 				(pin "14")
 				(pinfunction "VCC_14")
 				(pintype "power_in")
-			)
-			(node
-				(ref "U19")
-				(pin "10")
-				(pintype "input")
-			)
-			(node
-				(ref "U19")
-				(pin "12")
-				(pintype "input")
-			)
-			(node
-				(ref "U19")
-				(pin "13")
-				(pintype "input")
-			)
-			(node
-				(ref "U19")
-				(pin "14")
-				(pinfunction "VCC_14")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U19")
-				(pin "4")
-				(pintype "input")
-			)
-			(node
-				(ref "U19")
-				(pin "5")
-				(pintype "input")
-			)
-			(node
-				(ref "U19")
-				(pin "9")
-				(pintype "input")
 			)
 			(node
 				(ref "U2")
 				(pin "14")
 				(pinfunction "VCC_14")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U20")
-				(pin "14")
-				(pinfunction "VCC_14")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U21")
-				(pin "14")
-				(pinfunction "VCC_14")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U22")
-				(pin "14")
-				(pinfunction "VCC_14")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U23")
-				(pin "12")
-				(pintype "input")
-			)
-			(node
-				(ref "U23")
-				(pin "13")
-				(pintype "input")
-			)
-			(node
-				(ref "U23")
-				(pin "14")
-				(pinfunction "VCC_14")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U24")
-				(pin "10")
-				(pintype "input")
-			)
-			(node
-				(ref "U24")
-				(pin "12")
-				(pintype "input")
-			)
-			(node
-				(ref "U24")
-				(pin "13")
-				(pintype "input")
-			)
-			(node
-				(ref "U24")
-				(pin "14")
-				(pinfunction "VCC_14")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U24")
-				(pin "9")
-				(pintype "input")
-			)
-			(node
-				(ref "U25")
-				(pin "10")
-				(pintype "input")
-			)
-			(node
-				(ref "U25")
-				(pin "11")
-				(pintype "input")
-			)
-			(node
-				(ref "U25")
-				(pin "14")
-				(pinfunction "VCC_14")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U25")
-				(pin "3")
-				(pintype "input")
-			)
-			(node
-				(ref "U25")
-				(pin "4")
-				(pintype "input")
-			)
-			(node
-				(ref "U25")
-				(pin "5")
-				(pintype "input")
-			)
-			(node
-				(ref "U25")
-				(pin "9")
-				(pintype "input")
-			)
-			(node
-				(ref "U26")
-				(pin "20")
-				(pinfunction "VCC_20")
 				(pintype "power_in")
 			)
 			(node
@@ -8196,11 +6823,12 @@
 		)
 		(net
 			(code "2")
-			(name "/Alimentacion/VIN")
+			(name "/Alimentacion/VBAT")
 			(class "Default")
 			(node
-				(ref "C27")
-				(pin "1")
+				(ref "D1")
+				(pin "2")
+				(pinfunction "A_2")
 				(pintype "passive")
 			)
 			(node
@@ -8208,199 +6836,193 @@
 				(pin "1")
 				(pintype "passive")
 			)
+		)
+		(net
+			(code "3")
+			(name "/Alimentacion/VIN")
+			(class "Default")
+			(node
+				(ref "C20")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D1")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
 			(node
 				(ref "VR1")
-				(pin "1")
-				(pinfunction "VI_1")
+				(pin "2")
+				(pinfunction "VI_2")
 				(pintype "power_in")
 			)
 		)
 		(net
-			(code "3")
+			(code "4")
 			(name "/Decodificador/SEG_A")
 			(class "Default")
 			(node
-				(ref "U11")
-				(pin "8")
+				(ref "R15")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U16")
+				(pin "6")
 				(pintype "output")
-			)
-			(node
-				(ref "U26")
-				(pin "2")
-				(pinfunction "A0_2")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "4")
-			(name "/Decodificador/SEG_B")
-			(class "Default")
-			(node
-				(ref "U14")
-				(pin "8")
-				(pintype "output")
-			)
-			(node
-				(ref "U26")
-				(pin "3")
-				(pinfunction "A1_3")
-				(pintype "input")
 			)
 		)
 		(net
 			(code "5")
-			(name "/Decodificador/SEG_C")
+			(name "/Decodificador/SEG_B")
 			(class "Default")
 			(node
-				(ref "U14")
-				(pin "11")
-				(pintype "output")
+				(ref "R16")
+				(pin "1")
+				(pintype "passive")
 			)
 			(node
-				(ref "U26")
-				(pin "4")
-				(pinfunction "A2_4")
-				(pintype "input")
+				(ref "U16")
+				(pin "8")
+				(pintype "output")
 			)
 		)
 		(net
 			(code "6")
+			(name "/Decodificador/SEG_C")
+			(class "Default")
+			(node
+				(ref "R17")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U18")
+				(pin "12")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "7")
 			(name "/Decodificador/SEG_D")
 			(class "Default")
+			(node
+				(ref "R18")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U17")
+				(pin "6")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "8")
+			(name "/Decodificador/SEG_E")
+			(class "Default")
+			(node
+				(ref "R19")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U18")
+				(pin "6")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "9")
+			(name "/Decodificador/SEG_F")
+			(class "Default")
+			(node
+				(ref "R20")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U17")
+				(pin "8")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "10")
+			(name "/Decodificador/SEG_G")
+			(class "Default")
+			(node
+				(ref "R21")
+				(pin "1")
+				(pintype "passive")
+			)
 			(node
 				(ref "U18")
 				(pin "8")
 				(pintype "output")
 			)
-			(node
-				(ref "U26")
-				(pin "5")
-				(pinfunction "A3_5")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "7")
-			(name "/Decodificador/SEG_E")
-			(class "Default")
-			(node
-				(ref "U20")
-				(pin "6")
-				(pintype "output")
-			)
-			(node
-				(ref "U26")
-				(pin "6")
-				(pinfunction "A4_6")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "8")
-			(name "/Decodificador/SEG_F")
-			(class "Default")
-			(node
-				(ref "U23")
-				(pin "8")
-				(pintype "output")
-			)
-			(node
-				(ref "U26")
-				(pin "7")
-				(pinfunction "A5_7")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "9")
-			(name "/Decodificador/SEG_G")
-			(class "Default")
-			(node
-				(ref "U20")
-				(pin "11")
-				(pintype "output")
-			)
-			(node
-				(ref "U26")
-				(pin "8")
-				(pinfunction "A6_8")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "10")
-			(name "/Decodificador/W")
-			(class "Default")
-			(node
-				(ref "U10")
-				(pin "13")
-				(pintype "input")
-			)
-			(node
-				(ref "U10")
-				(pin "5")
-				(pintype "input")
-			)
-			(node
-				(ref "U13")
-				(pin "13")
-				(pintype "input")
-			)
-			(node
-				(ref "U13")
-				(pin "5")
-				(pintype "input")
-			)
-			(node
-				(ref "U15")
-				(pin "13")
-				(pintype "input")
-			)
-			(node
-				(ref "U15")
-				(pin "5")
-				(pintype "input")
-			)
-			(node
-				(ref "U16")
-				(pin "13")
-				(pintype "input")
-			)
-			(node
-				(ref "U21")
-				(pin "5")
-				(pintype "input")
-			)
-			(node
-				(ref "U24")
-				(pin "5")
-				(pintype "input")
-			)
-			(node
-				(ref "U7")
-				(pin "11")
-				(pintype "output")
-			)
-			(node
-				(ref "U8")
-				(pin "11")
-				(pintype "input")
-			)
 		)
 		(net
 			(code "11")
-			(name "/Decodificador/W_N")
+			(name "/Decodificador/T1")
 			(class "Default")
 			(node
-				(ref "U12")
-				(pin "13")
+				(ref "U16")
+				(pin "1")
 				(pintype "input")
 			)
 			(node
-				(ref "U12")
+				(ref "U8")
+				(pin "6")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "12")
+			(name "/Decodificador/T2")
+			(class "Default")
+			(node
+				(ref "U16")
+				(pin "2")
+				(pintype "input")
+			)
+			(node
+				(ref "U17")
+				(pin "4")
+				(pintype "input")
+			)
+			(node
+				(ref "U18")
 				(pin "5")
 				(pintype "input")
 			)
+			(node
+				(ref "U8")
+				(pin "8")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "13")
+			(name "/Decodificador/T3")
+			(class "Default")
+			(node
+				(ref "U16")
+				(pin "4")
+				(pintype "input")
+			)
+			(node
+				(ref "U9")
+				(pin "6")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "14")
+			(name "/Decodificador/T4")
+			(class "Default")
 			(node
 				(ref "U16")
 				(pin "5")
@@ -8408,43 +7030,268 @@
 			)
 			(node
 				(ref "U17")
+				(pin "13")
+				(pintype "input")
+			)
+			(node
+				(ref "U9")
+				(pin "8")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "15")
+			(name "/Decodificador/T5")
+			(class "Default")
+			(node
+				(ref "U10")
+				(pin "6")
+				(pintype "output")
+			)
+			(node
+				(ref "U16")
+				(pin "9")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "16")
+			(name "/Decodificador/T6")
+			(class "Default")
+			(node
+				(ref "U15")
+				(pin "12")
+				(pintype "output")
+			)
+			(node
+				(ref "U16")
+				(pin "10")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "17")
+			(name "/Decodificador/T7")
+			(class "Default")
+			(node
+				(ref "U10")
+				(pin "8")
+				(pintype "output")
+			)
+			(node
+				(ref "U16")
+				(pin "12")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "18")
+			(name "/Decodificador/T8")
+			(class "Default")
+			(node
+				(ref "U11")
+				(pin "6")
+				(pintype "output")
+			)
+			(node
+				(ref "U16")
+				(pin "13")
+				(pintype "input")
+			)
+			(node
+				(ref "U18")
 				(pin "11")
 				(pintype "input")
 			)
 			(node
-				(ref "U19")
+				(ref "U18")
+				(pin "13")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "19")
+			(name "/Decodificador/T9")
+			(class "Default")
+			(node
+				(ref "U15")
+				(pin "6")
+				(pintype "output")
+			)
+			(node
+				(ref "U18")
+				(pin "1")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "20")
+			(name "/Decodificador/T10")
+			(class "Default")
+			(node
+				(ref "U11")
+				(pin "8")
+				(pintype "output")
+			)
+			(node
+				(ref "U17")
+				(pin "10")
+				(pintype "input")
+			)
+			(node
+				(ref "U18")
 				(pin "2")
 				(pintype "input")
 			)
+		)
+		(net
+			(code "21")
+			(name "/Decodificador/T11")
+			(class "Default")
 			(node
-				(ref "U21")
-				(pin "13")
+				(ref "U12")
+				(pin "6")
+				(pintype "output")
+			)
+			(node
+				(ref "U17")
+				(pin "1")
 				(pintype "input")
 			)
 			(node
-				(ref "U22")
-				(pin "11")
+				(ref "U18")
+				(pin "3")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "22")
+			(name "/Decodificador/T12")
+			(class "Default")
+			(node
+				(ref "U15")
+				(pin "8")
+				(pintype "output")
+			)
+			(node
+				(ref "U17")
+				(pin "2")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "23")
+			(name "/Decodificador/T13")
+			(class "Default")
+			(node
+				(ref "U12")
+				(pin "8")
+				(pintype "output")
+			)
+			(node
+				(ref "U17")
+				(pin "5")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "24")
+			(name "/Decodificador/T14")
+			(class "Default")
+			(node
+				(ref "U13")
+				(pin "6")
+				(pintype "output")
+			)
+			(node
+				(ref "U18")
+				(pin "4")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "25")
+			(name "/Decodificador/T15")
+			(class "Default")
+			(node
+				(ref "U13")
+				(pin "8")
+				(pintype "output")
+			)
+			(node
+				(ref "U17")
+				(pin "9")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "26")
+			(name "/Decodificador/T16")
+			(class "Default")
+			(node
+				(ref "U14")
+				(pin "6")
+				(pintype "output")
+			)
+			(node
+				(ref "U17")
+				(pin "12")
 				(pintype "input")
 			)
 			(node
-				(ref "U22")
-				(pin "13")
+				(ref "U18")
+				(pin "10")
 				(pintype "input")
 			)
+		)
+		(net
+			(code "27")
+			(name "/Decodificador/T17")
+			(class "Default")
 			(node
-				(ref "U22")
+				(ref "U14")
+				(pin "8")
+				(pintype "output")
+			)
+			(node
+				(ref "U18")
+				(pin "9")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "28")
+			(name "/Decodificador/W")
+			(class "Default")
+			(node
+				(ref "U11")
 				(pin "5")
 				(pintype "input")
 			)
 			(node
-				(ref "U25")
+				(ref "U12")
 				(pin "13")
 				(pintype "input")
 			)
 			(node
-				(ref "U8")
-				(pin "10")
+				(ref "U15")
+				(pin "13")
+				(pintype "input")
+			)
+			(node
+				(ref "U15")
+				(pin "5")
+				(pintype "input")
+			)
+			(node
+				(ref "U6")
+				(pin "11")
 				(pintype "output")
+			)
+			(node
+				(ref "U7")
+				(pin "11")
+				(pintype "input")
 			)
 			(node
 				(ref "U9")
@@ -8458,7 +7305,77 @@
 			)
 		)
 		(net
-			(code "12")
+			(code "29")
+			(name "/Decodificador/W_N")
+			(class "Default")
+			(node
+				(ref "U10")
+				(pin "13")
+				(pintype "input")
+			)
+			(node
+				(ref "U11")
+				(pin "13")
+				(pintype "input")
+			)
+			(node
+				(ref "U13")
+				(pin "12")
+				(pintype "input")
+			)
+			(node
+				(ref "U13")
+				(pin "13")
+				(pintype "input")
+			)
+			(node
+				(ref "U13")
+				(pin "2")
+				(pintype "input")
+			)
+			(node
+				(ref "U13")
+				(pin "4")
+				(pintype "input")
+			)
+			(node
+				(ref "U13")
+				(pin "5")
+				(pintype "input")
+			)
+			(node
+				(ref "U14")
+				(pin "12")
+				(pintype "input")
+			)
+			(node
+				(ref "U14")
+				(pin "13")
+				(pintype "input")
+			)
+			(node
+				(ref "U14")
+				(pin "5")
+				(pintype "input")
+			)
+			(node
+				(ref "U7")
+				(pin "10")
+				(pintype "output")
+			)
+			(node
+				(ref "U8")
+				(pin "13")
+				(pintype "input")
+			)
+			(node
+				(ref "U8")
+				(pin "5")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "30")
 			(name "/Decodificador/X")
 			(class "Default")
 			(node
@@ -8467,58 +7384,88 @@
 				(pintype "input")
 			)
 			(node
+				(ref "U10")
+				(pin "4")
+				(pintype "input")
+			)
+			(node
+				(ref "U10")
+				(pin "5")
+				(pintype "input")
+			)
+			(node
+				(ref "U11")
+				(pin "4")
+				(pintype "input")
+			)
+			(node
+				(ref "U14")
+				(pin "4")
+				(pintype "input")
+			)
+			(node
+				(ref "U15")
+				(pin "11")
+				(pintype "input")
+			)
+			(node
+				(ref "U15")
+				(pin "4")
+				(pintype "input")
+			)
+			(node
+				(ref "U6")
+				(pin "3")
+				(pintype "output")
+			)
+			(node
+				(ref "U7")
+				(pin "9")
+				(pintype "input")
+			)
+			(node
+				(ref "U8")
+				(pin "12")
+				(pintype "input")
+			)
+			(node
+				(ref "U9")
+				(pin "12")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "31")
+			(name "/Decodificador/X_N")
+			(class "Default")
+			(node
+				(ref "U11")
+				(pin "12")
+				(pintype "input")
+			)
+			(node
+				(ref "U12")
+				(pin "12")
+				(pintype "input")
+			)
+			(node
 				(ref "U12")
 				(pin "4")
 				(pintype "input")
 			)
 			(node
-				(ref "U13")
-				(pin "11")
+				(ref "U12")
+				(pin "5")
 				(pintype "input")
 			)
 			(node
 				(ref "U13")
-				(pin "2")
-				(pintype "input")
-			)
-			(node
-				(ref "U15")
-				(pin "2")
-				(pintype "input")
-			)
-			(node
-				(ref "U15")
-				(pin "4")
-				(pintype "input")
-			)
-			(node
-				(ref "U16")
-				(pin "4")
-				(pintype "input")
-			)
-			(node
-				(ref "U17")
 				(pin "10")
 				(pintype "input")
 			)
 			(node
-				(ref "U17")
-				(pin "13")
-				(pintype "input")
-			)
-			(node
-				(ref "U21")
-				(pin "12")
-				(pintype "input")
-			)
-			(node
-				(ref "U21")
-				(pin "4")
-				(pintype "input")
-			)
-			(node
-				(ref "U24")
-				(pin "4")
+				(ref "U14")
+				(pin "10")
 				(pintype "input")
 			)
 			(node
@@ -8528,63 +7475,8 @@
 			)
 			(node
 				(ref "U8")
-				(pin "9")
-				(pintype "input")
-			)
-			(node
-				(ref "U9")
-				(pin "12")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "13")
-			(name "/Decodificador/X_N")
-			(class "Default")
-			(node
-				(ref "U10")
 				(pin "4")
 				(pintype "input")
-			)
-			(node
-				(ref "U12")
-				(pin "12")
-				(pintype "input")
-			)
-			(node
-				(ref "U15")
-				(pin "11")
-				(pintype "input")
-			)
-			(node
-				(ref "U16")
-				(pin "12")
-				(pintype "input")
-			)
-			(node
-				(ref "U17")
-				(pin "5")
-				(pintype "input")
-			)
-			(node
-				(ref "U22")
-				(pin "2")
-				(pintype "input")
-			)
-			(node
-				(ref "U22")
-				(pin "4")
-				(pintype "input")
-			)
-			(node
-				(ref "U25")
-				(pin "2")
-				(pintype "input")
-			)
-			(node
-				(ref "U8")
-				(pin "8")
-				(pintype "output")
 			)
 			(node
 				(ref "U9")
@@ -8593,7 +7485,7 @@
 			)
 		)
 		(net
-			(code "14")
+			(code "32")
 			(name "/Decodificador/Y")
 			(class "Default")
 			(node
@@ -8602,18 +7494,28 @@
 				(pintype "input")
 			)
 			(node
+				(ref "U11")
+				(pin "10")
+				(pintype "input")
+			)
+			(node
 				(ref "U12")
 				(pin "10")
 				(pintype "input")
 			)
 			(node
-				(ref "U13")
+				(ref "U14")
+				(pin "2")
+				(pintype "input")
+			)
+			(node
+				(ref "U15")
 				(pin "10")
 				(pintype "input")
 			)
 			(node
-				(ref "U13")
-				(pin "4")
+				(ref "U15")
+				(pin "2")
 				(pintype "input")
 			)
 			(node
@@ -8622,43 +7524,23 @@
 				(pintype "input")
 			)
 			(node
-				(ref "U16")
-				(pin "10")
-				(pintype "input")
-			)
-			(node
-				(ref "U17")
-				(pin "2")
-				(pintype "input")
-			)
-			(node
-				(ref "U21")
-				(pin "10")
-				(pintype "input")
-			)
-			(node
-				(ref "U22")
-				(pin "10")
-				(pintype "input")
-			)
-			(node
-				(ref "U22")
-				(pin "3")
-				(pintype "input")
-			)
-			(node
-				(ref "U7")
+				(ref "U5")
 				(pin "6")
 				(pintype "output")
 			)
 			(node
-				(ref "U8")
+				(ref "U7")
 				(pin "5")
+				(pintype "input")
+			)
+			(node
+				(ref "U9")
+				(pin "2")
 				(pintype "input")
 			)
 		)
 		(net
-			(code "15")
+			(code "33")
 			(name "/Decodificador/Y_N")
 			(class "Default")
 			(node
@@ -8667,148 +7549,53 @@
 				(pintype "input")
 			)
 			(node
+				(ref "U11")
+				(pin "2")
+				(pintype "input")
+			)
+			(node
 				(ref "U12")
 				(pin "2")
 				(pintype "input")
 			)
 			(node
-				(ref "U15")
-				(pin "10")
-				(pintype "input")
-			)
-			(node
-				(ref "U16")
-				(pin "2")
-				(pintype "input")
-			)
-			(node
-				(ref "U17")
-				(pin "4")
-				(pintype "input")
-			)
-			(node
-				(ref "U17")
-				(pin "9")
-				(pintype "input")
-			)
-			(node
-				(ref "U21")
-				(pin "2")
-				(pintype "input")
-			)
-			(node
-				(ref "U24")
-				(pin "2")
-				(pintype "input")
-			)
-			(node
-				(ref "U25")
-				(pin "1")
-				(pintype "input")
-			)
-			(node
-				(ref "U8")
-				(pin "6")
-				(pintype "output")
-			)
-			(node
-				(ref "U9")
-				(pin "10")
-				(pintype "input")
-			)
-			(node
-				(ref "U9")
-				(pin "2")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "16")
-			(name "/Decodificador/Z")
-			(class "Default")
-			(node
-				(ref "U10")
-				(pin "1")
-				(pintype "input")
-			)
-			(node
-				(ref "U10")
-				(pin "9")
-				(pintype "input")
-			)
-			(node
-				(ref "U12")
-				(pin "1")
-				(pintype "input")
-			)
-			(node
-				(ref "U13")
-				(pin "3")
-				(pintype "input")
-			)
-			(node
-				(ref "U15")
-				(pin "9")
-				(pintype "input")
-			)
-			(node
-				(ref "U17")
-				(pin "1")
-				(pintype "input")
-			)
-			(node
-				(ref "U17")
-				(pin "3")
-				(pintype "input")
-			)
-			(node
-				(ref "U19")
-				(pin "1")
-				(pintype "input")
-			)
-			(node
-				(ref "U21")
-				(pin "1")
-				(pintype "input")
-			)
-			(node
-				(ref "U21")
-				(pin "9")
-				(pintype "input")
-			)
-			(node
-				(ref "U22")
-				(pin "1")
-				(pintype "input")
-			)
-			(node
-				(ref "U22")
+				(ref "U14")
 				(pin "9")
 				(pintype "input")
 			)
 			(node
 				(ref "U7")
-				(pin "3")
+				(pin "6")
 				(pintype "output")
 			)
 			(node
 				(ref "U8")
-				(pin "3")
+				(pin "10")
+				(pintype "input")
+			)
+			(node
+				(ref "U8")
+				(pin "2")
 				(pintype "input")
 			)
 			(node
 				(ref "U9")
-				(pin "1")
+				(pin "10")
 				(pintype "input")
 			)
 		)
 		(net
-			(code "17")
-			(name "/Decodificador/Z_N")
+			(code "34")
+			(name "/Decodificador/Z")
 			(class "Default")
 			(node
-				(ref "U12")
+				(ref "U10")
 				(pin "9")
+				(pintype "input")
+			)
+			(node
+				(ref "U12")
+				(pin "1")
 				(pintype "input")
 			)
 			(node
@@ -8819,6 +7606,11 @@
 			(node
 				(ref "U13")
 				(pin "9")
+				(pintype "input")
+			)
+			(node
+				(ref "U14")
+				(pin "1")
 				(pintype "input")
 			)
 			(node
@@ -8827,24 +7619,29 @@
 				(pintype "input")
 			)
 			(node
-				(ref "U16")
-				(pin "1")
-				(pintype "input")
-			)
-			(node
-				(ref "U16")
+				(ref "U15")
 				(pin "9")
 				(pintype "input")
 			)
 			(node
-				(ref "U24")
-				(pin "1")
+				(ref "U4")
+				(pin "8")
+				(pintype "output")
+			)
+			(node
+				(ref "U7")
+				(pin "3")
 				(pintype "input")
 			)
 			(node
 				(ref "U8")
-				(pin "4")
-				(pintype "output")
+				(pin "1")
+				(pintype "input")
+			)
+			(node
+				(ref "U9")
+				(pin "1")
+				(pintype "input")
 			)
 			(node
 				(ref "U9")
@@ -8853,135 +7650,42 @@
 			)
 		)
 		(net
-			(code "18")
-			(name "/Display/LED_A")
+			(code "35")
+			(name "/Decodificador/Z_N")
 			(class "Default")
 			(node
-				(ref "R15")
+				(ref "U10")
 				(pin "1")
-				(pintype "passive")
+				(pintype "input")
 			)
 			(node
-				(ref "U26")
-				(pin "18")
-				(pinfunction "Y0_18")
-				(pintype "tri_state")
-			)
-		)
-		(net
-			(code "19")
-			(name "/Display/LED_B")
-			(class "Default")
-			(node
-				(ref "R16")
+				(ref "U11")
 				(pin "1")
-				(pintype "passive")
+				(pintype "input")
 			)
 			(node
-				(ref "U26")
-				(pin "17")
-				(pinfunction "Y1_17")
-				(pintype "tri_state")
+				(ref "U11")
+				(pin "9")
+				(pintype "input")
+			)
+			(node
+				(ref "U12")
+				(pin "9")
+				(pintype "input")
+			)
+			(node
+				(ref "U7")
+				(pin "4")
+				(pintype "output")
+			)
+			(node
+				(ref "U8")
+				(pin "9")
+				(pintype "input")
 			)
 		)
 		(net
-			(code "20")
-			(name "/Display/LED_C")
-			(class "Default")
-			(node
-				(ref "R17")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U26")
-				(pin "16")
-				(pinfunction "Y2_16")
-				(pintype "tri_state")
-			)
-		)
-		(net
-			(code "21")
-			(name "/Display/LED_D")
-			(class "Default")
-			(node
-				(ref "R18")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U26")
-				(pin "15")
-				(pinfunction "Y3_15")
-				(pintype "tri_state")
-			)
-		)
-		(net
-			(code "22")
-			(name "/Display/LED_DP")
-			(class "Default")
-			(node
-				(ref "R22")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "U26")
-				(pin "11")
-				(pinfunction "Y7_11")
-				(pintype "tri_state")
-			)
-		)
-		(net
-			(code "23")
-			(name "/Display/LED_E")
-			(class "Default")
-			(node
-				(ref "R19")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U26")
-				(pin "14")
-				(pinfunction "Y4_14")
-				(pintype "tri_state")
-			)
-		)
-		(net
-			(code "24")
-			(name "/Display/LED_F")
-			(class "Default")
-			(node
-				(ref "R20")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U26")
-				(pin "13")
-				(pinfunction "Y5_13")
-				(pintype "tri_state")
-			)
-		)
-		(net
-			(code "25")
-			(name "/Display/LED_G")
-			(class "Default")
-			(node
-				(ref "R21")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U26")
-				(pin "12")
-				(pinfunction "Y6_12")
-				(pintype "tri_state")
-			)
-		)
-		(net
-			(code "26")
+			(code "36")
 			(name "/Entradas/BIN0")
 			(class "Default")
 			(node
@@ -8991,17 +7695,17 @@
 			)
 			(node
 				(ref "SW2")
-				(pin "8")
+				(pin "10")
 				(pintype "passive")
 			)
 			(node
-				(ref "U5")
+				(ref "U4")
 				(pin "5")
 				(pintype "input")
 			)
 		)
 		(net
-			(code "27")
+			(code "37")
 			(name "/Entradas/BIN1")
 			(class "Default")
 			(node
@@ -9011,17 +7715,17 @@
 			)
 			(node
 				(ref "SW2")
-				(pin "7")
+				(pin "9")
 				(pintype "passive")
 			)
 			(node
 				(ref "U5")
-				(pin "13")
+				(pin "2")
 				(pintype "input")
 			)
 		)
 		(net
-			(code "28")
+			(code "38")
 			(name "/Entradas/BIN2")
 			(class "Default")
 			(node
@@ -9031,17 +7735,17 @@
 			)
 			(node
 				(ref "SW2")
-				(pin "6")
+				(pin "8")
 				(pintype "passive")
 			)
 			(node
-				(ref "U6")
-				(pin "5")
+				(ref "U5")
+				(pin "13")
 				(pintype "input")
 			)
 		)
 		(net
-			(code "29")
+			(code "39")
 			(name "/Entradas/BIN3")
 			(class "Default")
 			(node
@@ -9051,17 +7755,17 @@
 			)
 			(node
 				(ref "SW2")
-				(pin "5")
+				(pin "7")
 				(pintype "passive")
 			)
 			(node
 				(ref "U6")
-				(pin "13")
+				(pin "10")
 				(pintype "input")
 			)
 		)
 		(net
-			(code "30")
+			(code "40")
 			(name "/Entradas/D0")
 			(class "Default")
 			(node
@@ -9076,7 +7780,7 @@
 			)
 		)
 		(net
-			(code "31")
+			(code "41")
 			(name "/Entradas/D1")
 			(class "Default")
 			(node
@@ -9096,7 +7800,7 @@
 			)
 		)
 		(net
-			(code "32")
+			(code "42")
 			(name "/Entradas/D2")
 			(class "Default")
 			(node
@@ -9116,7 +7820,7 @@
 			)
 		)
 		(net
-			(code "33")
+			(code "43")
 			(name "/Entradas/D3")
 			(class "Default")
 			(node
@@ -9141,7 +7845,7 @@
 			)
 		)
 		(net
-			(code "34")
+			(code "44")
 			(name "/Entradas/D4")
 			(class "Default")
 			(node
@@ -9161,7 +7865,7 @@
 			)
 		)
 		(net
-			(code "35")
+			(code "45")
 			(name "/Entradas/D5")
 			(class "Default")
 			(node
@@ -9186,7 +7890,7 @@
 			)
 		)
 		(net
-			(code "36")
+			(code "46")
 			(name "/Entradas/D6")
 			(class "Default")
 			(node
@@ -9211,7 +7915,7 @@
 			)
 		)
 		(net
-			(code "37")
+			(code "47")
 			(name "/Entradas/D7")
 			(class "Default")
 			(node
@@ -9241,7 +7945,7 @@
 			)
 		)
 		(net
-			(code "38")
+			(code "48")
 			(name "/Entradas/D8")
 			(class "Default")
 			(node
@@ -9261,7 +7965,7 @@
 			)
 		)
 		(net
-			(code "39")
+			(code "49")
 			(name "/Entradas/D9")
 			(class "Default")
 			(node
@@ -9286,7 +7990,7 @@
 			)
 		)
 		(net
-			(code "40")
+			(code "50")
 			(name "/Entradas/ENC0")
 			(class "Default")
 			(node
@@ -9295,17 +7999,32 @@
 				(pintype "output")
 			)
 			(node
-				(ref "U5")
+				(ref "U4")
 				(pin "2")
 				(pintype "input")
 			)
 		)
 		(net
-			(code "41")
+			(code "51")
 			(name "/Entradas/ENC1")
 			(class "Default")
 			(node
 				(ref "U2")
+				(pin "8")
+				(pintype "output")
+			)
+			(node
+				(ref "U4")
+				(pin "13")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "52")
+			(name "/Entradas/ENC2")
+			(class "Default")
+			(node
+				(ref "U3")
 				(pin "8")
 				(pintype "output")
 			)
@@ -9316,22 +8035,7 @@
 			)
 		)
 		(net
-			(code "42")
-			(name "/Entradas/ENC2")
-			(class "Default")
-			(node
-				(ref "U3")
-				(pin "8")
-				(pintype "output")
-			)
-			(node
-				(ref "U6")
-				(pin "2")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "43")
+			(code "53")
 			(name "/Entradas/ENC3")
 			(class "Default")
 			(node
@@ -9341,12 +8045,12 @@
 			)
 			(node
 				(ref "U6")
-				(pin "10")
+				(pin "5")
 				(pintype "input")
 			)
 		)
 		(net
-			(code "44")
+			(code "54")
 			(name "/Entradas/SEL")
 			(class "Default")
 			(node
@@ -9355,104 +8059,88 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "SW3")
+				(ref "SW2")
+				(pin "6")
+				(pintype "passive")
+			)
+			(node
+				(ref "U7")
+				(pin "1")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "55")
+			(name "/MUX/SEL_N")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "4")
+				(pintype "input")
+			)
+			(node
+				(ref "U5")
+				(pin "1")
+				(pintype "input")
+			)
+			(node
+				(ref "U5")
+				(pin "12")
+				(pintype "input")
+			)
+			(node
+				(ref "U6")
+				(pin "9")
+				(pintype "input")
+			)
+			(node
+				(ref "U7")
+				(pin "13")
+				(pintype "input")
+			)
+			(node
+				(ref "U7")
+				(pin "2")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "56")
+			(name "/SEG_DP")
+			(class "Default")
+			(node
+				(ref "R22")
 				(pin "2")
 				(pintype "passive")
 			)
 			(node
 				(ref "U4")
-				(pin "5")
-				(pintype "input")
-			)
-			(node
-				(ref "U8")
 				(pin "1")
 				(pintype "input")
 			)
-		)
-		(net
-			(code "45")
-			(name "/MUX/SEL_BIN")
-			(class "Default")
 			(node
 				(ref "U4")
-				(pin "4")
-				(pintype "output")
-			)
-			(node
-				(ref "U5")
 				(pin "12")
 				(pintype "input")
 			)
 			(node
 				(ref "U5")
-				(pin "4")
+				(pin "9")
 				(pintype "input")
 			)
 			(node
 				(ref "U6")
+				(pin "4")
+				(pintype "input")
+			)
+			(node
+				(ref "U7")
 				(pin "12")
-				(pintype "input")
-			)
-			(node
-				(ref "U6")
-				(pin "4")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "46")
-			(name "/MUX/SEL_ENC")
-			(class "Default")
-			(node
-				(ref "U4")
-				(pin "1")
-				(pintype "output")
-			)
-			(node
-				(ref "U5")
-				(pin "1")
-				(pintype "input")
-			)
-			(node
-				(ref "U5")
-				(pin "9")
-				(pintype "input")
-			)
-			(node
-				(ref "U6")
-				(pin "1")
-				(pintype "input")
-			)
-			(node
-				(ref "U6")
-				(pin "9")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "47")
-			(name "/SEL_N")
-			(class "Default")
-			(node
-				(ref "U26")
-				(pin "9")
-				(pinfunction "A7_9")
-				(pintype "input")
-			)
-			(node
-				(ref "U4")
-				(pin "2")
-				(pintype "input")
-			)
-			(node
-				(ref "U8")
-				(pin "2")
 				(pintype "output")
 			)
 		)
 		(net
-			(code "48")
+			(code "57")
 			(name "GND")
 			(class "Default")
 			(node
@@ -9517,46 +8205,6 @@
 			)
 			(node
 				(ref "C20")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C21")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C22")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C23")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C24")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C25")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C26")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C27")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C28")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -9748,70 +8396,10 @@
 				(pintype "power_in")
 			)
 			(node
-				(ref "U19")
-				(pin "7")
-				(pinfunction "GND_7")
-				(pintype "power_in")
-			)
-			(node
 				(ref "U2")
 				(pin "7")
 				(pinfunction "GND_7")
 				(pintype "power_in")
-			)
-			(node
-				(ref "U20")
-				(pin "7")
-				(pinfunction "GND_7")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U21")
-				(pin "7")
-				(pinfunction "GND_7")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U22")
-				(pin "7")
-				(pinfunction "GND_7")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U23")
-				(pin "7")
-				(pinfunction "GND_7")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U24")
-				(pin "7")
-				(pinfunction "GND_7")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U25")
-				(pin "7")
-				(pinfunction "GND_7")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U26")
-				(pin "1")
-				(pinfunction "G1_1")
-				(pintype "input")
-			)
-			(node
-				(ref "U26")
-				(pin "10")
-				(pinfunction "GND_10")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U26")
-				(pin "19")
-				(pinfunction "G2_19")
-				(pintype "input")
 			)
 			(node
 				(ref "U3")
@@ -9821,39 +8409,9 @@
 			)
 			(node
 				(ref "U4")
-				(pin "11")
-				(pintype "input")
-			)
-			(node
-				(ref "U4")
-				(pin "12")
-				(pintype "input")
-			)
-			(node
-				(ref "U4")
-				(pin "3")
-				(pintype "input")
-			)
-			(node
-				(ref "U4")
-				(pin "6")
-				(pintype "input")
-			)
-			(node
-				(ref "U4")
 				(pin "7")
 				(pinfunction "GND_7")
 				(pintype "power_in")
-			)
-			(node
-				(ref "U4")
-				(pin "8")
-				(pintype "input")
-			)
-			(node
-				(ref "U4")
-				(pin "9")
-				(pintype "input")
 			)
 			(node
 				(ref "U5")
@@ -9872,11 +8430,6 @@
 				(pin "7")
 				(pinfunction "GND_7")
 				(pintype "power_in")
-			)
-			(node
-				(ref "U8")
-				(pin "13")
-				(pintype "input")
 			)
 			(node
 				(ref "U8")
@@ -9892,13 +8445,13 @@
 			)
 			(node
 				(ref "VR1")
-				(pin "2")
-				(pinfunction "GND_2")
+				(pin "1")
+				(pinfunction "GND_1")
 				(pintype "power_in")
 			)
 		)
 		(net
-			(code "49")
+			(code "58")
 			(name "Net-(DS1-DP)")
 			(class "Default")
 			(node
@@ -9914,7 +8467,7 @@
 			)
 		)
 		(net
-			(code "50")
+			(code "59")
 			(name "Net-(DS1-a)")
 			(class "Default")
 			(node
@@ -9930,7 +8483,7 @@
 			)
 		)
 		(net
-			(code "51")
+			(code "60")
 			(name "Net-(DS1-b)")
 			(class "Default")
 			(node
@@ -9946,7 +8499,7 @@
 			)
 		)
 		(net
-			(code "52")
+			(code "61")
 			(name "Net-(DS1-c)")
 			(class "Default")
 			(node
@@ -9962,7 +8515,7 @@
 			)
 		)
 		(net
-			(code "53")
+			(code "62")
 			(name "Net-(DS1-d)")
 			(class "Default")
 			(node
@@ -9978,7 +8531,7 @@
 			)
 		)
 		(net
-			(code "54")
+			(code "63")
 			(name "Net-(DS1-e)")
 			(class "Default")
 			(node
@@ -9994,7 +8547,7 @@
 			)
 		)
 		(net
-			(code "55")
+			(code "64")
 			(name "Net-(DS1-f)")
 			(class "Default")
 			(node
@@ -10010,7 +8563,7 @@
 			)
 		)
 		(net
-			(code "56")
+			(code "65")
 			(name "Net-(DS1-g)")
 			(class "Default")
 			(node
@@ -10026,7 +8579,7 @@
 			)
 		)
 		(net
-			(code "57")
+			(code "66")
 			(name "Net-(U1-Pad3)")
 			(class "Default")
 			(node
@@ -10041,7 +8594,7 @@
 			)
 		)
 		(net
-			(code "58")
+			(code "67")
 			(name "Net-(U1-Pad10)")
 			(class "Default")
 			(node
@@ -10056,7 +8609,7 @@
 			)
 		)
 		(net
-			(code "59")
+			(code "68")
 			(name "Net-(U1-Pad12)")
 			(class "Default")
 			(node
@@ -10071,7 +8624,7 @@
 			)
 		)
 		(net
-			(code "60")
+			(code "69")
 			(name "Net-(U2-Pad3)")
 			(class "Default")
 			(node
@@ -10086,7 +8639,7 @@
 			)
 		)
 		(net
-			(code "61")
+			(code "70")
 			(name "Net-(U2-Pad10)")
 			(class "Default")
 			(node
@@ -10101,7 +8654,7 @@
 			)
 		)
 		(net
-			(code "62")
+			(code "71")
 			(name "Net-(U3-Pad3)")
 			(class "Default")
 			(node
@@ -10116,7 +8669,7 @@
 			)
 		)
 		(net
-			(code "63")
+			(code "72")
 			(name "Net-(U3-Pad10)")
 			(class "Default")
 			(node
@@ -10131,7 +8684,52 @@
 			)
 		)
 		(net
-			(code "64")
+			(code "73")
+			(name "Net-(U4-Pad3)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "3")
+				(pintype "output")
+			)
+			(node
+				(ref "U4")
+				(pin "9")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "74")
+			(name "Net-(U4-Pad10)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "10")
+				(pintype "input")
+			)
+			(node
+				(ref "U4")
+				(pin "6")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "75")
+			(name "Net-(U4-Pad11)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "11")
+				(pintype "output")
+			)
+			(node
+				(ref "U5")
+				(pin "4")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "76")
 			(name "Net-(U5-Pad3)")
 			(class "Default")
 			(node
@@ -10140,28 +8738,13 @@
 				(pintype "output")
 			)
 			(node
-				(ref "U7")
-				(pin "1")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "65")
-			(name "Net-(U5-Pad6)")
-			(class "Default")
-			(node
 				(ref "U5")
-				(pin "6")
-				(pintype "output")
-			)
-			(node
-				(ref "U7")
-				(pin "2")
+				(pin "5")
 				(pintype "input")
 			)
 		)
 		(net
-			(code "66")
+			(code "77")
 			(name "Net-(U5-Pad8)")
 			(class "Default")
 			(node
@@ -10170,13 +8753,13 @@
 				(pintype "output")
 			)
 			(node
-				(ref "U7")
-				(pin "4")
+				(ref "U6")
+				(pin "1")
 				(pintype "input")
 			)
 		)
 		(net
-			(code "67")
+			(code "78")
 			(name "Net-(U5-Pad11)")
 			(class "Default")
 			(node
@@ -10185,613 +8768,43 @@
 				(pintype "output")
 			)
 			(node
-				(ref "U7")
-				(pin "5")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "68")
-			(name "Net-(U6-Pad3)")
-			(class "Default")
-			(node
 				(ref "U6")
-				(pin "3")
-				(pintype "output")
-			)
-			(node
-				(ref "U7")
-				(pin "9")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "69")
-			(name "Net-(U6-Pad6)")
-			(class "Default")
-			(node
-				(ref "U6")
-				(pin "6")
-				(pintype "output")
-			)
-			(node
-				(ref "U7")
-				(pin "10")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "70")
-			(name "Net-(U6-Pad8)")
-			(class "Default")
-			(node
-				(ref "U6")
-				(pin "8")
-				(pintype "output")
-			)
-			(node
-				(ref "U7")
-				(pin "12")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "71")
-			(name "Net-(U6-Pad11)")
-			(class "Default")
-			(node
-				(ref "U6")
-				(pin "11")
-				(pintype "output")
-			)
-			(node
-				(ref "U7")
-				(pin "13")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "72")
-			(name "Net-(U10-Pad6)")
-			(class "Default")
-			(node
-				(ref "U10")
-				(pin "6")
-				(pintype "output")
-			)
-			(node
-				(ref "U11")
-				(pin "4")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "73")
-			(name "Net-(U10-Pad8)")
-			(class "Default")
-			(node
-				(ref "U10")
-				(pin "8")
-				(pintype "output")
-			)
-			(node
-				(ref "U11")
-				(pin "5")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "74")
-			(name "Net-(U11-Pad1)")
-			(class "Default")
-			(node
-				(ref "U11")
-				(pin "1")
-				(pintype "input")
-			)
-			(node
-				(ref "U9")
-				(pin "6")
-				(pintype "output")
-			)
-		)
-		(net
-			(code "75")
-			(name "Net-(U11-Pad2)")
-			(class "Default")
-			(node
-				(ref "U11")
 				(pin "2")
-				(pintype "input")
-			)
-			(node
-				(ref "U9")
-				(pin "8")
-				(pintype "output")
-			)
-		)
-		(net
-			(code "76")
-			(name "Net-(U11-Pad3)")
-			(class "Default")
-			(node
-				(ref "U11")
-				(pin "3")
-				(pintype "output")
-			)
-			(node
-				(ref "U11")
-				(pin "9")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "77")
-			(name "Net-(U11-Pad10)")
-			(class "Default")
-			(node
-				(ref "U11")
-				(pin "10")
-				(pintype "input")
-			)
-			(node
-				(ref "U11")
-				(pin "6")
-				(pintype "output")
-			)
-		)
-		(net
-			(code "78")
-			(name "Net-(U11-Pad11)")
-			(class "Default")
-			(node
-				(ref "U11")
-				(pin "11")
-				(pintype "output")
-			)
-			(node
-				(ref "U14")
-				(pin "12")
 				(pintype "input")
 			)
 		)
 		(net
 			(code "79")
-			(name "Net-(U11-Pad12)")
+			(name "Net-(U6-Pad12)")
 			(class "Default")
 			(node
-				(ref "U11")
+				(ref "U6")
 				(pin "12")
 				(pintype "input")
 			)
 			(node
-				(ref "U12")
-				(pin "8")
+				(ref "U6")
+				(pin "6")
 				(pintype "output")
 			)
 		)
 		(net
 			(code "80")
-			(name "Net-(U11-Pad13)")
+			(name "Net-(U6-Pad13)")
 			(class "Default")
 			(node
-				(ref "U11")
+				(ref "U6")
 				(pin "13")
 				(pintype "input")
 			)
 			(node
-				(ref "U15")
-				(pin "12")
+				(ref "U6")
+				(pin "8")
 				(pintype "output")
 			)
 		)
 		(net
 			(code "81")
-			(name "Net-(U12-Pad6)")
-			(class "Default")
-			(node
-				(ref "U12")
-				(pin "6")
-				(pintype "output")
-			)
-			(node
-				(ref "U14")
-				(pin "2")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "82")
-			(name "Net-(U13-Pad6)")
-			(class "Default")
-			(node
-				(ref "U13")
-				(pin "6")
-				(pintype "output")
-			)
-			(node
-				(ref "U14")
-				(pin "4")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "83")
-			(name "Net-(U13-Pad8)")
-			(class "Default")
-			(node
-				(ref "U13")
-				(pin "8")
-				(pintype "output")
-			)
-			(node
-				(ref "U14")
-				(pin "1")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "84")
-			(name "Net-(U13-Pad12)")
-			(class "Default")
-			(node
-				(ref "U13")
-				(pin "12")
-				(pintype "output")
-			)
-			(node
-				(ref "U14")
-				(pin "5")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "85")
-			(name "Net-(U14-Pad3)")
-			(class "Default")
-			(node
-				(ref "U14")
-				(pin "3")
-				(pintype "output")
-			)
-			(node
-				(ref "U14")
-				(pin "9")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "86")
-			(name "Net-(U14-Pad10)")
-			(class "Default")
-			(node
-				(ref "U14")
-				(pin "10")
-				(pintype "input")
-			)
-			(node
-				(ref "U14")
-				(pin "6")
-				(pintype "output")
-			)
-		)
-		(net
-			(code "87")
-			(name "Net-(U14-Pad13)")
-			(class "Default")
-			(node
-				(ref "U14")
-				(pin "13")
-				(pintype "input")
-			)
-			(node
-				(ref "U15")
-				(pin "6")
-				(pintype "output")
-			)
-		)
-		(net
-			(code "88")
-			(name "Net-(U15-Pad8)")
-			(class "Default")
-			(node
-				(ref "U15")
-				(pin "8")
-				(pintype "output")
-			)
-			(node
-				(ref "U18")
-				(pin "1")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "89")
-			(name "Net-(U16-Pad6)")
-			(class "Default")
-			(node
-				(ref "U16")
-				(pin "6")
-				(pintype "output")
-			)
-			(node
-				(ref "U18")
-				(pin "4")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "90")
-			(name "Net-(U16-Pad8)")
-			(class "Default")
-			(node
-				(ref "U16")
-				(pin "8")
-				(pintype "output")
-			)
-			(node
-				(ref "U18")
-				(pin "5")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "91")
-			(name "Net-(U17-Pad6)")
-			(class "Default")
-			(node
-				(ref "U17")
-				(pin "6")
-				(pintype "output")
-			)
-			(node
-				(ref "U20")
-				(pin "1")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "92")
-			(name "Net-(U17-Pad8)")
-			(class "Default")
-			(node
-				(ref "U17")
-				(pin "8")
-				(pintype "output")
-			)
-			(node
-				(ref "U20")
-				(pin "5")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "93")
-			(name "Net-(U17-Pad12)")
-			(class "Default")
-			(node
-				(ref "U17")
-				(pin "12")
-				(pintype "output")
-			)
-			(node
-				(ref "U18")
-				(pin "2")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "94")
-			(name "Net-(U18-Pad3)")
-			(class "Default")
-			(node
-				(ref "U18")
-				(pin "3")
-				(pintype "output")
-			)
-			(node
-				(ref "U18")
-				(pin "9")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "95")
-			(name "Net-(U18-Pad10)")
-			(class "Default")
-			(node
-				(ref "U18")
-				(pin "10")
-				(pintype "input")
-			)
-			(node
-				(ref "U18")
-				(pin "6")
-				(pintype "output")
-			)
-		)
-		(net
-			(code "96")
-			(name "Net-(U19-Pad3)")
-			(class "Default")
-			(node
-				(ref "U19")
-				(pin "3")
-				(pintype "output")
-			)
-			(node
-				(ref "U20")
-				(pin "2")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "97")
-			(name "Net-(U20-Pad3)")
-			(class "Default")
-			(node
-				(ref "U20")
-				(pin "3")
-				(pintype "output")
-			)
-			(node
-				(ref "U20")
-				(pin "4")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "98")
-			(name "Net-(U20-Pad9)")
-			(class "Default")
-			(node
-				(ref "U20")
-				(pin "9")
-				(pintype "input")
-			)
-			(node
-				(ref "U25")
-				(pin "12")
-				(pintype "output")
-			)
-		)
-		(net
-			(code "99")
-			(name "Net-(U20-Pad10)")
-			(class "Default")
-			(node
-				(ref "U20")
-				(pin "10")
-				(pintype "input")
-			)
-			(node
-				(ref "U21")
-				(pin "8")
-				(pintype "output")
-			)
-		)
-		(net
-			(code "100")
-			(name "Net-(U20-Pad12)")
-			(class "Default")
-			(node
-				(ref "U20")
-				(pin "12")
-				(pintype "input")
-			)
-			(node
-				(ref "U20")
-				(pin "8")
-				(pintype "output")
-			)
-		)
-		(net
-			(code "101")
-			(name "Net-(U20-Pad13)")
-			(class "Default")
-			(node
-				(ref "U20")
-				(pin "13")
-				(pintype "input")
-			)
-			(node
-				(ref "U24")
-				(pin "6")
-				(pintype "output")
-			)
-		)
-		(net
-			(code "102")
-			(name "Net-(U21-Pad6)")
-			(class "Default")
-			(node
-				(ref "U21")
-				(pin "6")
-				(pintype "output")
-			)
-			(node
-				(ref "U23")
-				(pin "1")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "103")
-			(name "Net-(U22-Pad6)")
-			(class "Default")
-			(node
-				(ref "U22")
-				(pin "6")
-				(pintype "output")
-			)
-			(node
-				(ref "U23")
-				(pin "4")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "104")
-			(name "Net-(U22-Pad8)")
-			(class "Default")
-			(node
-				(ref "U22")
-				(pin "8")
-				(pintype "output")
-			)
-			(node
-				(ref "U23")
-				(pin "5")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "105")
-			(name "Net-(U22-Pad12)")
-			(class "Default")
-			(node
-				(ref "U22")
-				(pin "12")
-				(pintype "output")
-			)
-			(node
-				(ref "U23")
-				(pin "2")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "106")
-			(name "Net-(U23-Pad3)")
-			(class "Default")
-			(node
-				(ref "U23")
-				(pin "3")
-				(pintype "output")
-			)
-			(node
-				(ref "U23")
-				(pin "9")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "107")
-			(name "Net-(U23-Pad10)")
-			(class "Default")
-			(node
-				(ref "U23")
-				(pin "10")
-				(pintype "input")
-			)
-			(node
-				(ref "U23")
-				(pin "6")
-				(pintype "output")
-			)
-		)
-		(net
-			(code "108")
 			(name "unconnected-(J1-Pad3)")
 			(class "Default")
 			(node
@@ -10801,122 +8814,12 @@
 			)
 		)
 		(net
-			(code "109")
+			(code "82")
 			(name "unconnected-(U3-Pad11)")
 			(class "Default")
 			(node
 				(ref "U3")
 				(pin "11")
-				(pintype "output+no_connect")
-			)
-		)
-		(net
-			(code "110")
-			(name "unconnected-(U4-Pad10)")
-			(class "Default")
-			(node
-				(ref "U4")
-				(pin "10")
-				(pintype "output+no_connect")
-			)
-		)
-		(net
-			(code "111")
-			(name "unconnected-(U4-Pad13)")
-			(class "Default")
-			(node
-				(ref "U4")
-				(pin "13")
-				(pintype "output+no_connect")
-			)
-		)
-		(net
-			(code "112")
-			(name "unconnected-(U8-Pad12)")
-			(class "Default")
-			(node
-				(ref "U8")
-				(pin "12")
-				(pintype "output+no_connect")
-			)
-		)
-		(net
-			(code "113")
-			(name "unconnected-(U18-Pad11)")
-			(class "Default")
-			(node
-				(ref "U18")
-				(pin "11")
-				(pintype "output+no_connect")
-			)
-		)
-		(net
-			(code "114")
-			(name "unconnected-(U19-Pad6)")
-			(class "Default")
-			(node
-				(ref "U19")
-				(pin "6")
-				(pintype "output+no_connect")
-			)
-		)
-		(net
-			(code "115")
-			(name "unconnected-(U19-Pad8)")
-			(class "Default")
-			(node
-				(ref "U19")
-				(pin "8")
-				(pintype "output+no_connect")
-			)
-		)
-		(net
-			(code "116")
-			(name "unconnected-(U19-Pad11)")
-			(class "Default")
-			(node
-				(ref "U19")
-				(pin "11")
-				(pintype "output+no_connect")
-			)
-		)
-		(net
-			(code "117")
-			(name "unconnected-(U23-Pad11)")
-			(class "Default")
-			(node
-				(ref "U23")
-				(pin "11")
-				(pintype "output+no_connect")
-			)
-		)
-		(net
-			(code "118")
-			(name "unconnected-(U24-Pad8)")
-			(class "Default")
-			(node
-				(ref "U24")
-				(pin "8")
-				(pintype "output+no_connect")
-			)
-		)
-		(net
-			(code "119")
-			(name "unconnected-(U25-Pad6)")
-			(class "Default")
-			(node
-				(ref "U25")
-				(pin "6")
-				(pintype "output+no_connect")
-			)
-		)
-		(net
-			(code "120")
-			(name "unconnected-(U25-Pad8)")
-			(class "Default")
-			(node
-				(ref "U25")
-				(pin "8")
 				(pintype "output+no_connect")
 			)
 		)

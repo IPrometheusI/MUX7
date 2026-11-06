@@ -1,12 +1,14 @@
-Integrados: {'74LS32': 9, '74LS02': 1, '74LS08': 3, '74LS04': 1, '74LS21': 6, '74LS11': 5, 'SN74HCT540N': 1} total 26
-Compuertas usadas 81, libres 12
-Alimentación: /Alimentacion/VIN -> VR1 -> +5V
+Integrados: {'74HC32': 3, '74HC00': 3, '74HC04': 1, '74HC20': 7, '74HC10': 1, '74HC21': 2, '74HC11': 1} total 18
+Compuertas usadas 53, libres 1
+Alimentación: /Alimentacion/VBAT -> D1 -> /Alimentacion/VIN -> VR1 -> +5V
 Redes decimal: ['/Entradas/D0', '/Entradas/D1', '/Entradas/D2', '/Entradas/D3', '/Entradas/D4', '/Entradas/D5', '/Entradas/D6', '/Entradas/D7', '/Entradas/D8', '/Entradas/D9']
 Redes binaria: ['/Entradas/BIN0', '/Entradas/BIN1', '/Entradas/BIN2', '/Entradas/BIN3']
 Selector: /Entradas/SEL
-Peor entrada: 3 cargas LS, V en pull-down 0.56 V (VIL max 0.8 V)
-Mayor fan-out: [('/Decodificador/Z', 14), ('/Decodificador/X', 14), ('/Decodificador/W_N', 12), ('/Decodificador/Y', 11), ('/Decodificador/Y_N', 11), ('/Decodificador/W', 10)] (limite 20 cargas LS)
-Segmentos: {'a': '/Display/LED_A', 'b': '/Display/LED_B', 'c': '/Display/LED_C', 'd': '/Display/LED_D', 'e': '/Display/LED_E', 'f': '/Display/LED_F', 'g': '/Display/LED_G', 'dp': '/Display/LED_DP'}
+Peor entrada: 3 cargas, V en pull-down 14 mV (VIL max 1.35 V)
+Peor flanco de entrada: 465 ns en /Entradas/D7 (limite 500 ns)
+Mayor fan-out: [('/Decodificador/W_N', 12), ('/Decodificador/Z', 11), ('/Decodificador/X', 10), ('/Decodificador/Y', 9), ('/Decodificador/X_N', 8), ('/Decodificador/W', 7)] (limite: transición de entrada de 500 ns)
+Peor transición: 43 ns
+Segmentos: {'a': '/Decodificador/SEG_A', 'b': '/Decodificador/SEG_B', 'c': '/Decodificador/SEG_C', 'd': '/Decodificador/SEG_D', 'e': '/Decodificador/SEG_E', 'f': '/Decodificador/SEG_F', 'g': '/Decodificador/SEG_G', 'dp': '/SEG_DP'}
 Equivalencia con Multisim corregido: 32768 combinaciones, 0 diferencias
 Diferencias con el Multisim original, por valor mostrado: {5: 1184}
 Errores del punto decimal: 0

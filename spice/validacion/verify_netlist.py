@@ -1,28 +1,35 @@
 #!/usr/bin/env python3
 """Verifica el netlist exportado de KiCad contra el circuito de Multisim.
 
-Simula el netlist con el pinout real de cada 74LS y lo compara con
-Circuitos_Unidos.ms14 en las 2^15 combinaciones de interruptores. Tambien
+Simula el netlist con el pinout real de cada 74HC, tomado de las hojas de datos de TI,
+y lo compara con Circuitos_Unidos.ms14 en las 2^15 combinaciones de interruptores. Tambien
 revisa fan-out, pull-downs, alimentacion y compuertas libres.
 Uso: verify_netlist.py Decodificador_7S.net
 """
 import json, os, sys, collections, itertools
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'PCB_KiCad', 'scripts'))
 from sexp import parse
-from display_5101as import CHANNELS
 HERE=os.path.dirname(os.path.abspath(__file__))
 
 # Pinout: tipo -> [(funcion, entradas, salida)]
 QUAD=[(1,2,3),(4,5,6),(9,10,8),(12,13,11)]
 PINOUT={
- '74LS32':[('OR',a[:2],a[2]) for a in QUAD],
- '74LS08':[('AND',a[:2],a[2]) for a in QUAD],
- '74LS02':[('NOR',(2,3),1),('NOR',(5,6),4),('NOR',(8,9),10),('NOR',(11,12),13)],
- '74LS04':[('NOT',(1,),2),('NOT',(3,),4),('NOT',(5,),6),('NOT',(9,),8),('NOT',(11,),10),('NOT',(13,),12)],
- '74LS11':[('AND',(1,2,13),12),('AND',(3,4,5),6),('AND',(9,10,11),8)],
- '74LS21':[('AND',(1,2,4,5),6),('AND',(9,10,12,13),8)],
- 'SN74HCT540N':[('NOT',(i,),o) for _,i,o,_ in CHANNELS],
+ '74HC32':[('OR',a[:2],a[2]) for a in QUAD],
+ '74HC00':[('NAND',a[:2],a[2]) for a in QUAD],
+ '74HC04':[('NOT',(1,),2),('NOT',(3,),4),('NOT',(5,),6),('NOT',(9,),8),('NOT',(11,),10),('NOT',(13,),12)],
+ '74HC10':[('NAND',(1,2,13),12),('NAND',(3,4,5),6),('NAND',(9,10,11),8)],
+ '74HC11':[('AND',(1,2,13),12),('AND',(3,4,5),6),('AND',(9,10,11),8)],
+ '74HC20':[('NAND',(1,2,4,5),6),('NAND',(9,10,12,13),8)],
+ '74HC21':[('AND',(1,2,4,5),6),('AND',(9,10,12,13),8)],
 }
+# Límites de las hojas de datos de TI a VCC = 4,5 V
+II_MAX=1e-6; VIL_MAX=1.35     # fuga de entrada a 85 °C y nivel bajo máximo
+CI_MAX=10e-12; ROUT_MAX=(4.5-3.98)/4e-3; TT_MAX=500e-9   # entrada, salida con 4 mA y transición de entrada
+C_PISTA=30e-12                # cota de la capacitancia de pista de una red larga
+C_PISTA_SW=15e-12             # cota para las redes de los interruptores, que son más cortas
+def ohm(v):
+    v=v.strip().lower()
+    return float(v[:-1])*1e3 if v.endswith('k') else float(v)
 def find(x,t): return [y for y in x if isinstance(y,list) and y and y[0]==t]
 def load(path):
     d=parse(open(path,encoding='utf8').read())[0]
@@ -46,12 +53,9 @@ def main():
         if not c['fp']: errs.append(f'{r} sin huella')
     # alimentacion
     for r in ics:
-        vp,gp=('20','10') if comps[r]['value']=='SN74HCT540N' else ('14','7')
+        vp,gp=('14','7')
         if pin2net.get((r,vp))!='+5V': errs.append(f'{r}.{vp} no esta en +5V')
         if pin2net.get((r,gp))!='GND': errs.append(f'{r}.{gp} no esta en GND')
-    for p in ('1','19'):
-        if pin2net.get(('U26',p))!='GND': errs.append(f'U26.{p} debe habilitar salidas a GND')
-    if pin2net.get(('C28','1'))!='+5V' or pin2net.get(('C28','2'))!='GND': errs.append('C28 no desacopla U26')
     # compuertas
     gates=[]; 
     for r,c in ics.items():
@@ -72,14 +76,16 @@ def main():
         if na!='+5V': errs.append(f'{sw}.{a} no va a +5V ({na})')
         return nb
     D=[closes('SW1',i+1,20-i) for i in range(10)]
-    B=[closes('SW2',i+1,8-i) for i in range(4)]
-    SEL=closes('SW3',1,2)
+    B=[closes('SW2',i+1,10-i) for i in range(4)]
+    SEL=closes('SW2',5,6)
     # Entrada de batería y regulador: pin 1 del jack = centro positivo
-    vin=pin2net.get(('J1','1'))
-    for ref,pin,red,txt in (('VR1','1',vin,'VR1 IN'),('VR1','2','GND','VR1 GND'),('VR1','3','+5V','VR1 OUT'),('J1','2','GND','manga de J1'),
-                            ('C27','1',vin,'C27 a VIN'),('C27','2','GND','C27 a GND'),('C26','1','+5V','C26 + a +5V'),('C26','2','GND','C26 - a GND')):
+    vbat=pin2net.get(('J1','1'))
+    vin=pin2net.get(('VR1','2'))
+    for ref,pin,red,txt in (('D1','2',vbat,'ánodo de D1 a J1'),('D1','1',vin,'cátodo de D1 a VIN'),('VR1','1','GND','VR1 GND (TO-92 pin 1)'),('VR1','3','+5V','VR1 VOUT (TO-92 pin 3)'),('J1','2','GND','manga de J1'),
+                            ('C20','1',vin,'CIN a VIN'),('C20','2','GND','CIN a GND'),('C19','1','+5V','COUT a +5V'),('C19','2','GND','COUT a GND')):
         if pin2net.get((ref,pin))!=red: errs.append(f'{txt}: {pin2net.get((ref,pin))}')
-    print('Alimentación:',vin,'-> VR1 -> +5V')
+    if vbat==vin: errs.append('D1 en corto')
+    print('Alimentación:',vbat,'-> D1 ->',vin,'-> VR1 -> +5V')
     print('Redes decimal:',D); print('Redes binaria:',B); print('Selector:',SEL)
     # pull-downs
     R={r:(pin2net.get((r,'1')),pin2net.get((r,'2')),comps[r]['value']) for r in comps if r.startswith('R')}
@@ -87,20 +93,27 @@ def main():
     for r,(a,b,v) in R.items():
         if b=='GND': pulled[a]=(r,v)
         elif a=='GND': pulled[b]=(r,v)
-    IIL=0.4e-3; VIL=0.8
     for n in D+B+[SEL]:
         if n not in pulled: errs.append(f'{n} sin pull-down'); continue
         loads=sum(n in g['ins'] for g in gates)
-        v=sum(g['ins'].count(n) for g in gates)*IIL*float(pulled[n][1])
-        if v>=VIL: errs.append(f'{n}: V(pull-down)={v:.2f} V supera VIL')
+        v=sum(g['ins'].count(n) for g in gates)*II_MAX*ohm(pulled[n][1])
+        if v>=VIL_MAX: errs.append(f'{n}: V(pull-down)={v:.2f} V supera VIL')
     worst=max(sum(g['ins'].count(n) for g in gates) for n in D+B+[SEL])
-    print(f'Peor entrada: {worst} cargas LS, V en pull-down {worst*IIL*470:.2f} V (VIL max 0.8 V)')
+    print(f'Peor entrada: {worst} cargas, V en pull-down {worst*II_MAX*4.7e3*1e3:.0f} mV (VIL max {VIL_MAX} V)')
+    # Flanco de bajada de una línea al abrir su interruptor: lo fija el pull-down
+    def flanco(n): return 2.2*ohm(pulled[n][1])*(sum(g['ins'].count(n) for g in gates)*CI_MAX+C_PISTA_SW)
+    peor=max(D+B+[SEL],key=flanco)
+    print(f'Peor flanco de entrada: {flanco(peor)*1e9:.0f} ns en {peor} (limite {TT_MAX*1e9:.0f} ns)')
+    for n in D+B+[SEL]:
+        if flanco(n)>TT_MAX: errs.append(f'{n}: flanco de {flanco(n)*1e9:.0f} ns supera el limite de la hoja de datos')
     # fan-out
     fan={n:sum(g['ins'].count(n) for g in gates) for n in drivers}
     top=sorted(fan.items(),key=lambda kv:-kv[1])[:6]
-    print('Mayor fan-out:',top,'(limite 20 cargas LS)')
+    print('Mayor fan-out:',top,f'(limite: transición de entrada de {TT_MAX*1e9:.0f} ns)')
     for n,k in fan.items():
-        if k>20: errs.append(f'{n}: fan-out {k}>20')
+        tt=2.2*ROUT_MAX*(k*CI_MAX+C_PISTA)
+        if tt>TT_MAX: errs.append(f'{n}: transición de {tt*1e9:.0f} ns con {k} entradas')
+    print(f'Peor transición: {max(2.2*ROUT_MAX*(k*CI_MAX+C_PISTA) for k in fan.values())*1e9:.0f} ns')
     # display
     dsp='DS1'
     PIN={'a':7,'b':6,'c':4,'d':2,'e':1,'f':9,'g':10,'dp':5}
@@ -113,12 +126,12 @@ def main():
             if b==n: return a,r
         errs.append(f'pin {pin} del display sin resistencia'); return None,None
     seg={k:thru_r(p)[0] for k,p in PIN.items()}
-    for letter,inp,out,pin in CHANNELS:
+    for k,pin in PIN.items():
         n,r=thru_r(pin)
-        expected='SEL_N' if letter=='DP' else 'SEG_'+letter
-        actual=pin2net[('U26',str(inp))]
-        if actual.rsplit('/',1)[-1]!=expected: errs.append(f'U26 entrada {letter} incorrecta')
-        if n!=pin2net[('U26',str(out))] or comps[r]['value']!='1k': errs.append(f'driver/resistencia incorrectos para {letter}')
+        if n is None: continue
+        if n.rsplit('/',1)[-1]!='SEG_'+k.upper(): errs.append(f'segmento {k}: la resistencia no llega a su salida ({n})')
+        if n not in drivers: errs.append(f'segmento {k}: ninguna compuerta maneja {n}')
+        if ohm(comps[r]['value'])!=1e3: errs.append(f'resistencia incorrecta en {k}')
     print('Segmentos:',seg)
     # orden topologico
     order=[];known={'+5V','GND',SEL,*D,*B};pend=[g for g in gates]
@@ -129,7 +142,7 @@ def main():
             else: rest.append(g)
         if len(rest)==len(pend): errs.append('lazo o entrada sin fuente: '+str(rest[:3])); break
         pend=rest
-    OPS={'AND':lambda x:all(x),'OR':lambda x:any(x),'NOR':lambda x:not any(x),'NOT':lambda x:not x[0]}
+    OPS={'AND':lambda x:all(x),'NAND':lambda x:not all(x),'OR':lambda x:any(x),'NOR':lambda x:not any(x),'NOT':lambda x:not x[0]}
     def sim_kicad(dv,bv,s):
         v={'+5V':True,'GND':False,SEL:s}
         for i,n in enumerate(D): v[n]=dv[i]
