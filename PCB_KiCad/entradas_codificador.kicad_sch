@@ -76,6 +76,28 @@
 					)
 				)
 			)
+			(property "MPN" "SN74HC32N"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer" "Texas Instruments"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
 			(property "ki_locked" ""
 				(at 0 0 0)
 				(show_name no)
@@ -123,8 +145,7 @@
 				)
 				(polyline
 					(pts
-						(xy -3.81 3.81)
-						(xy -0.635 3.81)
+						(xy -3.81 3.81) (xy -0.635 3.81)
 					)
 					(stroke
 						(width 0.254)
@@ -136,8 +157,7 @@
 				)
 				(polyline
 					(pts
-						(xy -3.81 -3.81)
-						(xy -0.635 -3.81)
+						(xy -3.81 -3.81) (xy -0.635 -3.81)
 					)
 					(stroke
 						(width 0.254)
@@ -173,17 +193,8 @@
 				)
 				(polyline
 					(pts
-						(xy -0.635 3.81)
-						(xy -3.81 3.81)
-						(xy -3.81 3.81)
-						(xy -3.556 3.4036)
-						(xy -3.0226 2.2606)
-						(xy -2.6924 1.0414)
-						(xy -2.6162 -0.254)
-						(xy -2.7686 -1.4986)
-						(xy -3.175 -2.7178)
-						(xy -3.81 -3.81)
-						(xy -3.81 -3.81)
+						(xy -0.635 3.81) (xy -3.81 3.81) (xy -3.81 3.81) (xy -3.556 3.4036) (xy -3.0226 2.2606) (xy -2.6924 1.0414)
+						(xy -2.6162 -0.254) (xy -2.7686 -1.4986) (xy -3.175 -2.7178) (xy -3.81 -3.81) (xy -3.81 -3.81)
 						(xy -0.635 -3.81)
 					)
 					(stroke
@@ -264,10 +275,7 @@
 				)
 				(polyline
 					(pts
-						(xy 0 3.81)
-						(xy -3.81 3.81)
-						(xy -3.81 -3.81)
-						(xy 0 -3.81)
+						(xy 0 3.81) (xy -3.81 3.81) (xy -3.81 -3.81) (xy 0 -3.81)
 					)
 					(stroke
 						(width 0.254)
@@ -347,8 +355,7 @@
 				)
 				(polyline
 					(pts
-						(xy -3.81 3.81)
-						(xy -0.635 3.81)
+						(xy -3.81 3.81) (xy -0.635 3.81)
 					)
 					(stroke
 						(width 0.254)
@@ -360,8 +367,7 @@
 				)
 				(polyline
 					(pts
-						(xy -3.81 -3.81)
-						(xy -0.635 -3.81)
+						(xy -3.81 -3.81) (xy -0.635 -3.81)
 					)
 					(stroke
 						(width 0.254)
@@ -397,17 +403,8 @@
 				)
 				(polyline
 					(pts
-						(xy -0.635 3.81)
-						(xy -3.81 3.81)
-						(xy -3.81 3.81)
-						(xy -3.556 3.4036)
-						(xy -3.0226 2.2606)
-						(xy -2.6924 1.0414)
-						(xy -2.6162 -0.254)
-						(xy -2.7686 -1.4986)
-						(xy -3.175 -2.7178)
-						(xy -3.81 -3.81)
-						(xy -3.81 -3.81)
+						(xy -0.635 3.81) (xy -3.81 3.81) (xy -3.81 3.81) (xy -3.556 3.4036) (xy -3.0226 2.2606) (xy -2.6924 1.0414)
+						(xy -2.6162 -0.254) (xy -2.7686 -1.4986) (xy -3.175 -2.7178) (xy -3.81 -3.81) (xy -3.81 -3.81)
 						(xy -0.635 -3.81)
 					)
 					(stroke
@@ -488,10 +485,7 @@
 				)
 				(polyline
 					(pts
-						(xy 0 3.81)
-						(xy -3.81 3.81)
-						(xy -3.81 -3.81)
-						(xy 0 -3.81)
+						(xy 0 3.81) (xy -3.81 3.81) (xy -3.81 -3.81) (xy 0 -3.81)
 					)
 					(stroke
 						(width 0.254)
@@ -571,8 +565,7 @@
 				)
 				(polyline
 					(pts
-						(xy -3.81 3.81)
-						(xy -0.635 3.81)
+						(xy -3.81 3.81) (xy -0.635 3.81)
 					)
 					(stroke
 						(width 0.254)
@@ -584,8 +577,7 @@
 				)
 				(polyline
 					(pts
-						(xy -3.81 -3.81)
-						(xy -0.635 -3.81)
+						(xy -3.81 -3.81) (xy -0.635 -3.81)
 					)
 					(stroke
 						(width 0.254)
@@ -621,17 +613,8 @@
 				)
 				(polyline
 					(pts
-						(xy -0.635 3.81)
-						(xy -3.81 3.81)
-						(xy -3.81 3.81)
-						(xy -3.556 3.4036)
-						(xy -3.0226 2.2606)
-						(xy -2.6924 1.0414)
-						(xy -2.6162 -0.254)
-						(xy -2.7686 -1.4986)
-						(xy -3.175 -2.7178)
-						(xy -3.81 -3.81)
-						(xy -3.81 -3.81)
+						(xy -0.635 3.81) (xy -3.81 3.81) (xy -3.81 3.81) (xy -3.556 3.4036) (xy -3.0226 2.2606) (xy -2.6924 1.0414)
+						(xy -2.6162 -0.254) (xy -2.7686 -1.4986) (xy -3.175 -2.7178) (xy -3.81 -3.81) (xy -3.81 -3.81)
 						(xy -0.635 -3.81)
 					)
 					(stroke
@@ -712,10 +695,7 @@
 				)
 				(polyline
 					(pts
-						(xy 0 3.81)
-						(xy -3.81 3.81)
-						(xy -3.81 -3.81)
-						(xy 0 -3.81)
+						(xy 0 3.81) (xy -3.81 3.81) (xy -3.81 -3.81) (xy 0 -3.81)
 					)
 					(stroke
 						(width 0.254)
@@ -795,8 +775,7 @@
 				)
 				(polyline
 					(pts
-						(xy -3.81 3.81)
-						(xy -0.635 3.81)
+						(xy -3.81 3.81) (xy -0.635 3.81)
 					)
 					(stroke
 						(width 0.254)
@@ -808,8 +787,7 @@
 				)
 				(polyline
 					(pts
-						(xy -3.81 -3.81)
-						(xy -0.635 -3.81)
+						(xy -3.81 -3.81) (xy -0.635 -3.81)
 					)
 					(stroke
 						(width 0.254)
@@ -845,17 +823,8 @@
 				)
 				(polyline
 					(pts
-						(xy -0.635 3.81)
-						(xy -3.81 3.81)
-						(xy -3.81 3.81)
-						(xy -3.556 3.4036)
-						(xy -3.0226 2.2606)
-						(xy -2.6924 1.0414)
-						(xy -2.6162 -0.254)
-						(xy -2.7686 -1.4986)
-						(xy -3.175 -2.7178)
-						(xy -3.81 -3.81)
-						(xy -3.81 -3.81)
+						(xy -0.635 3.81) (xy -3.81 3.81) (xy -3.81 3.81) (xy -3.556 3.4036) (xy -3.0226 2.2606) (xy -2.6924 1.0414)
+						(xy -2.6162 -0.254) (xy -2.7686 -1.4986) (xy -3.175 -2.7178) (xy -3.81 -3.81) (xy -3.81 -3.81)
 						(xy -0.635 -3.81)
 					)
 					(stroke
@@ -936,10 +905,7 @@
 				)
 				(polyline
 					(pts
-						(xy 0 3.81)
-						(xy -3.81 3.81)
-						(xy -3.81 -3.81)
-						(xy 0 -3.81)
+						(xy 0 3.81) (xy -3.81 3.81) (xy -3.81 -3.81) (xy 0 -3.81)
 					)
 					(stroke
 						(width 0.254)
@@ -1056,24 +1022,6 @@
 				)
 			)
 			(embedded_fonts no)
-			(property "MPN" "SN74HC32N"
-				(at 0 0 0)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Manufacturer" "Texas Instruments"
-				(at 0 0 0)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
 		)
 		(symbol "Device:R"
 			(pin_numbers
@@ -1358,8 +1306,7 @@
 				)
 				(polyline
 					(pts
-						(xy -1.524 5.207)
-						(xy 2.3622 6.2484)
+						(xy -1.524 5.207) (xy 2.3622 6.2484)
 					)
 					(stroke
 						(width 0)
@@ -1371,8 +1318,7 @@
 				)
 				(polyline
 					(pts
-						(xy -1.524 2.667)
-						(xy 2.3622 3.7084)
+						(xy -1.524 2.667) (xy 2.3622 3.7084)
 					)
 					(stroke
 						(width 0)
@@ -1384,8 +1330,7 @@
 				)
 				(polyline
 					(pts
-						(xy -1.524 0.127)
-						(xy 2.3622 1.1684)
+						(xy -1.524 0.127) (xy 2.3622 1.1684)
 					)
 					(stroke
 						(width 0)
@@ -1397,8 +1342,7 @@
 				)
 				(polyline
 					(pts
-						(xy -1.524 -2.3876)
-						(xy 2.3622 -1.3462)
+						(xy -1.524 -2.3876) (xy 2.3622 -1.3462)
 					)
 					(stroke
 						(width 0)
@@ -1410,8 +1354,7 @@
 				)
 				(polyline
 					(pts
-						(xy -1.524 -4.9276)
-						(xy 2.3622 -3.8862)
+						(xy -1.524 -4.9276) (xy 2.3622 -3.8862)
 					)
 					(stroke
 						(width 0)
@@ -1872,8 +1815,7 @@
 				)
 				(polyline
 					(pts
-						(xy -1.524 12.827)
-						(xy 2.3622 13.8684)
+						(xy -1.524 12.827) (xy 2.3622 13.8684)
 					)
 					(stroke
 						(width 0)
@@ -1885,8 +1827,7 @@
 				)
 				(polyline
 					(pts
-						(xy -1.524 10.287)
-						(xy 2.3622 11.3284)
+						(xy -1.524 10.287) (xy 2.3622 11.3284)
 					)
 					(stroke
 						(width 0)
@@ -1898,8 +1839,7 @@
 				)
 				(polyline
 					(pts
-						(xy -1.524 7.747)
-						(xy 2.3622 8.7884)
+						(xy -1.524 7.747) (xy 2.3622 8.7884)
 					)
 					(stroke
 						(width 0)
@@ -1911,8 +1851,7 @@
 				)
 				(polyline
 					(pts
-						(xy -1.524 5.207)
-						(xy 2.3622 6.2484)
+						(xy -1.524 5.207) (xy 2.3622 6.2484)
 					)
 					(stroke
 						(width 0)
@@ -1924,8 +1863,7 @@
 				)
 				(polyline
 					(pts
-						(xy -1.524 2.667)
-						(xy 2.3622 3.7084)
+						(xy -1.524 2.667) (xy 2.3622 3.7084)
 					)
 					(stroke
 						(width 0)
@@ -1937,8 +1875,7 @@
 				)
 				(polyline
 					(pts
-						(xy -1.524 0.127)
-						(xy 2.3622 1.1684)
+						(xy -1.524 0.127) (xy 2.3622 1.1684)
 					)
 					(stroke
 						(width 0)
@@ -1950,8 +1887,7 @@
 				)
 				(polyline
 					(pts
-						(xy -1.524 -2.3876)
-						(xy 2.3622 -1.3462)
+						(xy -1.524 -2.3876) (xy 2.3622 -1.3462)
 					)
 					(stroke
 						(width 0)
@@ -1963,8 +1899,7 @@
 				)
 				(polyline
 					(pts
-						(xy -1.524 -4.9276)
-						(xy 2.3622 -3.8862)
+						(xy -1.524 -4.9276) (xy 2.3622 -3.8862)
 					)
 					(stroke
 						(width 0)
@@ -1976,8 +1911,7 @@
 				)
 				(polyline
 					(pts
-						(xy -1.524 -7.4676)
-						(xy 2.3622 -6.4262)
+						(xy -1.524 -7.4676) (xy 2.3622 -6.4262)
 					)
 					(stroke
 						(width 0)
@@ -1989,8 +1923,7 @@
 				)
 				(polyline
 					(pts
-						(xy -1.524 -10.0076)
-						(xy 2.3622 -8.9662)
+						(xy -1.524 -10.0076) (xy 2.3622 -8.9662)
 					)
 					(stroke
 						(width 0)
@@ -2570,8 +2503,7 @@
 			(symbol "+5V_0_1"
 				(polyline
 					(pts
-						(xy -0.762 1.27)
-						(xy 0 2.54)
+						(xy -0.762 1.27) (xy 0 2.54)
 					)
 					(stroke
 						(width 0)
@@ -2583,8 +2515,7 @@
 				)
 				(polyline
 					(pts
-						(xy 0 2.54)
-						(xy 0.762 1.27)
+						(xy 0 2.54) (xy 0.762 1.27)
 					)
 					(stroke
 						(width 0)
@@ -2596,8 +2527,7 @@
 				)
 				(polyline
 					(pts
-						(xy 0 0)
-						(xy 0 2.54)
+						(xy 0 0) (xy 0 2.54)
 					)
 					(stroke
 						(width 0)
@@ -2712,12 +2642,7 @@
 			(symbol "GND_0_1"
 				(polyline
 					(pts
-						(xy 0 0)
-						(xy 0 -1.27)
-						(xy 1.27 -1.27)
-						(xy 0 -2.54)
-						(xy -1.27 -1.27)
-						(xy 0 -1.27)
+						(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
 					)
 					(stroke
 						(width 0)
@@ -2751,6 +2676,76 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "SEL = 1 (ON): decimal, punto encendido    SEL = 0 (OFF): binaria"
+		(exclude_from_sim no)
+		(at 22.86 82.55 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "1470277a-94a0-5297-86d6-35a25c09c31e")
+	)
+	(text "ENC3 = D8 + D9"
+		(exclude_from_sim no)
+		(at 185.42 130.81 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "61728229-2f09-5acc-befd-03545669dae7")
+	)
+	(text "D0 no entra a ninguna compuerta: el código del 0 es 0000, con todas las OR en bajo."
+		(exclude_from_sim no)
+		(at 184.912 150.368 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6377ef30-82a1-563f-bd86-90cb98adcfdf")
+	)
+	(text "Entrada binaria BIN3-BIN0 y selector SEL"
+		(exclude_from_sim no)
+		(at 22.86 78.74 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "8885eea0-cff3-51ac-90fd-fc2f2565d27f")
+	)
+	(text "ENC0 = D1 + D3 + D5 + D7 + D9"
+		(exclude_from_sim no)
+		(at 185.42 30.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "abe1b313-9498-586e-9696-8765e6fec15d")
+	)
+	(text "ENC2 = D4 + D5 + D6 + D7"
+		(exclude_from_sim no)
+		(at 185.42 97.79 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "ad768d46-6d17-5e00-9bf1-94c84c826476")
+	)
 	(text "Entrada decimal D0-D9 (solo un interruptor activo a la vez)"
 		(exclude_from_sim no)
 		(at 22.86 25.4 0)
@@ -2762,6 +2757,4338 @@
 			(justify left bottom)
 		)
 		(uuid "adbfd9b5-807b-5b30-9676-8eab085504cf")
+	)
+	(text "Codificador decimal a binario (solo compuertas OR de 2 entradas)"
+		(exclude_from_sim no)
+		(at 185.42 25.4 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "de937c69-2c59-5bcc-bddd-0960e6df5b07")
+	)
+	(text "ENC1 = D2 + D3 + D6 + D7"
+		(exclude_from_sim no)
+		(at 185.42 63.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "f92eb226-fba4-5608-aeb0-e37d06a746b4")
+	)
+	(junction
+		(at 35.56 60.96)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "08e80b65-4596-5bf0-9b42-fca8338f18de")
+	)
+	(junction
+		(at 35.56 58.42)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "0b309ae3-40c1-5472-8b56-fda010678bcb")
+	)
+	(junction
+		(at 99.06 102.87)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "2a762bfd-6693-541b-98f0-211bee82cdca")
+	)
+	(junction
+		(at 114.3 49.53)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "3fb16bf0-9f4e-5064-9cba-5bdc9b69321b")
+	)
+	(junction
+		(at 91.44 102.87)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "409ceb9f-6bc2-5ae3-b78a-5c133b122d23")
+	)
+	(junction
+		(at 35.56 96.52)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "45dd3762-3c51-51af-8b3c-92c5ad2458e6")
+	)
+	(junction
+		(at 83.82 49.53)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "64cc9077-93b8-5205-9d9e-77a46c7a5a7b")
+	)
+	(junction
+		(at 106.68 49.53)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6e3f68c6-3d38-521e-a793-aee07e3d8dab")
+	)
+	(junction
+		(at 35.56 53.34)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7170594e-667d-5ff6-9900-cc26fe5eb466")
+	)
+	(junction
+		(at 35.56 40.64)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "76a0e8e2-72d2-50b9-baa8-3a86dae082bb")
+	)
+	(junction
+		(at 121.92 49.53)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "86787afc-4d8c-5b11-83df-00c1ef9a7e27")
+	)
+	(junction
+		(at 35.56 104.14)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "96ceb7e6-7469-53d8-9643-b2402eddd054")
+	)
+	(junction
+		(at 137.16 49.53)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "9818ffbb-dff8-50f4-9795-2f3eb056c88d")
+	)
+	(junction
+		(at 35.56 45.72)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "9e1a5eb8-2592-5a56-98dd-854a00f7d45b")
+	)
+	(junction
+		(at 99.06 49.53)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a0d99834-6a15-53e6-b816-bfcc81c95252")
+	)
+	(junction
+		(at 129.54 49.53)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "af80120a-e754-510a-b561-cbb84c705889")
+	)
+	(junction
+		(at 91.44 49.53)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b28fdc54-25ec-57c8-a238-2954d52ca451")
+	)
+	(junction
+		(at 35.56 43.18)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b78c930f-52cd-5c82-b86a-58fcb32ff280")
+	)
+	(junction
+		(at 83.82 102.87)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "bbc2cbdf-f7cc-5149-99d9-5edcc4c90758")
+	)
+	(junction
+		(at 76.2 49.53)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ce72b956-2674-5455-bdca-99dffa8479dd")
+	)
+	(junction
+		(at 35.56 50.8)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d192c396-74f4-5fcd-b1bf-257a72ec3612")
+	)
+	(junction
+		(at 35.56 101.6)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d9429a36-ede5-51bf-9416-a70f3fad5d88")
+	)
+	(junction
+		(at 35.56 99.06)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "dbb93588-ca34-5b55-bfbb-e846f2800e8f")
+	)
+	(junction
+		(at 106.68 102.87)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "dd530728-599a-59a7-b2a7-5dd7335d8bff")
+	)
+	(junction
+		(at 35.56 55.88)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e7ebfd53-8732-58f1-aea0-1d6c77bc0f27")
+	)
+	(junction
+		(at 35.56 48.26)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e93aa20f-24c2-5bbf-8183-e521f26bda84")
+	)
+	(wire
+		(pts
+			(xy 195.58 49.53) (xy 193.04 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "02ffa257-92c1-53df-975f-089b52d5c540")
+	)
+	(wire
+		(pts
+			(xy 114.3 46.99) (xy 114.3 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "060ff11b-8bb1-5591-b172-43a3979b7d82")
+	)
+	(wire
+		(pts
+			(xy 114.3 49.53) (xy 121.92 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "06373352-4a00-52fb-bf4e-ee008ce96102")
+	)
+	(wire
+		(pts
+			(xy 38.1 58.42) (xy 35.56 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "079048e0-240e-5765-8fea-d723aeb267b3")
+	)
+	(wire
+		(pts
+			(xy 38.1 55.88) (xy 35.56 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0b8f57de-f7b5-58df-a0ab-189b85ee27aa")
+	)
+	(wire
+		(pts
+			(xy 195.58 109.22) (xy 193.04 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0bc233c7-2d4a-507e-be0d-5dd1952d9e1c")
+	)
+	(wire
+		(pts
+			(xy 229.87 48.26) (xy 233.68 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0ccae230-1707-5fd1-b438-243c139914d1")
+	)
+	(wire
+		(pts
+			(xy 137.16 49.53) (xy 144.78 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0ee5cbea-6364-5edf-8681-3161b6210ad6")
+	)
+	(wire
+		(pts
+			(xy 229.87 43.18) (xy 233.68 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "138d8fb1-6e9a-583c-82ad-cf482c78a98a")
+	)
+	(wire
+		(pts
+			(xy 248.92 45.72) (xy 271.78 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "148cda3c-4131-5a39-8414-483c7ff92d3a")
+	)
+	(wire
+		(pts
+			(xy 129.54 39.37) (xy 129.54 36.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "165334b7-92d4-5e26-9a65-1a2612914522")
+	)
+	(wire
+		(pts
+			(xy 99.06 92.71) (xy 99.06 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "17917933-7932-5f13-a0c3-1dba549fa8bf")
+	)
+	(wire
+		(pts
+			(xy 35.56 58.42) (xy 35.56 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "199844c7-5bb3-5d05-823d-35e20255311a")
+	)
+	(wire
+		(pts
+			(xy 210.82 39.37) (xy 229.87 39.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "199eecf1-7dba-5874-8121-84f481642024")
+	)
+	(wire
+		(pts
+			(xy 195.58 87.63) (xy 193.04 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1acbc2c4-3ff3-5199-a1b7-466ecf072fc3")
+	)
+	(wire
+		(pts
+			(xy 195.58 116.84) (xy 193.04 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1c30dacb-b232-503a-8c9b-74af770788eb")
+	)
+	(wire
+		(pts
+			(xy 38.1 43.18) (xy 35.56 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1d52819a-3bf0-5c80-a08f-a979587ab71c")
+	)
+	(wire
+		(pts
+			(xy 35.56 43.18) (xy 35.56 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1dc97e05-14f1-59f2-ba2f-a358862c02cb")
+	)
+	(wire
+		(pts
+			(xy 195.58 69.85) (xy 193.04 69.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1e5be5fc-a700-5946-b69b-ccb9cbf4d038")
+	)
+	(wire
+		(pts
+			(xy 121.92 46.99) (xy 121.92 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1f594714-c101-51f8-a9aa-080d1a40e4ac")
+	)
+	(wire
+		(pts
+			(xy 35.56 60.96) (xy 35.56 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1f77e0e3-24c2-56f5-b769-e5f8e11492a4")
+	)
+	(wire
+		(pts
+			(xy 99.06 39.37) (xy 99.06 36.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1f80b173-ccd5-50a1-8935-4f847accab61")
+	)
+	(wire
+		(pts
+			(xy 38.1 104.14) (xy 35.56 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "22b1c589-d172-5fc5-9e68-e16ae69e8051")
+	)
+	(wire
+		(pts
+			(xy 106.68 100.33) (xy 106.68 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "22d2ac93-0f70-55d2-a5b8-546b645247a2")
+	)
+	(wire
+		(pts
+			(xy 229.87 115.57) (xy 233.68 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "25585ea2-a09f-5950-af74-f00769d85b6f")
+	)
+	(wire
+		(pts
+			(xy 91.44 39.37) (xy 91.44 36.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "25730f08-5f73-520c-a66b-ad8375114829")
+	)
+	(wire
+		(pts
+			(xy 83.82 102.87) (xy 83.82 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "28ca6fdf-6188-5577-baa1-86c07f371c73")
+	)
+	(wire
+		(pts
+			(xy 38.1 48.26) (xy 35.56 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2ce0f492-70d7-5819-b6b0-71ce67fbb39c")
+	)
+	(wire
+		(pts
+			(xy 38.1 96.52) (xy 35.56 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "30ca9e54-b787-5aad-a067-cf57a8eb9412")
+	)
+	(wire
+		(pts
+			(xy 210.82 85.09) (xy 229.87 85.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "318f18b5-4de6-57ef-aea3-e6e6c5690c7b")
+	)
+	(wire
+		(pts
+			(xy 144.78 39.37) (xy 144.78 36.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "33317a39-6bbf-5102-a0a0-f1e850bc5262")
+	)
+	(wire
+		(pts
+			(xy 195.58 54.61) (xy 193.04 54.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "33edf526-f160-5457-af47-a0500d97f08f")
+	)
+	(wire
+		(pts
+			(xy 210.82 119.38) (xy 229.87 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "33f600e4-fea8-59f0-baf6-895ca3cc77be")
+	)
+	(wire
+		(pts
+			(xy 195.58 41.91) (xy 193.04 41.91)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "375a7e01-60e7-59c6-9fee-400cc7de2732")
+	)
+	(wire
+		(pts
+			(xy 229.87 76.2) (xy 233.68 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "39b3e4c2-198c-550b-9502-44adae2ca4a0")
+	)
+	(wire
+		(pts
+			(xy 38.1 60.96) (xy 35.56 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "43d62b84-66de-5d48-a0f5-8f96950a1855")
+	)
+	(wire
+		(pts
+			(xy 229.87 81.28) (xy 233.68 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "46e93715-21ba-521a-adb2-c16cfd098991")
+	)
+	(wire
+		(pts
+			(xy 99.06 100.33) (xy 99.06 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "47c25365-3392-5f29-b8ed-620215675fb9")
+	)
+	(wire
+		(pts
+			(xy 195.58 36.83) (xy 193.04 36.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "47f5ea6b-3b5a-5bf2-827c-8fbeb5950995")
+	)
+	(wire
+		(pts
+			(xy 195.58 121.92) (xy 193.04 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "48307226-48f7-56f3-90aa-468312951160")
+	)
+	(wire
+		(pts
+			(xy 229.87 39.37) (xy 229.87 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4837b3d2-c50e-5a6b-974a-b84266f4dbca")
+	)
+	(wire
+		(pts
+			(xy 210.82 106.68) (xy 229.87 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4a204641-5918-5ecf-a3be-60b0983fd91e")
+	)
+	(wire
+		(pts
+			(xy 38.1 99.06) (xy 35.56 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4b76ad6e-8a61-5e64-8061-682c61cc0c49")
+	)
+	(wire
+		(pts
+			(xy 106.68 49.53) (xy 114.3 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4e10e86d-9ce6-564b-9b96-1bd7cae096af")
+	)
+	(wire
+		(pts
+			(xy 229.87 119.38) (xy 229.87 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5232ad2b-6fbe-5076-83c6-3d1426e20335")
+	)
+	(wire
+		(pts
+			(xy 35.56 96.52) (xy 35.56 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "52a1d9d6-8924-535a-b66b-8f53a48c8d01")
+	)
+	(wire
+		(pts
+			(xy 53.34 63.5) (xy 58.42 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "54cb5766-0a78-51a0-a1a7-c30001c89413")
+	)
+	(wire
+		(pts
+			(xy 53.34 99.06) (xy 58.42 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5631d88b-19b4-5bc0-bb91-3ca9c5035de2")
+	)
+	(wire
+		(pts
+			(xy 99.06 46.99) (xy 99.06 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "56dc8b4d-5f8b-5c52-a3c6-ffab82752247")
+	)
+	(wire
+		(pts
+			(xy 195.58 143.51) (xy 193.04 143.51)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "58c88f7a-bf43-5865-a922-8093b152c84c")
+	)
+	(wire
+		(pts
+			(xy 229.87 52.07) (xy 229.87 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5a53c1ab-81f1-5325-be5e-a927a3093fad")
+	)
+	(wire
+		(pts
+			(xy 53.34 106.68) (xy 58.42 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5b3f9f78-05d0-50c6-813c-a66fc5146110")
+	)
+	(wire
+		(pts
+			(xy 121.92 49.53) (xy 129.54 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5fb2ef14-66f2-50c4-a4eb-5ca24e225763")
+	)
+	(wire
+		(pts
+			(xy 53.34 50.8) (xy 58.42 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5fef34bd-c2d4-5119-84f0-f794c9661faf")
+	)
+	(wire
+		(pts
+			(xy 91.44 92.71) (xy 91.44 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "63b53f44-3c3f-5ffa-9c8b-e3153562e38d")
+	)
+	(wire
+		(pts
+			(xy 83.82 100.33) (xy 83.82 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "63e67b1b-fbcf-57f0-91e5-8170669ae0fd")
+	)
+	(wire
+		(pts
+			(xy 76.2 49.53) (xy 83.82 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6c10f92d-8dc1-57df-b8e1-c6fb4373b4d7")
+	)
+	(wire
+		(pts
+			(xy 35.56 91.44) (xy 35.56 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6d00cf4d-d049-574e-93a6-b6475d693122")
+	)
+	(wire
+		(pts
+			(xy 35.56 35.56) (xy 35.56 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6e367719-02f2-57a0-9920-33273aeca4e4")
+	)
+	(wire
+		(pts
+			(xy 229.87 106.68) (xy 229.87 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "727914a1-88e2-56c4-8ee2-d9e446eb8109")
+	)
+	(wire
+		(pts
+			(xy 76.2 49.53) (xy 76.2 52.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "732d10a2-838e-5885-bd24-bf0131838004")
+	)
+	(wire
+		(pts
+			(xy 76.2 46.99) (xy 76.2 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "74201277-809f-563d-9d07-65b8ef667a20")
+	)
+	(wire
+		(pts
+			(xy 53.34 101.6) (xy 58.42 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "74c7616c-96b5-5685-b951-d13d2f1e127f")
+	)
+	(wire
+		(pts
+			(xy 35.56 101.6) (xy 35.56 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "76c23155-7b90-5ab9-9d19-272addcc7dab")
+	)
+	(wire
+		(pts
+			(xy 106.68 102.87) (xy 114.3 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7a9a223b-c13b-5b30-896a-6645626dbc7a")
+	)
+	(wire
+		(pts
+			(xy 38.1 45.72) (xy 35.56 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7c2793f1-3596-5184-a7dc-185d5010faaa")
+	)
+	(wire
+		(pts
+			(xy 121.92 39.37) (xy 121.92 36.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7ede6f02-aa77-53db-b0e2-36ed9a6a47fe")
+	)
+	(wire
+		(pts
+			(xy 144.78 46.99) (xy 144.78 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7ef51798-d47c-58a3-93e8-a0856c180d28")
+	)
+	(wire
+		(pts
+			(xy 38.1 40.64) (xy 35.56 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7ff55831-8d87-595c-997d-40a9e9a1e183")
+	)
+	(wire
+		(pts
+			(xy 53.34 60.96) (xy 58.42 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7ffd136e-85b2-5473-83be-9b725aeba050")
+	)
+	(wire
+		(pts
+			(xy 35.56 104.14) (xy 35.56 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "82a77b3e-e7d7-5056-832d-2b3f5dddcfa2")
+	)
+	(wire
+		(pts
+			(xy 99.06 102.87) (xy 106.68 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "84fa3fb3-5db1-5da7-b337-8083177af5f2")
+	)
+	(wire
+		(pts
+			(xy 53.34 58.42) (xy 58.42 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "881c228e-cf9f-5f67-8421-b146c4beb1c3")
+	)
+	(wire
+		(pts
+			(xy 35.56 55.88) (xy 35.56 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8dafeafc-f226-5592-bece-c69a361ece8c")
+	)
+	(wire
+		(pts
+			(xy 210.82 140.97) (xy 213.36 140.97)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8f049bbe-8593-5558-a05b-bbcdc7067c46")
+	)
+	(wire
+		(pts
+			(xy 91.44 100.33) (xy 91.44 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8fb852ef-825d-5889-8e13-d48adc9a072b")
+	)
+	(wire
+		(pts
+			(xy 38.1 50.8) (xy 35.56 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "90f8c6b2-1bd6-50f4-a337-650882ceb9de")
+	)
+	(wire
+		(pts
+			(xy 53.34 53.34) (xy 58.42 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9436da89-9742-5918-a5ad-9964e077b3f8")
+	)
+	(wire
+		(pts
+			(xy 106.68 39.37) (xy 106.68 36.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "94976562-6434-55bc-9ba0-3e8ac8af540c")
+	)
+	(wire
+		(pts
+			(xy 195.58 138.43) (xy 193.04 138.43)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "953aa6a2-a3f2-5d33-8443-011b0b547f75")
+	)
+	(wire
+		(pts
+			(xy 35.56 50.8) (xy 35.56 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9592a8b1-5e80-5b6b-939e-3419f5799bac")
+	)
+	(wire
+		(pts
+			(xy 106.68 46.99) (xy 106.68 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9de5b5b0-5f81-5091-af58-921cbb6c944b")
+	)
+	(wire
+		(pts
+			(xy 38.1 106.68) (xy 35.56 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9f3feac8-2e79-57ab-895c-30b9c0c84070")
+	)
+	(wire
+		(pts
+			(xy 83.82 46.99) (xy 83.82 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a08fe22d-39e7-59ff-9367-9e8816c49f0c")
+	)
+	(wire
+		(pts
+			(xy 53.34 104.14) (xy 58.42 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ad8aa7bb-5afa-5e47-a5d1-49d91ea45f73")
+	)
+	(wire
+		(pts
+			(xy 99.06 49.53) (xy 106.68 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "afc003c8-510f-5d2d-ae44-5051a6b5af26")
+	)
+	(wire
+		(pts
+			(xy 129.54 46.99) (xy 129.54 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b0e1cdba-c448-530c-9c36-97ed0b5a2128")
+	)
+	(wire
+		(pts
+			(xy 210.82 52.07) (xy 229.87 52.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b2eab6ba-dd4f-5f9c-b95c-ed753baa4263")
+	)
+	(wire
+		(pts
+			(xy 38.1 53.34) (xy 35.56 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b33d6f70-498a-5dde-874e-515958c4364f")
+	)
+	(wire
+		(pts
+			(xy 35.56 45.72) (xy 35.56 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b3573f0a-a4d9-5e2f-b842-a2a7b5c651ae")
+	)
+	(wire
+		(pts
+			(xy 229.87 110.49) (xy 233.68 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b4d73c3c-8a40-58e9-a648-df9104342a74")
+	)
+	(wire
+		(pts
+			(xy 83.82 39.37) (xy 83.82 36.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b7f6a52b-c208-53ee-85c4-2fb4f6f756e1")
+	)
+	(wire
+		(pts
+			(xy 91.44 46.99) (xy 91.44 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ba29142d-badf-5781-8fac-16b216f15f78")
+	)
+	(wire
+		(pts
+			(xy 114.3 92.71) (xy 114.3 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bb7f2de7-2a1b-5f07-a3f0-4314db5c1a01")
+	)
+	(wire
+		(pts
+			(xy 129.54 49.53) (xy 137.16 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bbda8ff1-ac2c-5c03-a704-98db0a920fd6")
+	)
+	(wire
+		(pts
+			(xy 248.92 113.03) (xy 251.46 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "becefed3-3599-53d4-9f60-f86d44b777b1")
+	)
+	(wire
+		(pts
+			(xy 114.3 39.37) (xy 114.3 36.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bfcbe53e-235a-527f-8457-469db0349da3")
+	)
+	(wire
+		(pts
+			(xy 229.87 85.09) (xy 229.87 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c3999ecd-5f0d-5264-ae8e-d76af03969b4")
+	)
+	(wire
+		(pts
+			(xy 53.34 96.52) (xy 58.42 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c7987737-aef0-56c3-bc5c-cdd443c69bb5")
+	)
+	(wire
+		(pts
+			(xy 137.16 39.37) (xy 137.16 36.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c8c79c07-49f6-5251-a68a-8b6dc87fca3f")
+	)
+	(wire
+		(pts
+			(xy 53.34 43.18) (xy 58.42 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ca6892c6-dc18-5cef-97f7-2c2146a32939")
+	)
+	(wire
+		(pts
+			(xy 91.44 49.53) (xy 99.06 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cbae00b2-5109-5377-8a49-76c7a906a108")
+	)
+	(wire
+		(pts
+			(xy 38.1 63.5) (xy 35.56 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cccd5e6d-1964-5b20-ad56-a648186b5cb0")
+	)
+	(wire
+		(pts
+			(xy 53.34 48.26) (xy 58.42 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cd5a4a13-247d-5776-b7be-b38f74a11a2b")
+	)
+	(wire
+		(pts
+			(xy 114.3 100.33) (xy 114.3 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cde23275-eb6c-518f-a5e4-cc8a387ce6ac")
+	)
+	(wire
+		(pts
+			(xy 287.02 48.26) (xy 289.56 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cee8e4d7-e997-5d13-b923-b5e0d9b20c8d")
+	)
+	(wire
+		(pts
+			(xy 83.82 92.71) (xy 83.82 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cfcec2d6-fb8b-59f0-8f41-699228d4f754")
+	)
+	(wire
+		(pts
+			(xy 195.58 104.14) (xy 193.04 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d081fc53-a28d-5ff9-9c85-84cd08bafbfb")
+	)
+	(wire
+		(pts
+			(xy 271.78 50.8) (xy 269.24 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d2d03974-4e38-58ed-a2f6-3208bb41310d")
+	)
+	(wire
+		(pts
+			(xy 106.68 92.71) (xy 106.68 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d4663f2b-a08d-5765-b963-85b63c069487")
+	)
+	(wire
+		(pts
+			(xy 210.82 72.39) (xy 229.87 72.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dd280b61-9d0c-5c5a-8627-9ea19023dac5")
+	)
+	(wire
+		(pts
+			(xy 35.56 53.34) (xy 35.56 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dda63331-a6b2-50a2-bc96-8ccfae329980")
+	)
+	(wire
+		(pts
+			(xy 229.87 72.39) (xy 229.87 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "de5797b3-a27d-51d4-90b4-0627b6fdbe22")
+	)
+	(wire
+		(pts
+			(xy 35.56 99.06) (xy 35.56 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e02d766c-dfe7-58d6-84b5-b88ce78f7fa7")
+	)
+	(wire
+		(pts
+			(xy 91.44 102.87) (xy 99.06 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e4bea991-a058-5f44-a959-9d32f37ed747")
+	)
+	(wire
+		(pts
+			(xy 53.34 55.88) (xy 58.42 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e6cff657-7e5e-5a63-a840-0322a3c30077")
+	)
+	(wire
+		(pts
+			(xy 195.58 82.55) (xy 193.04 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e7efa75d-4926-5de8-b405-0a8fb27fa5ae")
+	)
+	(wire
+		(pts
+			(xy 53.34 40.64) (xy 58.42 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e8d98b1f-35c3-5929-97aa-0a5e48036d9e")
+	)
+	(wire
+		(pts
+			(xy 35.56 48.26) (xy 35.56 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e9a82dda-1d68-55d9-b3d9-e04ec33bd910")
+	)
+	(wire
+		(pts
+			(xy 76.2 39.37) (xy 76.2 36.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "eaa714dc-2c20-5751-bc49-e8d43adf4b55")
+	)
+	(wire
+		(pts
+			(xy 38.1 101.6) (xy 35.56 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "eb33c11d-dc1b-56b4-8f34-5f3534340d99")
+	)
+	(wire
+		(pts
+			(xy 83.82 102.87) (xy 91.44 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f3d5cf9f-d309-5923-833b-6208ae0a46d1")
+	)
+	(wire
+		(pts
+			(xy 35.56 40.64) (xy 35.56 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f4b3ff08-0992-5419-abe8-51c5cabe23fe")
+	)
+	(wire
+		(pts
+			(xy 83.82 49.53) (xy 91.44 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f56fc0ba-5a96-57c7-8e66-c553ef59ef5a")
+	)
+	(wire
+		(pts
+			(xy 53.34 45.72) (xy 58.42 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f7f41569-da8c-5fdf-8d97-da2aff148b86")
+	)
+	(wire
+		(pts
+			(xy 137.16 46.99) (xy 137.16 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f87c4d54-a732-5a90-b2a8-fdc74710ac26")
+	)
+	(wire
+		(pts
+			(xy 195.58 74.93) (xy 193.04 74.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fb697f72-9cd0-5f9c-bba9-ca09b5965eff")
+	)
+	(wire
+		(pts
+			(xy 248.92 78.74) (xy 251.46 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fd7d075a-06c9-5fbe-bcd5-82049ed201c5")
+	)
+	(label "SEL"
+		(at 114.3 90.17 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "067c5995-dcbf-50b3-af75-b205986ef667")
+	)
+	(label "D4"
+		(at 193.04 104.14 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "08723c24-c8a2-5e09-a0c2-e1f48d9de88c")
+	)
+	(label "D3"
+		(at 193.04 41.91 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "13a64f95-7ab9-5460-90b9-d11b9ee9ca40")
+	)
+	(label "D8"
+		(at 193.04 138.43 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "14f56466-45da-5c5d-bf07-e07ca25b937e")
+	)
+	(label "D7"
+		(at 193.04 121.92 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "1803726c-1521-592a-aa67-2c8a905157fd")
+	)
+	(label "D0"
+		(at 76.2 36.83 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2034ebc7-7170-5d13-bc7f-68bb274bbe98")
+	)
+	(label "D4"
+		(at 58.42 50.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2156d2a7-6606-5f0c-8af3-8f4bf38c85f1")
+	)
+	(label "D9"
+		(at 269.24 50.8 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "2331b474-fc21-5de3-8902-49ba12f88616")
+	)
+	(label "D6"
+		(at 121.92 36.83 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2b51b406-c25a-594c-8968-07928ecb9b74")
+	)
+	(label "D7"
+		(at 193.04 87.63 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "32ce1e4b-1360-5f36-bb06-cdcc49826d42")
+	)
+	(label "D1"
+		(at 193.04 36.83 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "349f0510-de43-5c1e-a994-fb421c88d401")
+	)
+	(label "D2"
+		(at 91.44 36.83 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3847520c-0e54-57a0-88fd-25da16d26f1e")
+	)
+	(label "D6"
+		(at 193.04 82.55 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "3d36dff1-0435-5e68-8341-cd1090406cb6")
+	)
+	(label "BIN1"
+		(at 91.44 90.17 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3d9f815a-0b91-5335-9f88-82899b95cd1a")
+	)
+	(label "D9"
+		(at 58.42 63.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "460173c4-ccd7-5784-8a0a-f0ded57bfb06")
+	)
+	(label "D6"
+		(at 58.42 55.88 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4cae2f59-8cfc-5215-9719-c80b0a555681")
+	)
+	(label "D4"
+		(at 106.68 36.83 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "50dace3a-8fa9-5667-8f9d-228501056c11")
+	)
+	(label "BIN3"
+		(at 106.68 90.17 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "56a88edf-9cb3-596f-b4e5-170eb99b581e")
+	)
+	(label "D7"
+		(at 129.54 36.83 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "59eb1b12-1745-55a8-ac36-d32c7a5c711a")
+	)
+	(label "D5"
+		(at 58.42 53.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6a388020-38ab-501a-a4e7-1795b2106107")
+	)
+	(label "D1"
+		(at 58.42 43.18 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6be09416-9e76-51c4-98fb-5e8e8b0c4e75")
+	)
+	(label "D0"
+		(at 58.42 40.64 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7bacfcf4-75d0-5d0b-8360-34358a15b0a9")
+	)
+	(label "D3"
+		(at 99.06 36.83 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7d5815f9-f59f-55c2-85d8-73f411c9071e")
+	)
+	(label "D1"
+		(at 83.82 36.83 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "803f23d9-7e6f-5d01-ac7f-402d7652ac70")
+	)
+	(label "BIN0"
+		(at 83.82 90.17 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9b14fba5-2e9e-528f-8441-1b9d23048de9")
+	)
+	(label "BIN2"
+		(at 99.06 90.17 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a4e9db97-6ba8-5337-a8e9-b6f1b9cf26b7")
+	)
+	(label "D6"
+		(at 193.04 116.84 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a96e907e-e03c-5783-8d88-7481a780efb6")
+	)
+	(label "D9"
+		(at 193.04 143.51 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "bdb0e56c-b8d6-5c8b-94e0-5d91b6e481a1")
+	)
+	(label "D5"
+		(at 114.3 36.83 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "bfb0a651-5edb-527f-a1b6-1c64c18683e9")
+	)
+	(label "D8"
+		(at 137.16 36.83 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c17cbb9c-00aa-5b9e-9ec8-fcf422d59258")
+	)
+	(label "D8"
+		(at 58.42 60.96 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c18df4e9-9603-5aab-a5db-317c09a376ad")
+	)
+	(label "D3"
+		(at 58.42 48.26 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c2790985-d477-5eda-af55-6fbf6fdcb4d7")
+	)
+	(label "D3"
+		(at 193.04 74.93 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "c92a447b-c787-5c08-837d-3f458a30f85c")
+	)
+	(label "D7"
+		(at 58.42 58.42 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c9827d7a-9071-53ff-807d-450c130c6a49")
+	)
+	(label "D7"
+		(at 193.04 54.61 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "d58af256-f342-5ddb-94f6-45559d0bacb4")
+	)
+	(label "D2"
+		(at 58.42 45.72 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e9329fe9-6923-5c4a-928f-52682c341429")
+	)
+	(label "D5"
+		(at 193.04 49.53 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "ed1ab283-874e-5161-a838-462d1a9d1fb7")
+	)
+	(label "D2"
+		(at 193.04 69.85 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "efe79efa-40c9-50af-867d-d66859c42415")
+	)
+	(label "D5"
+		(at 193.04 109.22 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "f4566ea8-a858-5a43-8c48-7063d0454ab1")
+	)
+	(label "D9"
+		(at 144.78 36.83 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "fe0f4d80-091e-5461-a06e-2df72d63cff5")
+	)
+	(hierarchical_label "ENC1"
+		(shape output)
+		(at 251.46 78.74 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "07a59eeb-56f3-5050-b3c7-ed00eb6cce2a")
+	)
+	(hierarchical_label "BIN1"
+		(shape output)
+		(at 58.42 99.06 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "257f1bc5-07c9-5b22-8734-15b8f64525be")
+	)
+	(hierarchical_label "BIN2"
+		(shape output)
+		(at 58.42 101.6 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "2680fdc1-9e91-528a-b8e8-5680f2c8d1a1")
+	)
+	(hierarchical_label "BIN0"
+		(shape output)
+		(at 58.42 96.52 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "320bcba2-ec6c-5efa-924d-96f2d3900a99")
+	)
+	(hierarchical_label "SEL"
+		(shape output)
+		(at 58.42 106.68 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "576575f2-cf3f-57a4-a224-c291e0ec8444")
+	)
+	(hierarchical_label "ENC0"
+		(shape output)
+		(at 289.56 48.26 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "6a32557b-ce02-5dc4-a660-749a2d08a19a")
+	)
+	(hierarchical_label "BIN3"
+		(shape output)
+		(at 58.42 104.14 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ac0beac7-9a4d-5d96-bc69-d8b289fc6277")
+	)
+	(hierarchical_label "ENC3"
+		(shape output)
+		(at 213.36 140.97 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "c5acf858-842d-5ca2-bf61-b33b9689f479")
+	)
+	(hierarchical_label "ENC2"
+		(shape output)
+		(at 251.46 113.03 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ecf85ee3-0d78-55a8-bc5b-ca0d42555d1c")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 83.82 43.18 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "045fe707-8a33-5dfc-b4fa-e773fc48e86d")
+		(property "Reference" "R2"
+			(at 85.09 41.91 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "4.7k"
+			(at 85.09 44.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 83.82 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 83.82 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 83.82 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ba63ddb6-aafc-56d7-88f8-32a29c448a02")
+		)
+		(pin "2"
+			(uuid "de7c7626-f9d1-562b-9bd7-5a9d89517fcb")
+		)
+		(instances
+			(project "Decodificador_7S"
+				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
+					(reference "R2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 35.56 35.56 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0db06645-ff73-59ff-afac-4fdc59933fd5")
+		(property "Reference" "#PWR001"
+			(at 38.1 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 35.56 31.75 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 35.56 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 35.56 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 35.56 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "35a8474b-d807-5f3f-9a62-81f8e5fc68e8")
+		)
+		(instances
+			(project "Decodificador_7S"
+				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
+					(reference "#PWR001")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Decodificador_7S:74HC32")
+		(at 241.3 45.72 0)
+		(unit 3)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1151debe-7630-589b-964a-6f1da85051cb")
+		(property "Reference" "U1"
+			(at 234.95 39.37 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "74HC32"
+			(at 241.935 39.37 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_DIP:DIP-14_W7.62mm"
+			(at 241.3 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74hc32.pdf"
+			(at 241.3 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Cuatro OR de 2 entradas, salidas de 4 mA"
+			(at 241.3 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SN74HC32N"
+			(at 241.3 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 241.3 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "8"
+			(uuid "83807188-57f6-5f41-be99-d271fd99a246")
+		)
+		(pin "9"
+			(uuid "19a8e191-d89b-501a-a5f7-234041c2a82f")
+		)
+		(pin "10"
+			(uuid "91bb9217-cbde-5e0e-834a-b857b5762ea1")
+		)
+		(pin "6"
+			(uuid "670e4e8e-235a-463f-9461-fb1e0c012ac0")
+		)
+		(pin "11"
+			(uuid "ecedc486-c02b-4f6d-958c-3eda06ff11b7")
+		)
+		(pin "12"
+			(uuid "81a2f14d-6e29-47c3-a2e9-0f2fda719ca1")
+		)
+		(pin "13"
+			(uuid "a68ece27-0e6e-4fc0-914f-2fc07b40b2f6")
+		)
+		(pin "7"
+			(uuid "c92321f6-afeb-4653-8194-54427888f77b")
+		)
+		(pin "14"
+			(uuid "15f47455-ce0d-46cc-8328-4f008b94beb8")
+		)
+		(pin "1"
+			(uuid "7126f7f1-4002-4fd4-91f5-62a13872bd1b")
+		)
+		(pin "2"
+			(uuid "92a5422d-3aab-401e-b78d-80bb3c7c0d01")
+		)
+		(pin "3"
+			(uuid "da293d7a-1078-4d8e-a85f-2e86636be40b")
+		)
+		(pin "4"
+			(uuid "2778a347-68ef-4780-b465-a2cb34fb7a8e")
+		)
+		(pin "5"
+			(uuid "992ff722-358f-407f-9605-8467f6760bcd")
+		)
+		(instances
+			(project "Decodificador_7S"
+				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
+					(reference "U1")
+					(unit 3)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 83.82 96.52 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "15476671-e021-5817-a114-68fafc418c7a")
+		(property "Reference" "R11"
+			(at 85.09 95.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "4.7k"
+			(at 85.09 97.79 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 83.82 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 83.82 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 83.82 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b7702bf1-5adb-5337-b4c3-611cf50c6be1")
+		)
+		(pin "2"
+			(uuid "4c821377-6573-5a3a-9840-5bd24c658817")
+		)
+		(instances
+			(project "Decodificador_7S"
+				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
+					(reference "R11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 91.44 96.52 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1833368c-0bbb-5f31-83f5-ef2546b77ecc")
+		(property "Reference" "R12"
+			(at 92.71 95.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "4.7k"
+			(at 92.71 97.79 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 91.44 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 91.44 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 91.44 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1d4bfe70-d891-5990-aff0-25633a76e894")
+		)
+		(pin "2"
+			(uuid "3d9b4b6f-b939-5945-9318-37a988579b92")
+		)
+		(instances
+			(project "Decodificador_7S"
+				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
+					(reference "R12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 137.16 43.18 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "20179458-7d76-568b-b9cd-52d9e82210eb")
+		(property "Reference" "R9"
+			(at 138.43 41.91 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "4.7k"
+			(at 138.43 44.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 137.16 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 137.16 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 137.16 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "bba81262-c466-55f5-8647-60786f7efbb4")
+		)
+		(pin "2"
+			(uuid "8f8857e3-9d43-5991-848e-70eb65e4b234")
+		)
+		(instances
+			(project "Decodificador_7S"
+				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
+					(reference "R9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 83.82 105.41 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "227ec5b4-c05c-54da-91e0-f1f89a61f086")
+		(property "Reference" "#PWR004"
+			(at 86.36 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 83.82 109.22 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 83.82 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 83.82 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 83.82 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c3bcd7c8-d502-5f98-850a-7bf0bcf3a552")
+		)
+		(instances
+			(project "Decodificador_7S"
+				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
+					(reference "#PWR004")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Decodificador_7S:74HC32")
+		(at 241.3 113.03 0)
+		(unit 3)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "231a26da-abca-545a-9f3b-b29f479e2091")
+		(property "Reference" "U3"
+			(at 234.95 106.68 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "74HC32"
+			(at 241.935 106.68 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_DIP:DIP-14_W7.62mm"
+			(at 241.3 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74hc32.pdf"
+			(at 241.3 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Cuatro OR de 2 entradas, salidas de 4 mA"
+			(at 241.3 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SN74HC32N"
+			(at 241.3 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 241.3 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "8"
+			(uuid "731ebc6d-612e-5ca1-b08b-5e1cbddd2785")
+		)
+		(pin "9"
+			(uuid "a911b753-a150-553a-aa6d-58a87f182e36")
+		)
+		(pin "10"
+			(uuid "812c4d7f-decb-50d5-b036-b5aedfcbe7dc")
+		)
+		(pin "1"
+			(uuid "08497247-1937-457a-b579-705bcf286650")
+		)
+		(pin "2"
+			(uuid "a1319a7a-d642-4675-9ca7-2c3f03e24a20")
+		)
+		(pin "3"
+			(uuid "fe5a2cda-1c4a-494c-8760-44183cd9afca")
+		)
+		(pin "4"
+			(uuid "92159f4b-4d22-4b3a-9556-f3b616620dca")
+		)
+		(pin "5"
+			(uuid "253b272c-8fff-4f3a-8aa7-695b2eecbdd3")
+		)
+		(pin "6"
+			(uuid "6afe965f-fcef-468e-a377-89703c5f7a49")
+		)
+		(pin "11"
+			(uuid "77c5eb25-b325-4b8e-a589-fdcf3c225a01")
+		)
+		(pin "12"
+			(uuid "a8470a39-b794-445e-81a7-97ab16fd8da6")
+		)
+		(pin "13"
+			(uuid "7b0945dc-0cef-4663-ad37-577fb878a582")
+		)
+		(pin "7"
+			(uuid "1f266507-920c-49f3-9bf7-647d22226a23")
+		)
+		(pin "14"
+			(uuid "4b9d2539-1ddd-4e2f-86b4-a3235001fb98")
+		)
+		(instances
+			(project "Decodificador_7S"
+				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
+					(reference "U3")
+					(unit 3)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Decodificador_7S:74HC32")
+		(at 203.2 72.39 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "268987e9-35f9-5492-bacf-277bc3c6c532")
+		(property "Reference" "U2"
+			(at 196.85 66.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "74HC32"
+			(at 203.835 66.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_DIP:DIP-14_W7.62mm"
+			(at 203.2 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74hc32.pdf"
+			(at 203.2 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Cuatro OR de 2 entradas, salidas de 4 mA"
+			(at 203.2 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SN74HC32N"
+			(at 203.2 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 203.2 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e1a82ad8-4139-5223-8d8f-d78475ee178e")
+		)
+		(pin "2"
+			(uuid "5f155522-08ff-5067-89f3-c777bbbbc349")
+		)
+		(pin "3"
+			(uuid "6da39e7f-45ef-5176-806c-ba290f60e870")
+		)
+		(pin "4"
+			(uuid "ac0524e1-bd3a-4e2d-a8f9-6fe3c5cb2957")
+		)
+		(pin "5"
+			(uuid "be0dce66-af7c-4a94-8d73-b308f924ae37")
+		)
+		(pin "6"
+			(uuid "256bcca4-7b2b-4d4b-b771-0830c092ede1")
+		)
+		(pin "8"
+			(uuid "86f987c7-8b20-4407-af9a-ff41bcd3d66d")
+		)
+		(pin "9"
+			(uuid "d5072ba0-7601-4493-8be9-7ed3d11713cb")
+		)
+		(pin "10"
+			(uuid "faa058c6-b1b2-45bc-bddd-e58c06c56002")
+		)
+		(pin "11"
+			(uuid "de33209f-d151-4bd8-a65f-683a18055de9")
+		)
+		(pin "12"
+			(uuid "baf00705-45d3-4949-8891-d31f3e91b1f6")
+		)
+		(pin "13"
+			(uuid "68c203b6-df29-4bd3-94cb-b81bbc742ffe")
+		)
+		(pin "7"
+			(uuid "ebd46e4f-8c8f-4011-a8fa-6ba6618e8e34")
+		)
+		(pin "14"
+			(uuid "58464d97-18db-4f68-be02-7aa6826d2e8b")
+		)
+		(instances
+			(project "Decodificador_7S"
+				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
+					(reference "U2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 121.92 43.18 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "301dcd7a-da26-552a-b463-8a80c59aeb6e")
+		(property "Reference" "R7"
+			(at 123.19 41.91 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "4.7k"
+			(at 123.19 44.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 121.92 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 121.92 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 121.92 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c6ea9694-7d31-5b3b-805b-e70a176ec0e3")
+		)
+		(pin "2"
+			(uuid "81ef6ac4-c54e-568e-b60e-4a89021e43ac")
+		)
+		(instances
+			(project "Decodificador_7S"
+				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
+					(reference "R7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 76.2 52.07 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "40eac29b-5855-51cd-8294-b59d7efc9cea")
+		(property "Reference" "#PWR002"
+			(at 78.74 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 76.2 55.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 76.2 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 76.2 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 76.2 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b24e43e5-1107-5d3e-bf71-24636973cae1")
+		)
+		(instances
+			(project "Decodificador_7S"
+				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
+					(reference "#PWR002")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 106.68 43.18 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "44776469-48d2-5cc3-a91f-32f9b6ec4167")
+		(property "Reference" "R5"
+			(at 107.95 41.91 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "4.7k"
+			(at 107.95 44.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 106.68 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 106.68 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 106.68 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "546604a3-0d8d-517c-852e-bd06a7dc59bb")
+		)
+		(pin "2"
+			(uuid "24d14dce-5112-5662-8ce8-80228b37b349")
+		)
+		(instances
+			(project "Decodificador_7S"
+				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
+					(reference "R5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Decodificador_7S:74HC32")
+		(at 203.2 85.09 0)
+		(unit 2)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "48b11f35-d3dd-5681-95dc-170817f6803e")
+		(property "Reference" "U2"
+			(at 196.85 78.74 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "74HC32"
+			(at 203.835 78.74 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_DIP:DIP-14_W7.62mm"
+			(at 203.2 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74hc32.pdf"
+			(at 203.2 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Cuatro OR de 2 entradas, salidas de 4 mA"
+			(at 203.2 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SN74HC32N"
+			(at 203.2 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 203.2 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "4"
+			(uuid "d1ec5a13-5d16-54b7-891d-492cee221e6c")
+		)
+		(pin "5"
+			(uuid "be5c1109-c723-5248-b522-3414f3b44338")
+		)
+		(pin "6"
+			(uuid "80d9c08d-8e96-528e-9b6c-b72e05d73f99")
+		)
+		(pin "1"
+			(uuid "6a38a5cf-408b-48f9-a8b5-3386ea3db307")
+		)
+		(pin "2"
+			(uuid "4cf0dee8-3d4a-472f-a2ca-f8c55ef911c9")
+		)
+		(pin "3"
+			(uuid "cae31493-d089-4d47-be34-87957cea7d6a")
+		)
+		(pin "8"
+			(uuid "3afe1b09-a7ef-40e0-84b1-79e49c43354f")
+		)
+		(pin "9"
+			(uuid "52a49708-5a75-48e2-a03b-5f2897f0f0bf")
+		)
+		(pin "10"
+			(uuid "2bca3f59-68cd-4589-b687-433b8d6ca217")
+		)
+		(pin "11"
+			(uuid "ab541230-16aa-4eba-a67f-bc755a4e0d5f")
+		)
+		(pin "12"
+			(uuid "34a1fcdb-dd8c-4bcb-8560-450ce959366d")
+		)
+		(pin "13"
+			(uuid "19018f3b-905d-4215-a3d8-1edf480d5d42")
+		)
+		(pin "7"
+			(uuid "76274b8e-93ca-474a-9e21-d6926d36acaa")
+		)
+		(pin "14"
+			(uuid "96b4ba30-c87b-4ce4-b84b-45b7f9a8e61e")
+		)
+		(instances
+			(project "Decodificador_7S"
+				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
+					(reference "U2")
+					(unit 2)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Decodificador_7S:74HC32")
+		(at 203.2 39.37 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4982201b-d3fb-59a0-854d-c894cb14f271")
+		(property "Reference" "U1"
+			(at 196.85 33.02 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "74HC32"
+			(at 203.835 33.02 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_DIP:DIP-14_W7.62mm"
+			(at 203.2 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74hc32.pdf"
+			(at 203.2 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Cuatro OR de 2 entradas, salidas de 4 mA"
+			(at 203.2 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SN74HC32N"
+			(at 203.2 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 203.2 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "32ac7923-95e0-5eb0-8880-5dbe7cc3b18c")
+		)
+		(pin "2"
+			(uuid "140fe736-5a53-5dac-9f69-a0a45f617a43")
+		)
+		(pin "3"
+			(uuid "3e24cbfd-8875-58a4-ba32-5dcc3b604664")
+		)
+		(pin "4"
+			(uuid "19b8a379-8fc6-4ca4-b272-36558a77e181")
+		)
+		(pin "5"
+			(uuid "0e120534-a320-4675-9609-6d6e75ac2f7b")
+		)
+		(pin "6"
+			(uuid "8039d255-2d89-456f-9438-ea6426df8171")
+		)
+		(pin "8"
+			(uuid "ae787d0f-2558-43af-a361-edaa14f5dbb9")
+		)
+		(pin "9"
+			(uuid "fac3d5b5-6a4b-4d5b-98dd-bf058dd21ad5")
+		)
+		(pin "10"
+			(uuid "62cc530f-b231-403e-8606-54c0ab7def21")
+		)
+		(pin "11"
+			(uuid "16fb6765-e367-4754-9b28-e4b0772907b0")
+		)
+		(pin "12"
+			(uuid "f9195cd2-1e80-4682-b8f5-eb35e8454d6c")
+		)
+		(pin "13"
+			(uuid "b894a4fd-ec44-4e13-a733-5a9c32d18c23")
+		)
+		(pin "7"
+			(uuid "2d75ad92-b29d-490a-a046-08c0a34310a7")
+		)
+		(pin "14"
+			(uuid "7cb26b98-4f6a-475d-8285-22567a0b7ed0")
+		)
+		(instances
+			(project "Decodificador_7S"
+				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
+					(reference "U1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Decodificador_7S:74HC32")
+		(at 203.2 140.97 0)
+		(unit 4)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5ab9d348-341a-5b53-bda2-f4db9f1f7f7d")
+		(property "Reference" "U2"
+			(at 196.85 134.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "74HC32"
+			(at 203.835 134.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_DIP:DIP-14_W7.62mm"
+			(at 203.2 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74hc32.pdf"
+			(at 203.2 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Cuatro OR de 2 entradas, salidas de 4 mA"
+			(at 203.2 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SN74HC32N"
+			(at 203.2 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 203.2 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "11"
+			(uuid "71da8d10-21f8-5c47-8852-40650e420115")
+		)
+		(pin "12"
+			(uuid "96e01d73-f737-5f87-b74e-44e1cddbdeee")
+		)
+		(pin "13"
+			(uuid "c8b74475-6a3f-5388-b178-658515316026")
+		)
+		(pin "1"
+			(uuid "920a3b70-c85d-492c-88c0-e642e97eba9e")
+		)
+		(pin "2"
+			(uuid "df7b46d9-7907-44c2-90e1-6ef08d008f76")
+		)
+		(pin "3"
+			(uuid "6b9facd2-6208-48d7-a5ee-4a4d021c1e5c")
+		)
+		(pin "4"
+			(uuid "31607245-f6fc-4e95-8ed9-603eb34d71fe")
+		)
+		(pin "5"
+			(uuid "aded50fe-7c78-4104-bed6-2f6fd1e013ee")
+		)
+		(pin "6"
+			(uuid "2542bcae-9d15-4972-a74b-13f7c00953fa")
+		)
+		(pin "8"
+			(uuid "61b95a2e-9c96-4630-a996-888324ce52fd")
+		)
+		(pin "9"
+			(uuid "6c65acda-1967-41cb-8822-1845c795da7a")
+		)
+		(pin "10"
+			(uuid "e09b24cf-139d-47f6-a368-8ee200469811")
+		)
+		(pin "7"
+			(uuid "c0e27786-04d4-4ec0-98c4-5d03022bf752")
+		)
+		(pin "14"
+			(uuid "0c3b914a-8e61-4300-89c6-4f9b9032864c")
+		)
+		(instances
+			(project "Decodificador_7S"
+				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
+					(reference "U2")
+					(unit 4)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 129.54 43.18 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5db21c2f-c150-5791-ba5a-1a5df76778d7")
+		(property "Reference" "R8"
+			(at 130.81 41.91 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "4.7k"
+			(at 130.81 44.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 129.54 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 129.54 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 129.54 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "393e47c0-c40b-59e7-abb5-7b346b7fa8b7")
+		)
+		(pin "2"
+			(uuid "28dd8368-fef2-533c-9470-4b05cce89437")
+		)
+		(instances
+			(project "Decodificador_7S"
+				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
+					(reference "R8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 76.2 43.18 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5e03ebc5-7254-58f3-bdda-fa43fdcdd509")
+		(property "Reference" "R1"
+			(at 77.47 41.91 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "4.7k"
+			(at 77.47 44.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 76.2 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 76.2 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 76.2 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c879fbcd-8724-5d6c-89fe-03265d225daf")
+		)
+		(pin "2"
+			(uuid "608dca21-58e9-57d4-ad15-c2e48bd3ec47")
+		)
+		(instances
+			(project "Decodificador_7S"
+				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
+					(reference "R1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Decodificador_7S:74HC32")
+		(at 241.3 78.74 0)
+		(unit 3)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6cb18e7c-5686-5cde-8775-da0832a2056e")
+		(property "Reference" "U2"
+			(at 234.95 72.39 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "74HC32"
+			(at 241.935 72.39 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_DIP:DIP-14_W7.62mm"
+			(at 241.3 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74hc32.pdf"
+			(at 241.3 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Cuatro OR de 2 entradas, salidas de 4 mA"
+			(at 241.3 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SN74HC32N"
+			(at 241.3 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 241.3 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "8"
+			(uuid "b5f4b0e1-f7ad-5086-984c-1a5af32c0861")
+		)
+		(pin "9"
+			(uuid "f047724e-0c45-5a82-a0a8-9b1ad3f51de4")
+		)
+		(pin "10"
+			(uuid "d1dec6b3-d5eb-58af-84c0-a53e3582c012")
+		)
+		(pin "1"
+			(uuid "50c32c5b-6f98-4331-adb9-ce9cdb0901dd")
+		)
+		(pin "2"
+			(uuid "fd2c4fee-4a1f-4718-ab6d-eda7cc236a77")
+		)
+		(pin "3"
+			(uuid "ee281e3d-3422-4c0e-9e73-5bcf8ba5e688")
+		)
+		(pin "4"
+			(uuid "bf8b3a57-bc6e-4195-b368-673ba5839217")
+		)
+		(pin "5"
+			(uuid "bf911d3e-ba4c-446f-89f5-729dfdcdf1e6")
+		)
+		(pin "6"
+			(uuid "2ece5b01-f33c-4650-8333-143112ab491b")
+		)
+		(pin "11"
+			(uuid "c6c120c0-f275-408a-9351-bd12f2c4d0eb")
+		)
+		(pin "12"
+			(uuid "3189ef4f-840e-4821-856a-c057f3debf37")
+		)
+		(pin "13"
+			(uuid "d3b251e2-d7df-40c3-8bdb-a1466eadd01d")
+		)
+		(pin "7"
+			(uuid "df26f916-5474-4e70-8e9b-33370ce7f8b4")
+		)
+		(pin "14"
+			(uuid "e7053d90-a6d6-4282-bd0a-df8d77553ac6")
+		)
+		(instances
+			(project "Decodificador_7S"
+				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
+					(reference "U2")
+					(unit 3)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 99.06 43.18 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6d873460-c4dd-596b-b4d1-4c4fe014d7dd")
+		(property "Reference" "R4"
+			(at 100.33 41.91 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "4.7k"
+			(at 100.33 44.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 99.06 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 99.06 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 99.06 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "05e6afc6-efc9-52b3-bc95-6cceeec7db21")
+		)
+		(pin "2"
+			(uuid "3f41001d-dd69-5e16-b372-2136aada00ca")
+		)
+		(instances
+			(project "Decodificador_7S"
+				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
+					(reference "R4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 99.06 96.52 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "70c18bc8-50b3-5c95-9bd5-faa3794f9197")
+		(property "Reference" "R13"
+			(at 100.33 95.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "4.7k"
+			(at 100.33 97.79 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 99.06 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 99.06 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 99.06 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "abde7d6d-f537-5e68-86ad-bd0d3adce384")
+		)
+		(pin "2"
+			(uuid "cd5b9833-66ce-52c9-8e95-4e3597289fd5")
+		)
+		(instances
+			(project "Decodificador_7S"
+				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
+					(reference "R13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 114.3 43.18 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "721c0b11-6bb9-51f7-a54d-bac38824fb5d")
+		(property "Reference" "R6"
+			(at 115.57 41.91 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "4.7k"
+			(at 115.57 44.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 114.3 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 114.3 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 114.3 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4be580ec-430b-5db6-8dbb-bb1d06cfc216")
+		)
+		(pin "2"
+			(uuid "95093cd1-d9f2-5104-9f4c-581c53e0eeca")
+		)
+		(instances
+			(project "Decodificador_7S"
+				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
+					(reference "R6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Decodificador_7S:74HC32")
+		(at 203.2 106.68 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "809443ca-9199-57ab-9443-0b52fd7afda1")
+		(property "Reference" "U3"
+			(at 196.85 100.33 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "74HC32"
+			(at 203.835 100.33 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_DIP:DIP-14_W7.62mm"
+			(at 203.2 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74hc32.pdf"
+			(at 203.2 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Cuatro OR de 2 entradas, salidas de 4 mA"
+			(at 203.2 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SN74HC32N"
+			(at 203.2 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 203.2 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6ad62fae-f647-5819-ae16-af8025ad1c9f")
+		)
+		(pin "2"
+			(uuid "76115574-6696-52df-a80c-21d353e74e43")
+		)
+		(pin "3"
+			(uuid "c1de3523-659a-5ced-8e24-dd6460b67a8e")
+		)
+		(pin "4"
+			(uuid "1d0ad9bf-e397-4513-a60e-35ada841eabc")
+		)
+		(pin "5"
+			(uuid "21ccd631-335e-430d-b357-3ba41c3563a6")
+		)
+		(pin "6"
+			(uuid "12e1712e-a6ad-4a65-bf90-f60e510e156d")
+		)
+		(pin "8"
+			(uuid "f909c806-300c-45eb-b4d4-e4be5a54df8d")
+		)
+		(pin "9"
+			(uuid "7ef0fcea-56f7-4435-ade0-be80a7078ca5")
+		)
+		(pin "10"
+			(uuid "57fd1421-2192-4972-830c-9c88852359e8")
+		)
+		(pin "11"
+			(uuid "8dc9594f-d096-46ca-b87d-383b73ca60a2")
+		)
+		(pin "12"
+			(uuid "4187756b-193f-483b-a7c5-3fe185c52e1a")
+		)
+		(pin "13"
+			(uuid "a55e6f8b-17a1-45db-9969-0606421c2d91")
+		)
+		(pin "7"
+			(uuid "e053c0ab-0e01-4f22-ab51-69986a5a93fd")
+		)
+		(pin "14"
+			(uuid "2b8231a4-eac7-40f3-beb9-0566e6a8c41c")
+		)
+		(instances
+			(project "Decodificador_7S"
+				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
+					(reference "U3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Decodificador_7S:74HC32")
+		(at 279.4 48.26 0)
+		(unit 4)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "863bc007-c1e4-5aa3-b273-f8f85ee768a8")
+		(property "Reference" "U1"
+			(at 273.05 41.91 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "74HC32"
+			(at 280.035 41.91 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_DIP:DIP-14_W7.62mm"
+			(at 279.4 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74hc32.pdf"
+			(at 279.4 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Cuatro OR de 2 entradas, salidas de 4 mA"
+			(at 279.4 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SN74HC32N"
+			(at 279.4 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 279.4 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "11"
+			(uuid "f5f77620-f7f5-55c2-9df2-4fd23f2282da")
+		)
+		(pin "12"
+			(uuid "1172e2ad-b827-5bc5-9c05-b50cad1888d3")
+		)
+		(pin "13"
+			(uuid "c1c6e710-dce0-5986-bae8-1cc0412c5ffd")
+		)
+		(pin "1"
+			(uuid "9031f9c8-7750-4eb3-b6d9-30e2113a2827")
+		)
+		(pin "2"
+			(uuid "8f0576c1-00df-47e2-b516-dbe3486ab069")
+		)
+		(pin "3"
+			(uuid "9f3a9f3b-aaff-4d76-9240-97114765759c")
+		)
+		(pin "4"
+			(uuid "4fb2dacc-229c-437a-8bc1-14a1715a56eb")
+		)
+		(pin "5"
+			(uuid "7e7c7d5d-b18e-46a2-8310-842c8843ca46")
+		)
+		(pin "6"
+			(uuid "f48e6b49-e8ea-4d85-b66f-79b7f073a592")
+		)
+		(pin "8"
+			(uuid "3223950b-d909-4f1a-a5ec-c75cb295b214")
+		)
+		(pin "9"
+			(uuid "f1d7f180-7a1a-4f55-b501-e759c9f4d258")
+		)
+		(pin "10"
+			(uuid "5dac215b-744a-4582-9cd2-bd47f69cd0f4")
+		)
+		(pin "7"
+			(uuid "ee3b74d5-e071-4398-a9d9-2f4fc0bada9d")
+		)
+		(pin "14"
+			(uuid "131b72fe-eff8-44b4-92a8-ff778346c084")
+		)
+		(instances
+			(project "Decodificador_7S"
+				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
+					(reference "U1")
+					(unit 4)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Switch:SW_DIP_x10")
@@ -2898,293 +7225,41 @@
 			)
 		)
 	)
-	(wire
-		(pts
-			(xy 38.1 40.64)
-			(xy 35.56 40.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7ff55831-8d87-595c-997d-40a9e9a1e183")
-	)
-	(wire
-		(pts
-			(xy 38.1 43.18)
-			(xy 35.56 43.18)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1d52819a-3bf0-5c80-a08f-a979587ab71c")
-	)
-	(wire
-		(pts
-			(xy 38.1 45.72)
-			(xy 35.56 45.72)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7c2793f1-3596-5184-a7dc-185d5010faaa")
-	)
-	(wire
-		(pts
-			(xy 38.1 48.26)
-			(xy 35.56 48.26)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2ce0f492-70d7-5819-b6b0-71ce67fbb39c")
-	)
-	(wire
-		(pts
-			(xy 38.1 50.8)
-			(xy 35.56 50.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "90f8c6b2-1bd6-50f4-a337-650882ceb9de")
-	)
-	(wire
-		(pts
-			(xy 38.1 53.34)
-			(xy 35.56 53.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b33d6f70-498a-5dde-874e-515958c4364f")
-	)
-	(wire
-		(pts
-			(xy 38.1 55.88)
-			(xy 35.56 55.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0b8f57de-f7b5-58df-a0ab-189b85ee27aa")
-	)
-	(wire
-		(pts
-			(xy 38.1 58.42)
-			(xy 35.56 58.42)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "079048e0-240e-5765-8fea-d723aeb267b3")
-	)
-	(wire
-		(pts
-			(xy 38.1 60.96)
-			(xy 35.56 60.96)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "43d62b84-66de-5d48-a0f5-8f96950a1855")
-	)
-	(wire
-		(pts
-			(xy 38.1 63.5)
-			(xy 35.56 63.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cccd5e6d-1964-5b20-ad56-a648186b5cb0")
-	)
-	(wire
-		(pts
-			(xy 35.56 35.56)
-			(xy 35.56 40.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6e367719-02f2-57a0-9920-33273aeca4e4")
-	)
-	(wire
-		(pts
-			(xy 35.56 40.64)
-			(xy 35.56 43.18)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f4b3ff08-0992-5419-abe8-51c5cabe23fe")
-	)
-	(wire
-		(pts
-			(xy 35.56 43.18)
-			(xy 35.56 45.72)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1dc97e05-14f1-59f2-ba2f-a358862c02cb")
-	)
-	(wire
-		(pts
-			(xy 35.56 45.72)
-			(xy 35.56 48.26)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b3573f0a-a4d9-5e2f-b842-a2a7b5c651ae")
-	)
-	(wire
-		(pts
-			(xy 35.56 48.26)
-			(xy 35.56 50.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e9a82dda-1d68-55d9-b3d9-e04ec33bd910")
-	)
-	(wire
-		(pts
-			(xy 35.56 50.8)
-			(xy 35.56 53.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9592a8b1-5e80-5b6b-939e-3419f5799bac")
-	)
-	(wire
-		(pts
-			(xy 35.56 53.34)
-			(xy 35.56 55.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "dda63331-a6b2-50a2-bc96-8ccfae329980")
-	)
-	(wire
-		(pts
-			(xy 35.56 55.88)
-			(xy 35.56 58.42)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8dafeafc-f226-5592-bece-c69a361ece8c")
-	)
-	(wire
-		(pts
-			(xy 35.56 58.42)
-			(xy 35.56 60.96)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "199844c7-5bb3-5d05-823d-35e20255311a")
-	)
-	(wire
-		(pts
-			(xy 35.56 60.96)
-			(xy 35.56 63.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1f77e0e3-24c2-56f5-b769-e5f8e11492a4")
-	)
-	(junction
-		(at 35.56 40.64)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "76a0e8e2-72d2-50b9-baa8-3a86dae082bb")
-	)
-	(junction
-		(at 35.56 43.18)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "b78c930f-52cd-5c82-b86a-58fcb32ff280")
-	)
-	(junction
-		(at 35.56 45.72)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "9e1a5eb8-2592-5a56-98dd-854a00f7d45b")
-	)
-	(junction
-		(at 35.56 48.26)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "e93aa20f-24c2-5bbf-8183-e521f26bda84")
-	)
-	(junction
-		(at 35.56 50.8)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "d192c396-74f4-5fcd-b1bf-257a72ec3612")
-	)
-	(junction
-		(at 35.56 53.34)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "7170594e-667d-5ff6-9900-cc26fe5eb466")
-	)
-	(junction
-		(at 35.56 55.88)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "e7ebfd53-8732-58f1-aea0-1d6c77bc0f27")
-	)
-	(junction
-		(at 35.56 58.42)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "0b309ae3-40c1-5472-8b56-fda010678bcb")
-	)
-	(junction
-		(at 35.56 60.96)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "08e80b65-4596-5bf0-9b42-fca8338f18de")
-	)
 	(symbol
-		(lib_id "power:+5V")
-		(at 35.56 35.56 0)
-		(unit 1)
+		(lib_id "Decodificador_7S:74HC32")
+		(at 203.2 52.07 0)
+		(unit 2)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "0db06645-ff73-59ff-afac-4fdc59933fd5")
-		(property "Reference" "#PWR001"
-			(at 38.1 33.02 0)
+		(uuid "95141dd1-b32b-5ed8-aafb-ce681383e1d5")
+		(property "Reference" "U1"
+			(at 196.85 45.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "74HC32"
+			(at 203.835 45.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_DIP:DIP-14_W7.62mm"
+			(at 203.2 52.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3194,18 +7269,8 @@
 				)
 			)
 		)
-		(property "Value" "+5V"
-			(at 35.56 31.75 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 35.56 35.56 0)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74hc32.pdf"
+			(at 203.2 52.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3215,8 +7280,8 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
-			(at 35.56 35.56 0)
+		(property "Description" "Cuatro OR de 2 entradas, salidas de 4 mA"
+			(at 203.2 52.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3226,8 +7291,8 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 35.56 35.56 0)
+		(property "MPN" "SN74HC32N"
+			(at 203.2 52.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3236,232 +7301,72 @@
 					(size 1.27 1.27)
 				)
 			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 203.2 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "4"
+			(uuid "76c37265-c569-5f71-988e-a484dbc16da5")
+		)
+		(pin "5"
+			(uuid "0c2abcfc-57fc-57f5-b39f-7b67e6e398c8")
+		)
+		(pin "6"
+			(uuid "5568d551-67eb-5994-84d9-352e05428ecc")
 		)
 		(pin "1"
-			(uuid "35a8474b-d807-5f3f-9a62-81f8e5fc68e8")
+			(uuid "1510315c-2881-41ca-9515-7dd214c699f4")
+		)
+		(pin "2"
+			(uuid "a597be4b-1952-43b6-849c-b50b3fa0603f")
+		)
+		(pin "3"
+			(uuid "8624d031-5b57-4b76-8dee-420d7c20677f")
+		)
+		(pin "8"
+			(uuid "b02ede5d-89b1-4187-9dc4-6405d337e039")
+		)
+		(pin "9"
+			(uuid "3427d484-e27b-42f3-94ab-47c27d780be4")
+		)
+		(pin "10"
+			(uuid "11e8059c-e8f8-41ff-8c30-a4f654b0bb0a")
+		)
+		(pin "11"
+			(uuid "fdf99302-cdad-475f-a312-bf95cd740c3c")
+		)
+		(pin "12"
+			(uuid "2a7edb59-2a0c-45ee-8349-8d957d6b4fb4")
+		)
+		(pin "13"
+			(uuid "528d32e7-e6cb-4f82-aa1d-995312005c91")
+		)
+		(pin "7"
+			(uuid "d43d6594-40f6-4cba-b23b-b435c9bd7375")
+		)
+		(pin "14"
+			(uuid "959631a2-4104-4c6a-acaf-448dce6f99d8")
 		)
 		(instances
 			(project "Decodificador_7S"
 				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
-					(reference "#PWR001")
-					(unit 1)
+					(reference "U1")
+					(unit 2)
 				)
 			)
 		)
 	)
-	(wire
-		(pts
-			(xy 53.34 40.64)
-			(xy 58.42 40.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e8d98b1f-35c3-5929-97aa-0a5e48036d9e")
-	)
-	(label "D0"
-		(at 58.42 40.64 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "7bacfcf4-75d0-5d0b-8360-34358a15b0a9")
-	)
-	(wire
-		(pts
-			(xy 53.34 43.18)
-			(xy 58.42 43.18)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ca6892c6-dc18-5cef-97f7-2c2146a32939")
-	)
-	(label "D1"
-		(at 58.42 43.18 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "6be09416-9e76-51c4-98fb-5e8e8b0c4e75")
-	)
-	(wire
-		(pts
-			(xy 53.34 45.72)
-			(xy 58.42 45.72)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f7f41569-da8c-5fdf-8d97-da2aff148b86")
-	)
-	(label "D2"
-		(at 58.42 45.72 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "e9329fe9-6923-5c4a-928f-52682c341429")
-	)
-	(wire
-		(pts
-			(xy 53.34 48.26)
-			(xy 58.42 48.26)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cd5a4a13-247d-5776-b7be-b38f74a11a2b")
-	)
-	(label "D3"
-		(at 58.42 48.26 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "c2790985-d477-5eda-af55-6fbf6fdcb4d7")
-	)
-	(wire
-		(pts
-			(xy 53.34 50.8)
-			(xy 58.42 50.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5fef34bd-c2d4-5119-84f0-f794c9661faf")
-	)
-	(label "D4"
-		(at 58.42 50.8 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "2156d2a7-6606-5f0c-8af3-8f4bf38c85f1")
-	)
-	(wire
-		(pts
-			(xy 53.34 53.34)
-			(xy 58.42 53.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9436da89-9742-5918-a5ad-9964e077b3f8")
-	)
-	(label "D5"
-		(at 58.42 53.34 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "6a388020-38ab-501a-a4e7-1795b2106107")
-	)
-	(wire
-		(pts
-			(xy 53.34 55.88)
-			(xy 58.42 55.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e6cff657-7e5e-5a63-a840-0322a3c30077")
-	)
-	(label "D6"
-		(at 58.42 55.88 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "4cae2f59-8cfc-5215-9719-c80b0a555681")
-	)
-	(wire
-		(pts
-			(xy 53.34 58.42)
-			(xy 58.42 58.42)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "881c228e-cf9f-5f67-8421-b146c4beb1c3")
-	)
-	(label "D7"
-		(at 58.42 58.42 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "c9827d7a-9071-53ff-807d-450c130c6a49")
-	)
-	(wire
-		(pts
-			(xy 53.34 60.96)
-			(xy 58.42 60.96)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7ffd136e-85b2-5473-83be-9b725aeba050")
-	)
-	(label "D8"
-		(at 58.42 60.96 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "c18df4e9-9603-5aab-a5db-317c09a376ad")
-	)
-	(wire
-		(pts
-			(xy 53.34 63.5)
-			(xy 58.42 63.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "54cb5766-0a78-51a0-a1a7-c30001c89413")
-	)
-	(label "D9"
-		(at 58.42 63.5 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "460173c4-ccd7-5784-8a0a-f0ded57bfb06")
-	)
 	(symbol
 		(lib_id "Device:R")
-		(at 76.2 43.18 0)
+		(at 106.68 96.52 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3469,9 +7374,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "5e03ebc5-7254-58f3-bdda-fa43fdcdd509")
-		(property "Reference" "R1"
-			(at 77.47 41.91 0)
+		(uuid "9d2416dc-dd50-5c77-aa75-a310d1d5c682")
+		(property "Reference" "R14"
+			(at 107.95 95.25 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3482,7 +7387,7 @@
 			)
 		)
 		(property "Value" "4.7k"
-			(at 77.47 44.45 0)
+			(at 107.95 97.79 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3493,7 +7398,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 76.2 43.18 0)
+			(at 106.68 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3504,7 +7409,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 76.2 43.18 0)
+			(at 106.68 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3515,7 +7420,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 76.2 43.18 0)
+			(at 106.68 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3526,55 +7431,23 @@
 			)
 		)
 		(pin "1"
-			(uuid "c879fbcd-8724-5d6c-89fe-03265d225daf")
+			(uuid "eb85adb8-f902-56c1-8fec-d4d1ea22584a")
 		)
 		(pin "2"
-			(uuid "608dca21-58e9-57d4-ad15-c2e48bd3ec47")
+			(uuid "193ed023-0d0d-57c5-8c6b-c1febb751392")
 		)
 		(instances
 			(project "Decodificador_7S"
 				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
-					(reference "R1")
+					(reference "R14")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(wire
-		(pts
-			(xy 76.2 39.37)
-			(xy 76.2 36.83)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "eaa714dc-2c20-5751-bc49-e8d43adf4b55")
-	)
-	(label "D0"
-		(at 76.2 36.83 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "2034ebc7-7170-5d13-bc7f-68bb274bbe98")
-	)
-	(wire
-		(pts
-			(xy 76.2 46.99)
-			(xy 76.2 49.53)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "74201277-809f-563d-9d07-65b8ef667a20")
-	)
 	(symbol
 		(lib_id "Device:R")
-		(at 83.82 43.18 0)
+		(at 114.3 96.52 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3582,9 +7455,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "045fe707-8a33-5dfc-b4fa-e773fc48e86d")
-		(property "Reference" "R2"
-			(at 85.09 41.91 0)
+		(uuid "a0d2f89d-3137-5442-aae1-1e9291c6cdcf")
+		(property "Reference" "R23"
+			(at 115.57 95.25 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3595,7 +7468,7 @@
 			)
 		)
 		(property "Value" "4.7k"
-			(at 85.09 44.45 0)
+			(at 115.57 97.79 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3606,7 +7479,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 83.82 43.18 0)
+			(at 114.3 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3617,7 +7490,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 83.82 43.18 0)
+			(at 114.3 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3628,7 +7501,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 83.82 43.18 0)
+			(at 114.3 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3639,51 +7512,19 @@
 			)
 		)
 		(pin "1"
-			(uuid "ba63ddb6-aafc-56d7-88f8-32a29c448a02")
+			(uuid "e22d84a6-54bf-5aa5-8693-5b11245ad61a")
 		)
 		(pin "2"
-			(uuid "de7c7626-f9d1-562b-9bd7-5a9d89517fcb")
+			(uuid "63b405a2-48e8-5465-83f3-599337de25fc")
 		)
 		(instances
 			(project "Decodificador_7S"
 				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
-					(reference "R2")
+					(reference "R23")
 					(unit 1)
 				)
 			)
 		)
-	)
-	(wire
-		(pts
-			(xy 83.82 39.37)
-			(xy 83.82 36.83)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b7f6a52b-c208-53ee-85c4-2fb4f6f756e1")
-	)
-	(label "D1"
-		(at 83.82 36.83 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "803f23d9-7e6f-5d01-ac7f-402d7652ac70")
-	)
-	(wire
-		(pts
-			(xy 83.82 46.99)
-			(xy 83.82 49.53)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a08fe22d-39e7-59ff-9367-9e8816c49f0c")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -3766,716 +7607,6 @@
 			)
 		)
 	)
-	(wire
-		(pts
-			(xy 91.44 39.37)
-			(xy 91.44 36.83)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "25730f08-5f73-520c-a66b-ad8375114829")
-	)
-	(label "D2"
-		(at 91.44 36.83 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "3847520c-0e54-57a0-88fd-25da16d26f1e")
-	)
-	(wire
-		(pts
-			(xy 91.44 46.99)
-			(xy 91.44 49.53)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ba29142d-badf-5781-8fac-16b216f15f78")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 99.06 43.18 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "6d873460-c4dd-596b-b4d1-4c4fe014d7dd")
-		(property "Reference" "R4"
-			(at 100.33 41.91 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "4.7k"
-			(at 100.33 44.45 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 99.06 43.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 99.06 43.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 99.06 43.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "05e6afc6-efc9-52b3-bc95-6cceeec7db21")
-		)
-		(pin "2"
-			(uuid "3f41001d-dd69-5e16-b372-2136aada00ca")
-		)
-		(instances
-			(project "Decodificador_7S"
-				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
-					(reference "R4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 99.06 39.37)
-			(xy 99.06 36.83)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1f80b173-ccd5-50a1-8935-4f847accab61")
-	)
-	(label "D3"
-		(at 99.06 36.83 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "7d5815f9-f59f-55c2-85d8-73f411c9071e")
-	)
-	(wire
-		(pts
-			(xy 99.06 46.99)
-			(xy 99.06 49.53)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "56dc8b4d-5f8b-5c52-a3c6-ffab82752247")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 106.68 43.18 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "44776469-48d2-5cc3-a91f-32f9b6ec4167")
-		(property "Reference" "R5"
-			(at 107.95 41.91 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "4.7k"
-			(at 107.95 44.45 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 106.68 43.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 106.68 43.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 106.68 43.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "546604a3-0d8d-517c-852e-bd06a7dc59bb")
-		)
-		(pin "2"
-			(uuid "24d14dce-5112-5662-8ce8-80228b37b349")
-		)
-		(instances
-			(project "Decodificador_7S"
-				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
-					(reference "R5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 106.68 39.37)
-			(xy 106.68 36.83)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "94976562-6434-55bc-9ba0-3e8ac8af540c")
-	)
-	(label "D4"
-		(at 106.68 36.83 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "50dace3a-8fa9-5667-8f9d-228501056c11")
-	)
-	(wire
-		(pts
-			(xy 106.68 46.99)
-			(xy 106.68 49.53)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9de5b5b0-5f81-5091-af58-921cbb6c944b")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 114.3 43.18 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "721c0b11-6bb9-51f7-a54d-bac38824fb5d")
-		(property "Reference" "R6"
-			(at 115.57 41.91 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "4.7k"
-			(at 115.57 44.45 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 114.3 43.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 114.3 43.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 114.3 43.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "4be580ec-430b-5db6-8dbb-bb1d06cfc216")
-		)
-		(pin "2"
-			(uuid "95093cd1-d9f2-5104-9f4c-581c53e0eeca")
-		)
-		(instances
-			(project "Decodificador_7S"
-				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
-					(reference "R6")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 114.3 39.37)
-			(xy 114.3 36.83)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bfcbe53e-235a-527f-8457-469db0349da3")
-	)
-	(label "D5"
-		(at 114.3 36.83 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "bfb0a651-5edb-527f-a1b6-1c64c18683e9")
-	)
-	(wire
-		(pts
-			(xy 114.3 46.99)
-			(xy 114.3 49.53)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "060ff11b-8bb1-5591-b172-43a3979b7d82")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 121.92 43.18 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "301dcd7a-da26-552a-b463-8a80c59aeb6e")
-		(property "Reference" "R7"
-			(at 123.19 41.91 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "4.7k"
-			(at 123.19 44.45 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 121.92 43.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 121.92 43.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 121.92 43.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c6ea9694-7d31-5b3b-805b-e70a176ec0e3")
-		)
-		(pin "2"
-			(uuid "81ef6ac4-c54e-568e-b60e-4a89021e43ac")
-		)
-		(instances
-			(project "Decodificador_7S"
-				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
-					(reference "R7")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 121.92 39.37)
-			(xy 121.92 36.83)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7ede6f02-aa77-53db-b0e2-36ed9a6a47fe")
-	)
-	(label "D6"
-		(at 121.92 36.83 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "2b51b406-c25a-594c-8968-07928ecb9b74")
-	)
-	(wire
-		(pts
-			(xy 121.92 46.99)
-			(xy 121.92 49.53)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1f594714-c101-51f8-a9aa-080d1a40e4ac")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 129.54 43.18 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "5db21c2f-c150-5791-ba5a-1a5df76778d7")
-		(property "Reference" "R8"
-			(at 130.81 41.91 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "4.7k"
-			(at 130.81 44.45 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 129.54 43.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 129.54 43.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 129.54 43.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "393e47c0-c40b-59e7-abb5-7b346b7fa8b7")
-		)
-		(pin "2"
-			(uuid "28dd8368-fef2-533c-9470-4b05cce89437")
-		)
-		(instances
-			(project "Decodificador_7S"
-				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
-					(reference "R8")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 129.54 39.37)
-			(xy 129.54 36.83)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "165334b7-92d4-5e26-9a65-1a2612914522")
-	)
-	(label "D7"
-		(at 129.54 36.83 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "59eb1b12-1745-55a8-ac36-d32c7a5c711a")
-	)
-	(wire
-		(pts
-			(xy 129.54 46.99)
-			(xy 129.54 49.53)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b0e1cdba-c448-530c-9c36-97ed0b5a2128")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 137.16 43.18 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "20179458-7d76-568b-b9cd-52d9e82210eb")
-		(property "Reference" "R9"
-			(at 138.43 41.91 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "4.7k"
-			(at 138.43 44.45 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 137.16 43.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 137.16 43.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 137.16 43.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "bba81262-c466-55f5-8647-60786f7efbb4")
-		)
-		(pin "2"
-			(uuid "8f8857e3-9d43-5991-848e-70eb65e4b234")
-		)
-		(instances
-			(project "Decodificador_7S"
-				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
-					(reference "R9")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 137.16 39.37)
-			(xy 137.16 36.83)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c8c79c07-49f6-5251-a68a-8b6dc87fca3f")
-	)
-	(label "D8"
-		(at 137.16 36.83 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "c17cbb9c-00aa-5b9e-9ec8-fcf422d59258")
-	)
-	(wire
-		(pts
-			(xy 137.16 46.99)
-			(xy 137.16 49.53)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f87c4d54-a732-5a90-b2a8-fdc74710ac26")
-	)
 	(symbol
 		(lib_id "Device:R")
 		(at 144.78 43.18 0)
@@ -4556,302 +7687,6 @@
 				)
 			)
 		)
-	)
-	(wire
-		(pts
-			(xy 144.78 39.37)
-			(xy 144.78 36.83)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "33317a39-6bbf-5102-a0a0-f1e850bc5262")
-	)
-	(label "D9"
-		(at 144.78 36.83 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "fe0f4d80-091e-5461-a06e-2df72d63cff5")
-	)
-	(wire
-		(pts
-			(xy 144.78 46.99)
-			(xy 144.78 49.53)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7ef51798-d47c-58a3-93e8-a0856c180d28")
-	)
-	(wire
-		(pts
-			(xy 76.2 49.53)
-			(xy 83.82 49.53)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6c10f92d-8dc1-57df-b8e1-c6fb4373b4d7")
-	)
-	(wire
-		(pts
-			(xy 83.82 49.53)
-			(xy 91.44 49.53)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f56fc0ba-5a96-57c7-8e66-c553ef59ef5a")
-	)
-	(wire
-		(pts
-			(xy 91.44 49.53)
-			(xy 99.06 49.53)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cbae00b2-5109-5377-8a49-76c7a906a108")
-	)
-	(wire
-		(pts
-			(xy 99.06 49.53)
-			(xy 106.68 49.53)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "afc003c8-510f-5d2d-ae44-5051a6b5af26")
-	)
-	(wire
-		(pts
-			(xy 106.68 49.53)
-			(xy 114.3 49.53)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4e10e86d-9ce6-564b-9b96-1bd7cae096af")
-	)
-	(wire
-		(pts
-			(xy 114.3 49.53)
-			(xy 121.92 49.53)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "06373352-4a00-52fb-bf4e-ee008ce96102")
-	)
-	(wire
-		(pts
-			(xy 121.92 49.53)
-			(xy 129.54 49.53)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5fb2ef14-66f2-50c4-a4eb-5ca24e225763")
-	)
-	(wire
-		(pts
-			(xy 129.54 49.53)
-			(xy 137.16 49.53)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bbda8ff1-ac2c-5c03-a704-98db0a920fd6")
-	)
-	(wire
-		(pts
-			(xy 137.16 49.53)
-			(xy 144.78 49.53)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0ee5cbea-6364-5edf-8681-3161b6210ad6")
-	)
-	(junction
-		(at 83.82 49.53)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "64cc9077-93b8-5205-9d9e-77a46c7a5a7b")
-	)
-	(junction
-		(at 91.44 49.53)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "b28fdc54-25ec-57c8-a238-2954d52ca451")
-	)
-	(junction
-		(at 99.06 49.53)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "a0d99834-6a15-53e6-b816-bfcc81c95252")
-	)
-	(junction
-		(at 106.68 49.53)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "6e3f68c6-3d38-521e-a793-aee07e3d8dab")
-	)
-	(junction
-		(at 114.3 49.53)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "3fb16bf0-9f4e-5064-9cba-5bdc9b69321b")
-	)
-	(junction
-		(at 121.92 49.53)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "86787afc-4d8c-5b11-83df-00c1ef9a7e27")
-	)
-	(junction
-		(at 129.54 49.53)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "af80120a-e754-510a-b561-cbb84c705889")
-	)
-	(junction
-		(at 137.16 49.53)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "9818ffbb-dff8-50f4-9795-2f3eb056c88d")
-	)
-	(wire
-		(pts
-			(xy 76.2 49.53)
-			(xy 76.2 52.07)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "732d10a2-838e-5885-bd24-bf0131838004")
-	)
-	(junction
-		(at 76.2 49.53)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "ce72b956-2674-5455-bdca-99dffa8479dd")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 76.2 52.07 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "40eac29b-5855-51cd-8294-b59d7efc9cea")
-		(property "Reference" "#PWR002"
-			(at 78.74 49.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 76.2 55.88 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 76.2 52.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 76.2 52.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 76.2 52.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b24e43e5-1107-5d3e-bf71-24636973cae1")
-		)
-		(instances
-			(project "Decodificador_7S"
-				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
-					(reference "#PWR002")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(text "Entrada binaria BIN3-BIN0 y selector SEL"
-		(exclude_from_sim no)
-		(at 22.86 78.74 0)
-		(effects
-			(font
-				(size 1.8 1.8)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "8885eea0-cff3-51ac-90fd-fc2f2565d27f")
-	)
-	(text "SEL = 1 (ON): decimal, punto encendido    SEL = 0 (OFF): binaria"
-		(exclude_from_sim no)
-		(at 22.86 82.55 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "1470277a-94a0-5297-86d6-35a25c09c31e")
 	)
 	(symbol
 		(lib_id "Switch:SW_DIP_x05")
@@ -4958,140 +7793,6 @@
 			)
 		)
 	)
-	(wire
-		(pts
-			(xy 38.1 96.52)
-			(xy 35.56 96.52)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "30ca9e54-b787-5aad-a067-cf57a8eb9412")
-	)
-	(wire
-		(pts
-			(xy 38.1 99.06)
-			(xy 35.56 99.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4b76ad6e-8a61-5e64-8061-682c61cc0c49")
-	)
-	(wire
-		(pts
-			(xy 38.1 101.6)
-			(xy 35.56 101.6)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "eb33c11d-dc1b-56b4-8f34-5f3534340d99")
-	)
-	(wire
-		(pts
-			(xy 38.1 104.14)
-			(xy 35.56 104.14)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "22b1c589-d172-5fc5-9e68-e16ae69e8051")
-	)
-	(wire
-		(pts
-			(xy 38.1 106.68)
-			(xy 35.56 106.68)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9f3feac8-2e79-57ab-895c-30b9c0c84070")
-	)
-	(wire
-		(pts
-			(xy 35.56 91.44)
-			(xy 35.56 96.52)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6d00cf4d-d049-574e-93a6-b6475d693122")
-	)
-	(wire
-		(pts
-			(xy 35.56 96.52)
-			(xy 35.56 99.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "52a1d9d6-8924-535a-b66b-8f53a48c8d01")
-	)
-	(wire
-		(pts
-			(xy 35.56 99.06)
-			(xy 35.56 101.6)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e02d766c-dfe7-58d6-84b5-b88ce78f7fa7")
-	)
-	(wire
-		(pts
-			(xy 35.56 101.6)
-			(xy 35.56 104.14)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "76c23155-7b90-5ab9-9d19-272addcc7dab")
-	)
-	(wire
-		(pts
-			(xy 35.56 104.14)
-			(xy 35.56 106.68)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "82a77b3e-e7d7-5056-832d-2b3f5dddcfa2")
-	)
-	(junction
-		(at 35.56 96.52)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "45dd3762-3c51-51af-8b3c-92c5ad2458e6")
-	)
-	(junction
-		(at 35.56 99.06)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "dbb93588-ca34-5b55-bfbb-e846f2800e8f")
-	)
-	(junction
-		(at 35.56 101.6)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "d9429a36-ede5-51bf-9416-a70f3fad5d88")
-	)
-	(junction
-		(at 35.56 104.14)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "96ceb7e6-7469-53d8-9643-b2402eddd054")
-	)
 	(symbol
 		(lib_id "power:+5V")
 		(at 35.56 91.44 0)
@@ -5169,2123 +7870,9 @@
 			)
 		)
 	)
-	(wire
-		(pts
-			(xy 53.34 96.52)
-			(xy 58.42 96.52)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c7987737-aef0-56c3-bc5c-cdd443c69bb5")
-	)
-	(hierarchical_label "BIN0"
-		(shape output)
-		(at 58.42 96.52 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "320bcba2-ec6c-5efa-924d-96f2d3900a99")
-	)
-	(wire
-		(pts
-			(xy 53.34 99.06)
-			(xy 58.42 99.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5631d88b-19b4-5bc0-bb91-3ca9c5035de2")
-	)
-	(hierarchical_label "BIN1"
-		(shape output)
-		(at 58.42 99.06 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "257f1bc5-07c9-5b22-8734-15b8f64525be")
-	)
-	(wire
-		(pts
-			(xy 53.34 101.6)
-			(xy 58.42 101.6)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "74c7616c-96b5-5685-b951-d13d2f1e127f")
-	)
-	(hierarchical_label "BIN2"
-		(shape output)
-		(at 58.42 101.6 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "2680fdc1-9e91-528a-b8e8-5680f2c8d1a1")
-	)
-	(wire
-		(pts
-			(xy 53.34 104.14)
-			(xy 58.42 104.14)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ad8aa7bb-5afa-5e47-a5d1-49d91ea45f73")
-	)
-	(hierarchical_label "BIN3"
-		(shape output)
-		(at 58.42 104.14 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "ac0beac7-9a4d-5d96-bc69-d8b289fc6277")
-	)
-	(wire
-		(pts
-			(xy 53.34 106.68)
-			(xy 58.42 106.68)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5b3f9f78-05d0-50c6-813c-a66fc5146110")
-	)
-	(hierarchical_label "SEL"
-		(shape output)
-		(at 58.42 106.68 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "576575f2-cf3f-57a4-a224-c291e0ec8444")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 83.82 96.52 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "15476671-e021-5817-a114-68fafc418c7a")
-		(property "Reference" "R11"
-			(at 85.09 95.25 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "4.7k"
-			(at 85.09 97.79 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 83.82 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 83.82 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 83.82 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b7702bf1-5adb-5337-b4c3-611cf50c6be1")
-		)
-		(pin "2"
-			(uuid "4c821377-6573-5a3a-9840-5bd24c658817")
-		)
-		(instances
-			(project "Decodificador_7S"
-				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
-					(reference "R11")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 83.82 92.71)
-			(xy 83.82 90.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cfcec2d6-fb8b-59f0-8f41-699228d4f754")
-	)
-	(label "BIN0"
-		(at 83.82 90.17 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "9b14fba5-2e9e-528f-8441-1b9d23048de9")
-	)
-	(wire
-		(pts
-			(xy 83.82 100.33)
-			(xy 83.82 102.87)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "63e67b1b-fbcf-57f0-91e5-8170669ae0fd")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 91.44 96.52 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "1833368c-0bbb-5f31-83f5-ef2546b77ecc")
-		(property "Reference" "R12"
-			(at 92.71 95.25 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "4.7k"
-			(at 92.71 97.79 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 91.44 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 91.44 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 91.44 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "1d4bfe70-d891-5990-aff0-25633a76e894")
-		)
-		(pin "2"
-			(uuid "3d9b4b6f-b939-5945-9318-37a988579b92")
-		)
-		(instances
-			(project "Decodificador_7S"
-				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
-					(reference "R12")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 91.44 92.71)
-			(xy 91.44 90.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "63b53f44-3c3f-5ffa-9c8b-e3153562e38d")
-	)
-	(label "BIN1"
-		(at 91.44 90.17 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "3d9f815a-0b91-5335-9f88-82899b95cd1a")
-	)
-	(wire
-		(pts
-			(xy 91.44 100.33)
-			(xy 91.44 102.87)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8fb852ef-825d-5889-8e13-d48adc9a072b")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 99.06 96.52 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "70c18bc8-50b3-5c95-9bd5-faa3794f9197")
-		(property "Reference" "R13"
-			(at 100.33 95.25 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "4.7k"
-			(at 100.33 97.79 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 99.06 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 99.06 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 99.06 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "abde7d6d-f537-5e68-86ad-bd0d3adce384")
-		)
-		(pin "2"
-			(uuid "cd5b9833-66ce-52c9-8e95-4e3597289fd5")
-		)
-		(instances
-			(project "Decodificador_7S"
-				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
-					(reference "R13")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 99.06 92.71)
-			(xy 99.06 90.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "17917933-7932-5f13-a0c3-1dba549fa8bf")
-	)
-	(label "BIN2"
-		(at 99.06 90.17 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "a4e9db97-6ba8-5337-a8e9-b6f1b9cf26b7")
-	)
-	(wire
-		(pts
-			(xy 99.06 100.33)
-			(xy 99.06 102.87)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "47c25365-3392-5f29-b8ed-620215675fb9")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 106.68 96.52 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "9d2416dc-dd50-5c77-aa75-a310d1d5c682")
-		(property "Reference" "R14"
-			(at 107.95 95.25 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "4.7k"
-			(at 107.95 97.79 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 106.68 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 106.68 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 106.68 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "eb85adb8-f902-56c1-8fec-d4d1ea22584a")
-		)
-		(pin "2"
-			(uuid "193ed023-0d0d-57c5-8c6b-c1febb751392")
-		)
-		(instances
-			(project "Decodificador_7S"
-				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
-					(reference "R14")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 106.68 92.71)
-			(xy 106.68 90.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d4663f2b-a08d-5765-b963-85b63c069487")
-	)
-	(label "BIN3"
-		(at 106.68 90.17 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "56a88edf-9cb3-596f-b4e5-170eb99b581e")
-	)
-	(wire
-		(pts
-			(xy 106.68 100.33)
-			(xy 106.68 102.87)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "22d2ac93-0f70-55d2-a5b8-546b645247a2")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 114.3 96.52 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a0d2f89d-3137-5442-aae1-1e9291c6cdcf")
-		(property "Reference" "R23"
-			(at 115.57 95.25 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "4.7k"
-			(at 115.57 97.79 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 114.3 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 114.3 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 114.3 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e22d84a6-54bf-5aa5-8693-5b11245ad61a")
-		)
-		(pin "2"
-			(uuid "63b405a2-48e8-5465-83f3-599337de25fc")
-		)
-		(instances
-			(project "Decodificador_7S"
-				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
-					(reference "R23")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 114.3 92.71)
-			(xy 114.3 90.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bb7f2de7-2a1b-5f07-a3f0-4314db5c1a01")
-	)
-	(label "SEL"
-		(at 114.3 90.17 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "067c5995-dcbf-50b3-af75-b205986ef667")
-	)
-	(wire
-		(pts
-			(xy 114.3 100.33)
-			(xy 114.3 102.87)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cde23275-eb6c-518f-a5e4-cc8a387ce6ac")
-	)
-	(wire
-		(pts
-			(xy 83.82 102.87)
-			(xy 91.44 102.87)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f3d5cf9f-d309-5923-833b-6208ae0a46d1")
-	)
-	(wire
-		(pts
-			(xy 91.44 102.87)
-			(xy 99.06 102.87)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e4bea991-a058-5f44-a959-9d32f37ed747")
-	)
-	(wire
-		(pts
-			(xy 99.06 102.87)
-			(xy 106.68 102.87)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "84fa3fb3-5db1-5da7-b337-8083177af5f2")
-	)
-	(wire
-		(pts
-			(xy 106.68 102.87)
-			(xy 114.3 102.87)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7a9a223b-c13b-5b30-896a-6645626dbc7a")
-	)
-	(junction
-		(at 91.44 102.87)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "409ceb9f-6bc2-5ae3-b78a-5c133b122d23")
-	)
-	(junction
-		(at 99.06 102.87)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "2a762bfd-6693-541b-98f0-211bee82cdca")
-	)
-	(junction
-		(at 106.68 102.87)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "dd530728-599a-59a7-b2a7-5dd7335d8bff")
-	)
-	(wire
-		(pts
-			(xy 83.82 102.87)
-			(xy 83.82 105.41)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "28ca6fdf-6188-5577-baa1-86c07f371c73")
-	)
-	(junction
-		(at 83.82 102.87)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "bbc2cbdf-f7cc-5149-99d9-5edcc4c90758")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 83.82 105.41 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "227ec5b4-c05c-54da-91e0-f1f89a61f086")
-		(property "Reference" "#PWR004"
-			(at 86.36 102.87 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 83.82 109.22 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 83.82 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 83.82 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 83.82 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c3bcd7c8-d502-5f98-850a-7bf0bcf3a552")
-		)
-		(instances
-			(project "Decodificador_7S"
-				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
-					(reference "#PWR004")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(text "Codificador decimal a binario (solo compuertas OR de 2 entradas)"
-		(exclude_from_sim no)
-		(at 185.42 25.4 0)
-		(effects
-			(font
-				(size 1.8 1.8)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "de937c69-2c59-5bcc-bddd-0960e6df5b07")
-	)
-	(text "ENC0 = D1 + D3 + D5 + D7 + D9"
-		(exclude_from_sim no)
-		(at 185.42 30.48 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "abe1b313-9498-586e-9696-8765e6fec15d")
-	)
 	(symbol
 		(lib_id "Decodificador_7S:74HC32")
-		(at 203.2 39.37 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "4982201b-d3fb-59a0-854d-c894cb14f271")
-		(property "Reference" "U1"
-			(at 196.85 33.02 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "74HC32"
-			(at 203.835 33.02 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Package_DIP:DIP-14_W7.62mm"
-			(at 203.2 39.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74hc32.pdf"
-			(at 203.2 39.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Cuatro OR de 2 entradas, salidas de 4 mA"
-			(at 203.2 39.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "SN74HC32N"
-			(at 203.2 39.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Texas Instruments"
-			(at 203.2 39.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "32ac7923-95e0-5eb0-8880-5dbe7cc3b18c")
-		)
-		(pin "2"
-			(uuid "140fe736-5a53-5dac-9f69-a0a45f617a43")
-		)
-		(pin "3"
-			(uuid "3e24cbfd-8875-58a4-ba32-5dcc3b604664")
-		)
-		(instances
-			(project "Decodificador_7S"
-				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
-					(reference "U1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Decodificador_7S:74HC32")
-		(at 203.2 52.07 0)
-		(unit 2)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "95141dd1-b32b-5ed8-aafb-ce681383e1d5")
-		(property "Reference" "U1"
-			(at 196.85 45.72 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "74HC32"
-			(at 203.835 45.72 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Package_DIP:DIP-14_W7.62mm"
-			(at 203.2 52.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74hc32.pdf"
-			(at 203.2 52.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Cuatro OR de 2 entradas, salidas de 4 mA"
-			(at 203.2 52.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "SN74HC32N"
-			(at 203.2 52.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Texas Instruments"
-			(at 203.2 52.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "4"
-			(uuid "76c37265-c569-5f71-988e-a484dbc16da5")
-		)
-		(pin "5"
-			(uuid "0c2abcfc-57fc-57f5-b39f-7b67e6e398c8")
-		)
-		(pin "6"
-			(uuid "5568d551-67eb-5994-84d9-352e05428ecc")
-		)
-		(instances
-			(project "Decodificador_7S"
-				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
-					(reference "U1")
-					(unit 2)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 195.58 36.83)
-			(xy 193.04 36.83)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "47f5ea6b-3b5a-5bf2-827c-8fbeb5950995")
-	)
-	(label "D1"
-		(at 193.04 36.83 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "349f0510-de43-5c1e-a994-fb421c88d401")
-	)
-	(wire
-		(pts
-			(xy 195.58 41.91)
-			(xy 193.04 41.91)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "375a7e01-60e7-59c6-9fee-400cc7de2732")
-	)
-	(label "D3"
-		(at 193.04 41.91 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "13a64f95-7ab9-5460-90b9-d11b9ee9ca40")
-	)
-	(wire
-		(pts
-			(xy 195.58 49.53)
-			(xy 193.04 49.53)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "02ffa257-92c1-53df-975f-089b52d5c540")
-	)
-	(label "D5"
-		(at 193.04 49.53 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "ed1ab283-874e-5161-a838-462d1a9d1fb7")
-	)
-	(wire
-		(pts
-			(xy 195.58 54.61)
-			(xy 193.04 54.61)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "33edf526-f160-5457-af47-a0500d97f08f")
-	)
-	(label "D7"
-		(at 193.04 54.61 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "d58af256-f342-5ddb-94f6-45559d0bacb4")
-	)
-	(symbol
-		(lib_id "Decodificador_7S:74HC32")
-		(at 241.3 45.72 0)
-		(unit 3)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "1151debe-7630-589b-964a-6f1da85051cb")
-		(property "Reference" "U1"
-			(at 234.95 39.37 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "74HC32"
-			(at 241.935 39.37 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Package_DIP:DIP-14_W7.62mm"
-			(at 241.3 45.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74hc32.pdf"
-			(at 241.3 45.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Cuatro OR de 2 entradas, salidas de 4 mA"
-			(at 241.3 45.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "SN74HC32N"
-			(at 241.3 45.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Texas Instruments"
-			(at 241.3 45.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "8"
-			(uuid "83807188-57f6-5f41-be99-d271fd99a246")
-		)
-		(pin "9"
-			(uuid "19a8e191-d89b-501a-a5f7-234041c2a82f")
-		)
-		(pin "10"
-			(uuid "91bb9217-cbde-5e0e-834a-b857b5762ea1")
-		)
-		(instances
-			(project "Decodificador_7S"
-				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
-					(reference "U1")
-					(unit 3)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 210.82 39.37)
-			(xy 229.87 39.37)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "199eecf1-7dba-5874-8121-84f481642024")
-	)
-	(wire
-		(pts
-			(xy 229.87 39.37)
-			(xy 229.87 43.18)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4837b3d2-c50e-5a6b-974a-b84266f4dbca")
-	)
-	(wire
-		(pts
-			(xy 229.87 43.18)
-			(xy 233.68 43.18)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "138d8fb1-6e9a-583c-82ad-cf482c78a98a")
-	)
-	(wire
-		(pts
-			(xy 210.82 52.07)
-			(xy 229.87 52.07)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b2eab6ba-dd4f-5f9c-b95c-ed753baa4263")
-	)
-	(wire
-		(pts
-			(xy 229.87 52.07)
-			(xy 229.87 48.26)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5a53c1ab-81f1-5325-be5e-a927a3093fad")
-	)
-	(wire
-		(pts
-			(xy 229.87 48.26)
-			(xy 233.68 48.26)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0ccae230-1707-5fd1-b438-243c139914d1")
-	)
-	(symbol
-		(lib_id "Decodificador_7S:74HC32")
-		(at 279.4 48.26 0)
-		(unit 4)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "863bc007-c1e4-5aa3-b273-f8f85ee768a8")
-		(property "Reference" "U1"
-			(at 273.05 41.91 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "74HC32"
-			(at 280.035 41.91 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Package_DIP:DIP-14_W7.62mm"
-			(at 279.4 48.26 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74hc32.pdf"
-			(at 279.4 48.26 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Cuatro OR de 2 entradas, salidas de 4 mA"
-			(at 279.4 48.26 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "SN74HC32N"
-			(at 279.4 48.26 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Texas Instruments"
-			(at 279.4 48.26 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "11"
-			(uuid "f5f77620-f7f5-55c2-9df2-4fd23f2282da")
-		)
-		(pin "12"
-			(uuid "1172e2ad-b827-5bc5-9c05-b50cad1888d3")
-		)
-		(pin "13"
-			(uuid "c1c6e710-dce0-5986-bae8-1cc0412c5ffd")
-		)
-		(instances
-			(project "Decodificador_7S"
-				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
-					(reference "U1")
-					(unit 4)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 248.92 45.72)
-			(xy 267.97 45.72)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "148cda3c-4131-5a39-8414-483c7ff92d3a")
-	)
-	(wire
-		(pts
-			(xy 267.97 45.72)
-			(xy 271.78 45.72)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "683a3e6d-4221-524c-9a3e-e19e120f04a2")
-	)
-	(wire
-		(pts
-			(xy 271.78 50.8)
-			(xy 269.24 50.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d2d03974-4e38-58ed-a2f6-3208bb41310d")
-	)
-	(label "D9"
-		(at 269.24 50.8 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "2331b474-fc21-5de3-8902-49ba12f88616")
-	)
-	(wire
-		(pts
-			(xy 287.02 48.26)
-			(xy 289.56 48.26)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cee8e4d7-e997-5d13-b923-b5e0d9b20c8d")
-	)
-	(hierarchical_label "ENC0"
-		(shape output)
-		(at 289.56 48.26 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "6a32557b-ce02-5dc4-a660-749a2d08a19a")
-	)
-	(text "ENC1 = D2 + D3 + D6 + D7"
-		(exclude_from_sim no)
-		(at 185.42 68.58 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "f92eb226-fba4-5608-aeb0-e37d06a746b4")
-	)
-	(symbol
-		(lib_id "Decodificador_7S:74HC32")
-		(at 203.2 77.47 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "268987e9-35f9-5492-bacf-277bc3c6c532")
-		(property "Reference" "U2"
-			(at 196.85 71.12 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "74HC32"
-			(at 203.835 71.12 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Package_DIP:DIP-14_W7.62mm"
-			(at 203.2 77.47 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74hc32.pdf"
-			(at 203.2 77.47 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Cuatro OR de 2 entradas, salidas de 4 mA"
-			(at 203.2 77.47 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "SN74HC32N"
-			(at 203.2 77.47 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Texas Instruments"
-			(at 203.2 77.47 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e1a82ad8-4139-5223-8d8f-d78475ee178e")
-		)
-		(pin "2"
-			(uuid "5f155522-08ff-5067-89f3-c777bbbbc349")
-		)
-		(pin "3"
-			(uuid "6da39e7f-45ef-5176-806c-ba290f60e870")
-		)
-		(instances
-			(project "Decodificador_7S"
-				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
-					(reference "U2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Decodificador_7S:74HC32")
-		(at 203.2 90.17 0)
-		(unit 2)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "48b11f35-d3dd-5681-95dc-170817f6803e")
-		(property "Reference" "U2"
-			(at 196.85 83.82 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "74HC32"
-			(at 203.835 83.82 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Package_DIP:DIP-14_W7.62mm"
-			(at 203.2 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74hc32.pdf"
-			(at 203.2 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Cuatro OR de 2 entradas, salidas de 4 mA"
-			(at 203.2 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "SN74HC32N"
-			(at 203.2 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Texas Instruments"
-			(at 203.2 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "4"
-			(uuid "d1ec5a13-5d16-54b7-891d-492cee221e6c")
-		)
-		(pin "5"
-			(uuid "be5c1109-c723-5248-b522-3414f3b44338")
-		)
-		(pin "6"
-			(uuid "80d9c08d-8e96-528e-9b6c-b72e05d73f99")
-		)
-		(instances
-			(project "Decodificador_7S"
-				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
-					(reference "U2")
-					(unit 2)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 195.58 74.93)
-			(xy 193.04 74.93)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1e5be5fc-a700-5946-b69b-ccb9cbf4d038")
-	)
-	(label "D2"
-		(at 193.04 74.93 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "efe79efa-40c9-50af-867d-d66859c42415")
-	)
-	(wire
-		(pts
-			(xy 195.58 80.01)
-			(xy 193.04 80.01)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fb697f72-9cd0-5f9c-bba9-ca09b5965eff")
-	)
-	(label "D3"
-		(at 193.04 80.01 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "c92a447b-c787-5c08-837d-3f458a30f85c")
-	)
-	(wire
-		(pts
-			(xy 195.58 87.63)
-			(xy 193.04 87.63)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e7efa75d-4926-5de8-b405-0a8fb27fa5ae")
-	)
-	(label "D6"
-		(at 193.04 87.63 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "3d36dff1-0435-5e68-8341-cd1090406cb6")
-	)
-	(wire
-		(pts
-			(xy 195.58 92.71)
-			(xy 193.04 92.71)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1acbc2c4-3ff3-5199-a1b7-466ecf072fc3")
-	)
-	(label "D7"
-		(at 193.04 92.71 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "32ce1e4b-1360-5f36-bb06-cdcc49826d42")
-	)
-	(symbol
-		(lib_id "Decodificador_7S:74HC32")
-		(at 241.3 83.82 0)
-		(unit 3)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "6cb18e7c-5686-5cde-8775-da0832a2056e")
-		(property "Reference" "U2"
-			(at 234.95 77.47 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "74HC32"
-			(at 241.935 77.47 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Package_DIP:DIP-14_W7.62mm"
-			(at 241.3 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74hc32.pdf"
-			(at 241.3 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Cuatro OR de 2 entradas, salidas de 4 mA"
-			(at 241.3 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "SN74HC32N"
-			(at 241.3 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Texas Instruments"
-			(at 241.3 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "8"
-			(uuid "b5f4b0e1-f7ad-5086-984c-1a5af32c0861")
-		)
-		(pin "9"
-			(uuid "f047724e-0c45-5a82-a0a8-9b1ad3f51de4")
-		)
-		(pin "10"
-			(uuid "d1dec6b3-d5eb-58af-84c0-a53e3582c012")
-		)
-		(instances
-			(project "Decodificador_7S"
-				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
-					(reference "U2")
-					(unit 3)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 210.82 77.47)
-			(xy 229.87 77.47)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "dd280b61-9d0c-5c5a-8627-9ea19023dac5")
-	)
-	(wire
-		(pts
-			(xy 229.87 77.47)
-			(xy 229.87 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "de5797b3-a27d-51d4-90b4-0627b6fdbe22")
-	)
-	(wire
-		(pts
-			(xy 229.87 81.28)
-			(xy 233.68 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "39b3e4c2-198c-550b-9502-44adae2ca4a0")
-	)
-	(wire
-		(pts
-			(xy 210.82 90.17)
-			(xy 229.87 90.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "318f18b5-4de6-57ef-aea3-e6e6c5690c7b")
-	)
-	(wire
-		(pts
-			(xy 229.87 90.17)
-			(xy 229.87 86.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c3999ecd-5f0d-5264-ae8e-d76af03969b4")
-	)
-	(wire
-		(pts
-			(xy 229.87 86.36)
-			(xy 233.68 86.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "46e93715-21ba-521a-adb2-c16cfd098991")
-	)
-	(wire
-		(pts
-			(xy 248.92 83.82)
-			(xy 251.46 83.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fd7d075a-06c9-5fbe-bcd5-82049ed201c5")
-	)
-	(hierarchical_label "ENC1"
-		(shape output)
-		(at 251.46 83.82 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "07a59eeb-56f3-5050-b3c7-ed00eb6cce2a")
-	)
-	(text "ENC2 = D4 + D5 + D6 + D7"
-		(exclude_from_sim no)
-		(at 185.42 106.68 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "ad768d46-6d17-5e00-9bf1-94c84c826476")
-	)
-	(symbol
-		(lib_id "Decodificador_7S:74HC32")
-		(at 203.2 115.57 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "809443ca-9199-57ab-9443-0b52fd7afda1")
-		(property "Reference" "U3"
-			(at 196.85 109.22 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "74HC32"
-			(at 203.835 109.22 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Package_DIP:DIP-14_W7.62mm"
-			(at 203.2 115.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74hc32.pdf"
-			(at 203.2 115.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Cuatro OR de 2 entradas, salidas de 4 mA"
-			(at 203.2 115.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "SN74HC32N"
-			(at 203.2 115.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Texas Instruments"
-			(at 203.2 115.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "6ad62fae-f647-5819-ae16-af8025ad1c9f")
-		)
-		(pin "2"
-			(uuid "76115574-6696-52df-a80c-21d353e74e43")
-		)
-		(pin "3"
-			(uuid "c1de3523-659a-5ced-8e24-dd6460b67a8e")
-		)
-		(instances
-			(project "Decodificador_7S"
-				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
-					(reference "U3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Decodificador_7S:74HC32")
-		(at 203.2 128.27 0)
+		(at 203.2 119.38 0)
 		(unit 2)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7295,7 +7882,7 @@
 		(dnp no)
 		(uuid "e94a5c44-8025-5c8f-9d50-f84533f1917a")
 		(property "Reference" "U3"
-			(at 196.85 121.92 0)
+			(at 196.85 113.03 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7306,7 +7893,7 @@
 			)
 		)
 		(property "Value" "74HC32"
-			(at 203.835 121.92 0)
+			(at 203.835 113.03 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7317,7 +7904,7 @@
 			)
 		)
 		(property "Footprint" "Package_DIP:DIP-14_W7.62mm"
-			(at 203.2 128.27 0)
+			(at 203.2 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7328,7 +7915,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74hc32.pdf"
-			(at 203.2 128.27 0)
+			(at 203.2 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7339,7 +7926,7 @@
 			)
 		)
 		(property "Description" "Cuatro OR de 2 entradas, salidas de 4 mA"
-			(at 203.2 128.27 0)
+			(at 203.2 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7350,7 +7937,7 @@
 			)
 		)
 		(property "MPN" "SN74HC32N"
-			(at 203.2 128.27 0)
+			(at 203.2 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7361,7 +7948,7 @@
 			)
 		)
 		(property "Manufacturer" "Texas Instruments"
-			(at 203.2 128.27 0)
+			(at 203.2 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7380,6 +7967,39 @@
 		(pin "6"
 			(uuid "eaac93b3-709f-5717-9e49-c63d929f1041")
 		)
+		(pin "1"
+			(uuid "8a4f9697-b4cf-4931-8208-43cd821e9b35")
+		)
+		(pin "2"
+			(uuid "b3bb8243-108e-4eb8-8b2b-4568763aeec8")
+		)
+		(pin "3"
+			(uuid "756fb46f-ecde-4670-aa58-8e270f1f8025")
+		)
+		(pin "8"
+			(uuid "b6a3ca77-321d-4df5-90a0-af977d9eed03")
+		)
+		(pin "9"
+			(uuid "31e009c1-ed66-4047-b029-c8fc69d11aee")
+		)
+		(pin "10"
+			(uuid "fb28b00b-5bcd-4748-8e19-e8f4c13d65d6")
+		)
+		(pin "11"
+			(uuid "854b221f-de3e-4889-9bea-5b4852348ab5")
+		)
+		(pin "12"
+			(uuid "9790c044-6bf7-4733-a86a-2947de1da168")
+		)
+		(pin "13"
+			(uuid "2f407100-5d20-48d5-b395-b8def44fab8d")
+		)
+		(pin "7"
+			(uuid "dc71bcf4-2ead-4bfa-b9e0-9435d9160393")
+		)
+		(pin "14"
+			(uuid "be2c4022-4e26-4946-b830-1c70c70c5bc8")
+		)
 		(instances
 			(project "Decodificador_7S"
 				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
@@ -7389,476 +8009,4 @@
 			)
 		)
 	)
-	(wire
-		(pts
-			(xy 195.58 113.03)
-			(xy 193.04 113.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d081fc53-a28d-5ff9-9c85-84cd08bafbfb")
-	)
-	(label "D4"
-		(at 193.04 113.03 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "08723c24-c8a2-5e09-a0c2-e1f48d9de88c")
-	)
-	(wire
-		(pts
-			(xy 195.58 118.11)
-			(xy 193.04 118.11)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0bc233c7-2d4a-507e-be0d-5dd1952d9e1c")
-	)
-	(label "D5"
-		(at 193.04 118.11 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "f4566ea8-a858-5a43-8c48-7063d0454ab1")
-	)
-	(wire
-		(pts
-			(xy 195.58 125.73)
-			(xy 193.04 125.73)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1c30dacb-b232-503a-8c9b-74af770788eb")
-	)
-	(label "D6"
-		(at 193.04 125.73 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "a96e907e-e03c-5783-8d88-7481a780efb6")
-	)
-	(wire
-		(pts
-			(xy 195.58 130.81)
-			(xy 193.04 130.81)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "48307226-48f7-56f3-90aa-468312951160")
-	)
-	(label "D7"
-		(at 193.04 130.81 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "1803726c-1521-592a-aa67-2c8a905157fd")
-	)
-	(symbol
-		(lib_id "Decodificador_7S:74HC32")
-		(at 241.3 121.92 0)
-		(unit 3)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "231a26da-abca-545a-9f3b-b29f479e2091")
-		(property "Reference" "U3"
-			(at 234.95 115.57 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "74HC32"
-			(at 241.935 115.57 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Package_DIP:DIP-14_W7.62mm"
-			(at 241.3 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74hc32.pdf"
-			(at 241.3 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Cuatro OR de 2 entradas, salidas de 4 mA"
-			(at 241.3 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "SN74HC32N"
-			(at 241.3 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Texas Instruments"
-			(at 241.3 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "8"
-			(uuid "731ebc6d-612e-5ca1-b08b-5e1cbddd2785")
-		)
-		(pin "9"
-			(uuid "a911b753-a150-553a-aa6d-58a87f182e36")
-		)
-		(pin "10"
-			(uuid "812c4d7f-decb-50d5-b036-b5aedfcbe7dc")
-		)
-		(instances
-			(project "Decodificador_7S"
-				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
-					(reference "U3")
-					(unit 3)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 210.82 115.57)
-			(xy 229.87 115.57)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4a204641-5918-5ecf-a3be-60b0983fd91e")
-	)
-	(wire
-		(pts
-			(xy 229.87 115.57)
-			(xy 229.87 119.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "727914a1-88e2-56c4-8ee2-d9e446eb8109")
-	)
-	(wire
-		(pts
-			(xy 229.87 119.38)
-			(xy 233.68 119.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b4d73c3c-8a40-58e9-a648-df9104342a74")
-	)
-	(wire
-		(pts
-			(xy 210.82 128.27)
-			(xy 229.87 128.27)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "33f600e4-fea8-59f0-baf6-895ca3cc77be")
-	)
-	(wire
-		(pts
-			(xy 229.87 128.27)
-			(xy 229.87 124.46)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5232ad2b-6fbe-5076-83c6-3d1426e20335")
-	)
-	(wire
-		(pts
-			(xy 229.87 124.46)
-			(xy 233.68 124.46)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "25585ea2-a09f-5950-af74-f00769d85b6f")
-	)
-	(wire
-		(pts
-			(xy 248.92 121.92)
-			(xy 251.46 121.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "becefed3-3599-53d4-9f60-f86d44b777b1")
-	)
-	(hierarchical_label "ENC2"
-		(shape output)
-		(at 251.46 121.92 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "ecf85ee3-0d78-55a8-bc5b-ca0d42555d1c")
-	)
-	(text "ENC3 = D8 + D9"
-		(exclude_from_sim no)
-		(at 185.42 139.7 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "61728229-2f09-5acc-befd-03545669dae7")
-	)
-	(symbol
-		(lib_id "Decodificador_7S:74HC32")
-		(at 203.2 149.86 0)
-		(unit 4)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "5ab9d348-341a-5b53-bda2-f4db9f1f7f7d")
-		(property "Reference" "U2"
-			(at 196.85 143.51 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "74HC32"
-			(at 203.835 143.51 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Package_DIP:DIP-14_W7.62mm"
-			(at 203.2 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74hc32.pdf"
-			(at 203.2 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Cuatro OR de 2 entradas, salidas de 4 mA"
-			(at 203.2 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "SN74HC32N"
-			(at 203.2 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Texas Instruments"
-			(at 203.2 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "11"
-			(uuid "71da8d10-21f8-5c47-8852-40650e420115")
-		)
-		(pin "12"
-			(uuid "96e01d73-f737-5f87-b74e-44e1cddbdeee")
-		)
-		(pin "13"
-			(uuid "c8b74475-6a3f-5388-b178-658515316026")
-		)
-		(instances
-			(project "Decodificador_7S"
-				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/d390fa95-67ba-5455-b7a2-436dffd96cf5"
-					(reference "U2")
-					(unit 4)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 195.58 147.32)
-			(xy 193.04 147.32)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "953aa6a2-a3f2-5d33-8443-011b0b547f75")
-	)
-	(label "D8"
-		(at 193.04 147.32 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "14f56466-45da-5c5d-bf07-e07ca25b937e")
-	)
-	(wire
-		(pts
-			(xy 195.58 152.4)
-			(xy 193.04 152.4)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "58c88f7a-bf43-5865-a922-8093b152c84c")
-	)
-	(label "D9"
-		(at 193.04 152.4 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "bdb0e56c-b8d6-5c8b-94e0-5d91b6e481a1")
-	)
-	(wire
-		(pts
-			(xy 210.82 149.86)
-			(xy 213.36 149.86)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8f049bbe-8593-5558-a05b-bbcdc7067c46")
-	)
-	(hierarchical_label "ENC3"
-		(shape output)
-		(at 213.36 149.86 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "c5acf858-842d-5ca2-bf61-b33b9689f479")
-	)
-	(text "D0 no entra a ninguna compuerta: el código del 0 es 0000, con todas las OR en bajo."
-		(exclude_from_sim no)
-		(at 185.42 172.72 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "6377ef30-82a1-563f-bd86-90cb98adcfdf")
-	)
-	(embedded_fonts no)
 )

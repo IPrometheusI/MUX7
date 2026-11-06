@@ -4,9 +4,10 @@
   generado/valores.tex       macros con los números de la validación
   generado/ecuaciones.tex    funciones de cada segmento, desde SEGMENTS de gen_sch.py
   generado/tabla_verdad.tex  tabla de verdad, desde MinTerms.txt
-  generado/tabla_*.tex       tablas de modelo y de esquinas
+  generado/tabla_*.tex       tablas de ejemplos de uso, modelo y esquinas
+  figuras/balance.tex        a dónde va la energía de la batería
   figuras/kmaps.tex          mapas de Karnaugh con los implicantes usados
-  figuras/display_spice.tex  lo que muestra el display según SPICE
+  figuras/display_spice.tex  lo que muestra el display según SPICE, con los ejemplos de uso
 """
 import ast
 import csv
@@ -73,13 +74,13 @@ with open(os.path.join(GEN, "ecuaciones.tex"), "w", encoding="utf8") as fh:
     fh.write("\\end{align}\n")
 
 with open(os.path.join(GEN, "tabla_verdad.tex"), "w", encoding="utf8") as fh:
-    fh.write("\\begin{tabular}{@{}c c c c c @{\\hspace{1.2em}} c c c c c c c@{}}\n\\toprule\n")
-    fh.write("Valor & $W$ & $X$ & $Y$ & $Z$ & $f_a$ & $f_b$ & $f_c$ & $f_d$ & $f_e$ & $f_f$ & $f_g$\\\\\n\\midrule\n")
+    fh.write("\\begin{tabular}{|c|c|c|c|c||c|c|c|c|c|c|c|}\n\\hline\n")
+    fh.write("Valor & $W$ & $X$ & $Y$ & $Z$ & $f_a$ & $f_b$ & $f_c$ & $f_d$ & $f_e$ & $f_f$ & $f_g$\\\\\\hline\n")
     for v in range(16):
         bits = " & ".join(str((v >> i) & 1) for i in (3, 2, 1, 0))
         segs = " & ".join(mt[s][v] for s in "abcdefg")
-        fh.write(f"{v:X} & {bits} & {segs}\\\\\n")
-    fh.write("\\bottomrule\n\\end{tabular}\n")
+        fh.write(f"{v:X} & {bits} & {segs}\\\\\\hline\n")
+    fh.write("\\end{tabular}\n")
 
 # ---------------------------------------------------------------- mapas de Karnaugh
 # Filas: WX; columnas: YZ.
@@ -194,7 +195,35 @@ for t_, segs in usos.values():
     if len(segs) > 1:
         lista = ", ".join(f"$f_{s}$" for s in segs[:-1]) + f" y $f_{segs[-1]}$"
         compartidos.append(f"${producto(t_[2])}$ en {lista}")
-fila_pico = max(jload("corregido_tipica.json")["filas"], key=lambda f_: f_["ibat"])
+filas_nom = jload("corregido_tipica.json")["filas"]
+fila_pico = max(filas_nom, key=lambda f_: f_["ibat"])
+por_etq = {f_["etq"]: f_ for f_ in filas_nom}
+
+
+# Regla del consumo: cada segmento encendido y cada interruptor cerrado suman una corriente fija.
+def cerrados(f_):
+    """Interruptores cerrados en un vector. En los decimales son D, SEL y los dos de BIN = 1010."""
+    return 4 if f_["sel"] else bin(f_["valor"]).count("1")
+
+
+I_SEG = (nom["i_seg_min"] + nom["i_seg_max"]) / 2
+I_SW = 5.0 / 4.7e3
+I_RESTO = sum(f_["ibat"] - len(f_["on"]) * I_SEG - cerrados(f_) * I_SW for f_ in filas_nom) / len(filas_nom)
+# La regla se publica con estos redondeos: se comprueba con ellos, no con los valores exactos
+regla = [round(x * 1e3, d) * 1e-3 for x, d in ((I_SEG, 2), (I_SW, 2), (I_RESTO, 1))]
+ERROR_REGLA = max(abs(f_["ibat"] - len(f_["on"]) * regla[0] - cerrados(f_) * regla[1] - regla[2]) for f_ in filas_nom)
+assert ERROR_REGLA < 0.05e-3, f"La regla de consumo se aleja {ERROR_REGLA * 1e3:.3f} mA de la simulación"
+
+# A dónde va la energía en el caso de mayor consumo
+leds_pico = sum(fila_pico["seg"].values())
+VBAT_NOM, RBAT_NOM = M.ESQUINAS["tipica"]["VBAT"], M.ESQUINAS["tipica"]["RBAT"]
+BALANCE = [("Regulador VR1 (calor)", fila_pico["preg"]),
+           ("Segmentos y resistencias", leds_pico * fila_pico["vcc"]),
+           ("Pull-down y compuertas", (fila_pico["icc"] - leds_pico) * fila_pico["vcc"]),
+           ("Diodo D1 y batería", fila_pico["vd"] * fila_pico["ibat"] + fila_pico["ibat"] ** 2 * RBAT_NOM)]
+P_TOTAL = VBAT_NOM * fila_pico["ibat"]
+assert abs(sum(p for _, p in BALANCE) - P_TOTAL) / P_TOTAL < 0.01, "El balance de potencia no cierra"
+
 
 def ultimo_cambio(esq):
     """Último cruce del umbral en las salidas de segmento durante la transición de 7 a 8, en ns."""
@@ -246,6 +275,8 @@ mac = {
     "Redes": str(pcb["redes"]), "Pads": str(pcb["pads"]), "LongF": coma(pcb["long_F"]), "LongB": coma(pcb["long_B"]), "Segmentos": str(pcb["segmentos"]),
     "NetMayorMM": coma(senal[mayor]["mm"], 0), "NetMayorC": coma(cp_mayor * 1e12, 1), "PasosSim": f"{nom['pasos']:,}".replace(",", "\\,"),
     "VohTip": coma(dc["tip"]["voh"]), "VolTip": coma(dc["tip"]["vol"]), "VohMax": coma(dc["max"]["voh"]), "VolMax": coma(dc["max"]["vol"]), "IiDC": coma(abs(dc["tip"]["ii"]) * 1e6, 0),
+    "ISw": coma(I_SW * 1e3), "IResto": coma(I_RESTO * 1e3, 1), "IUno": coma(por_etq["BIN 1"]["ibat"] * 1e3, 1), "IOcho": coma(por_etq["BIN 8"]["ibat"] * 1e3, 1),
+    "PTotal": coma(P_TOTAL, 2),
 }
 with open(os.path.join(GEN, "valores.tex"), "w", encoding="utf8") as fh:
     for k, v in mac.items():
@@ -290,6 +321,52 @@ with open(os.path.join(GEN, "tabla_esquinas.tex"), "w", encoding="utf8") as fh:
         fh.write(f"{nombre} & " + " & ".join(vals) + "\\\\\n")
     fh.write("\\bottomrule\n\\end{tabular}\n")
 
+# A dónde va la energía: la gráfica del README, con fondo claro para el papel y a una columna
+COLORES_BALANCE = ("3987E5", "D95926", "199E70", "C98500")
+ANCHO_B, PAD_B, GAP_B = 88.0, 3.0, 0.5
+Y1_BARRA, Y0_BARRA = -13.5, -19.0
+with open(os.path.join(FIG, "balance.tex"), "w", encoding="utf8") as fh:
+    fh.write("% Generado por generar.py desde los resultados de SPICE. Ancho: una columna (IEEE).\n"
+             "\\documentclass[border=1pt]{standalone}\n\\usepackage[T1]{fontenc}\n\\input{preamble.tex}\n\\renewcommand{\\sfdefault}{phv}\n")
+    for k, c_ in enumerate(COLORES_BALANCE):
+        fh.write(f"\\definecolor{{serie{k}}}{{HTML}}{{{c_}}}\n")
+    fh.write("\\begin{document}\n\\sffamily\n\\begin{tikzpicture}[x=1mm,y=1mm]\n")
+    fh.write(f"\\draw[gray!40,line width=0.4pt,rounded corners=2mm] (0,0) rectangle ({ANCHO_B},-31.5);\n")
+    fh.write(f"\\node[anchor=north west,inner sep=0,font=\\footnotesize\\bfseries] at ({PAD_B},-3) {{A dónde va la energía de la batería}};\n")
+    fh.write(f"\\node[anchor=north west,inner sep=0,font=\\scriptsize,text=black!60] at ({PAD_B},-7.2) "
+             f"{{Mayor consumo: D8, {fila_pico['ibat'] * 1e3:.0f}\\,mA desde {VBAT_NOM:.0f}\\,V.}};\n")
+    fh.write(f"\\node[anchor=north east,inner sep=0,font=\\LARGE\\bfseries] at ({ANCHO_B - PAD_B},-3) {{{coma_t(P_TOTAL)}\\,W}};\n")
+    util = ANCHO_B - 2 * PAD_B - GAP_B * (len(BALANCE) - 1)
+    x_b = PAD_B
+    for k, (nombre, p) in enumerate(BALANCE):
+        w_b = util * p / P_TOTAL
+        fh.write(f"\\fill[serie{k},rounded corners=0.7mm] ({x_b:.2f},{Y0_BARRA}) rectangle ({x_b + w_b:.2f},{Y1_BARRA});\n")
+        pct = f"{p / P_TOTAL * 100:.0f}\\,\\%"
+        if w_b > 6:
+            fh.write(f"\\node[anchor=west,inner sep=0,font=\\scriptsize\\bfseries,text=white] at ({x_b + 1.2:.2f},{(Y0_BARRA + Y1_BARRA) / 2}) {{{pct}}};\n")
+        else:   # no cabe dentro: va encima del tramo, con la tinta del texto
+            fh.write(f"\\node[anchor=south east,inner sep=0,font=\\tiny\\bfseries] at ({x_b + w_b:.2f},{Y1_BARRA + 0.5}) {{{pct}}};\n")
+        fila_l, col_l = k // 2, k % 2
+        x_l, y_l = PAD_B + col_l * 41.5, -23.2 - fila_l * 4.2
+        fh.write(f"\\fill[serie{k},rounded corners=0.3mm] ({x_l},{y_l - 0.9}) rectangle ({x_l + 1.8},{y_l + 0.9});\n")
+        fh.write(f"\\node[anchor=west,inner sep=0,font=\\scriptsize,text=black!80] at ({x_l + 2.8},{y_l}) {{{nombre}}};\n")
+        x_b += w_b + GAP_B
+    fh.write("\\end{tikzpicture}\n\\end{document}\n")
+
+# Ejemplos de uso: cada uno es un vector simulado, y se comprueba que muestra lo que dice el paper
+EJEMPLOS = [("BIN 5", "OFF", "B2, B0", "5", {"a", "c", "d", "f", "g"}),
+            ("BIN B", "OFF", "B3, B1, B0", "b", {"c", "d", "e", "f", "g"}),
+            ("DEC 7", "ON", "D7, B3, B1", "7.", {"a", "b", "c", "dp"}),
+            ("DEC 8", "ON", "D8, B3, B1", "8.", {"a", "b", "c", "d", "e", "f", "g", "dp"})]
+with open(os.path.join(GEN, "tabla_ejemplos.tex"), "w", encoding="utf8") as fh:
+    fh.write("\\begin{tabular}{|c|c|l|c|c|}\n\\hline\nEj. & $SEL$ & Otros cerrados & Se ve & Corriente (mA)\\\\\\hline\n")
+    for k, (etq, sel_, cierres, ve, segs) in enumerate(EJEMPLOS, 1):
+        f_ = por_etq[etq]
+        assert set(f_["on"]) == segs, (etq, f_["on"])
+        assert f_["ibat"] == fila_pico["ibat"] or etq != "DEC 8"
+        fh.write(f"{k} & {sel_} & {cierres} & {ve} & {coma_t(f_['ibat'] * 1e3, 1)}\\\\\\hline\n")
+    fh.write("\\end{tabular}\n")
+
 
 # --------------------------------------------------- lo que muestra el display según SPICE
 def glifo(on, x, y, w=0.30, h=0.56):
@@ -310,32 +387,23 @@ def leer_vec(n):
         return list(csv.DictReader(fh))
 
 
-TABLA_OK = {}
-for f_ in leer_vec("corregido_tipica"):
-    TABLA_OK[f_["etq"]] = f_["on"]
-
-filas_fig = [("Corregido", "corregido_tipica", ""), ("Error de U50", "u50_tipica", ""), ("Entrada flotante", "flotante_tipica", "")]
-paso = 0.56
-sep = 0.25
+# Ancho de una columna: la entrada binaria arriba, la decimal abajo y un recuadro en cada ejemplo de uso
+paso = 0.53
+alto_fila = 1.72
+ejemplo_de = {etq: k for k, (etq, *_) in enumerate(EJEMPLOS, 1)}
 with open(os.path.join(FIG, "display_spice.tex"), "w", encoding="utf8") as fh:
     fh.write("% Generado por generar.py desde los resultados de SPICE.\n\\documentclass[border=2pt]{standalone}\n\\input{preamble.tex}\n\\begin{document}\n\\begin{tikzpicture}\n")
-    for k, (nombre, arch, _) in enumerate(filas_fig):
-        y = -k * 1.08
-        fh.write(f"\\node[anchor=east,font=\\footnotesize,align=right] at (-0.15,{y + 0.28:.2f}) {{{nombre}}};\n")
-        for i, f_ in enumerate(leer_vec(arch)):
-            on = re.findall(r"dp|[a-g]", f_["on"])
-            x = i * paso + (sep if i >= 16 else 0)
-            fh.write(glifo(set(on), x, y))
-            if f_["on"] != TABLA_OK[f_["etq"]]:
-                fh.write(f"\\draw[cbBlue,line width=0.8pt,rounded corners=1.5pt] ({x - 0.09:.3f},{y - 0.09:.3f}) rectangle ({x + 0.47:.3f},{y + 0.65:.3f});\n")
-    # encabezados
-    y = 0.92
-    for i in range(16):
-        fh.write(f"\\node[font=\\scriptsize] at ({i * paso + 0.15:.3f},{y - 0.14:.2f}) {{{i:X}}};\n")
-    for i in range(10):
-        fh.write(f"\\node[font=\\scriptsize] at ({(16 + i) * paso + sep + 0.15:.3f},{y - 0.14:.2f}) {{D{i}}};\n")
-    fh.write(f"\\node[font=\\footnotesize] at ({7.5 * paso + 0.15:.3f},{y + 0.2:.2f}) {{Entrada binaria (SEL = 0)}};\n")
-    fh.write(f"\\node[font=\\footnotesize] at ({20.5 * paso + sep + 0.15:.3f},{y + 0.2:.2f}) {{Entrada decimal (SEL = 1, BIN = A)}};\n")
+    for i, f_ in enumerate(leer_vec("corregido_tipica")):
+        decimal = i >= 16
+        col = i - 16 if decimal else i
+        x, y = col * paso, -alto_fila if decimal else 0
+        fh.write(glifo(set(re.findall(r"dp|[a-g]", f_["on"])), x, y))
+        fh.write(f"\\node[font=\\scriptsize] at ({x + 0.15:.3f},{y + 0.80:.2f}) {{{'D' + str(col) if decimal else format(col, 'X')}}};\n")
+        if f_["etq"] in ejemplo_de:
+            fh.write(f"\\draw[cbBlue,line width=0.7pt,rounded corners=1.5pt] ({x - 0.06:.3f},{y - 0.08:.3f}) rectangle ({x + 0.46:.3f},{y + 0.64:.3f});\n")
+            fh.write(f"\\node[font=\\tiny] at ({x + 0.20:.3f},{y - 0.20:.2f}) {{Ej.~{ejemplo_de[f_['etq']]}}};\n")
+    fh.write(f"\\node[anchor=west,font=\\footnotesize] at (-0.08,1.12) {{Entrada binaria ($SEL$ en OFF)}};\n")
+    fh.write(f"\\node[anchor=west,font=\\footnotesize] at (-0.08,{1.12 - alto_fila:.2f}) {{Entrada decimal ($SEL$ en ON y binaria fija en 1010)}};\n")
     fh.write("\\end{tikzpicture}\n\\end{document}\n")
 
 print("listo:", {k: mac[k] for k in ("NComb", "NDif", "NDifOrig", "ISegNom", "AsLen", "IccMaxAlt", "NetMayorMM", "NetMayorC", "NTerminos", "NUsos")})

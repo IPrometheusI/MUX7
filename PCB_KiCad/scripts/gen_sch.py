@@ -121,9 +121,9 @@ _pwr = {"n": 0}
 
 
 class Sheet:
-    def __init__(self, file, name, paper, title, page, sheet_uuid, comment=None):
+    def __init__(self, file, name, paper, title, page, sheet_uuid, comment=None, vertical=False):
         self.file, self.name, self.paper, self.title = file, name, paper, title
-        self.page, self.sheet_uuid = page, sheet_uuid
+        self.page, self.sheet_uuid, self.vertical = page, sheet_uuid, vertical
         self.path = "/" + ROOT_UUID + ("/" + sheet_uuid if sheet_uuid != ROOT_UUID else "")
         self.comment = comment
         self.items = []
@@ -256,16 +256,16 @@ class Sheet:
         if tie_x is not None and pts[0] < tie_x < pts[-1] and tie_x not in xs:
             self.junction(tie_x, y)
 
-    def gate(self, chip, unit, x, y, h=5.08):
+    def gate(self, chip, unit, x, y, h=5.08, rotulo=None):
         typ = CHIPS[chip]
+        rx, ry = rotulo if rotulo else (x - 6.35, y - h - 1.27)
         return self.place(f"{LIB}:{typ}", chip, unit, x, y, value=typ, fp=FP_DIP,
-                          ref_at=(x - 6.35, y - h - 1.27), val_at=(x + 0.635, y - h - 1.27),
-                          ref_j="left", val_j="left")
+                          ref_at=(rx, ry), val_at=(rx + 6.985, ry), ref_j="left", val_j="left")
 
     # ----- serializacion
     def save(self, extra=None):
         d = ["kicad_sch", ["version", 20260306], ["generator", Q("eeschema")], ["generator_version", Q("10.0")],
-             ["uuid", Q(self.sheet_uuid)], ["paper", Q(self.paper)]]
+             ["uuid", Q(self.sheet_uuid)], ["paper", Q(self.paper)] + (["portrait"] if self.vertical else [])]
         tb = ["title_block", ["title", Q(self.title)], ["date", Q(DATE)], ["rev", Q(REV)],
               ["company", Q("Tecnológico de Costa Rica - EL-3307 Diseño Lógico")]]
         # El cajetín no recorta el texto: se reparte en sus filas, y la fila 1 es la de abajo
@@ -342,13 +342,57 @@ SEGMENTS = [
 ]
 
 
+# Nota y rótulo de cada AND de salida, como se ubicaron a mano en KiCad: (nota, x, y, x del rótulo, y del rótulo).
+# El salto de línea final también viene de ahí: con la justificación inferior, sube el texto una línea.
+ROTULOS_AND = {
+    "a": ("Segmento A\n", 138.43, 52.07, 141.605, 39.878),
+    "b": ("Segmento B\n", 138.43, 105.41, 141.859, 93.472),
+    "c": ("Segmento C\n", 138.43, 141.986, 141.859, 130.81),
+    "d": ("Segmento D\n", 138.684, 176.784, 141.859, 164.592),
+    "e": ("Segmento E\n", 138.684, 197.866, 141.859, 186.69),
+    "f": ("Segmento F", 138.43, 219.964, 141.859, 207.518),
+    "g": ("Segmento G\n", 138.43, 236.22, 141.859, 224.79),
+}
+
+
 def termino_red(chip, unit):
     n = next(k for k, v in T.items() if v[0] == chip and v[1] == unit)
     return f"T{n}"
 
 
-def literal_txt(x):
-    return "~{" + x[0] + "}" if x.endswith("_N") else x
+def asignar_canal(salidas, tomas, primera_local):
+    """Reparte las redes T en columnas verticales del canal entre las NAND y las AND.
+
+    salidas: {n: y de la salida de la NAND}; tomas: {n: [y de cada pin de AND]}.
+    Las redes compartidas van a la izquierda y las locales desde primera_local. Entre las locales, la de
+    menor recorrido queda más a la izquierda: así las de un mismo embudo no se cruzan.
+    Dos redes no pueden usar la misma columna si sus tramos se tocan. Una salida y una toma ajena tampoco
+    pueden caer en la misma línea, porque se pisarían: quien coloca las AND debe evitarlo.
+    """
+    for n, y in salidas.items():
+        for m, ys in tomas.items():
+            assert m == n or y not in ys, f"La salida de T{n} y una toma de T{m} comparten la línea y = {y}"
+
+    def tramo(n):
+        ys = tomas[n] + [salidas[n]]
+        return min(ys), max(ys)
+
+    con_tramo = [n for n in salidas if tramo(n)[0] != tramo(n)[1]]
+    compartidas = sorted((n for n in con_tramo if len(tomas[n]) > 1), key=lambda n: tramo(n)[0] - tramo(n)[1])
+    locales = sorted((n for n in con_tramo if len(tomas[n]) == 1), key=lambda n: (tramo(n)[1] - tramo(n)[0], n))
+    columna = {}
+
+    def cabe(n, c):
+        return not any(cm == c and tramo(n)[0] <= tramo(m)[1] + GRID and tramo(m)[0] <= tramo(n)[1] + GRID
+                       for m, cm in columna.items())
+
+    for k, grupo in ((0, compartidas), (primera_local, locales)):
+        for n in grupo:
+            c = k
+            while not cabe(n, c):
+                c += 1
+            columna[n] = c
+    return columna
 
 
 # ===================================================================== HOJA 2
@@ -461,22 +505,22 @@ def sheet_entradas():
     s.stub_hlabel(g4.output(), "ENC0", "output", left=False)
 
     # ENC1 = D2+D3+D6+D7 (M:U37)
-    c1 = enc_or4(g(83.82), ["D2", "D3", "D6", "D7"], [("U2", 1), ("U2", 2), ("U2", 3)], "ENC1 = D2 + D3 + D6 + D7")
+    c1 = enc_or4(g(78.74), ["D2", "D3", "D6", "D7"], [("U2", 1), ("U2", 2), ("U2", 3)], "ENC1 = D2 + D3 + D6 + D7")
     s.stub_hlabel(c1.output(), "ENC1", "output", left=False)
 
     # ENC2 = D4+D5+D6+D7 (M:U35)
-    c2 = enc_or4(g(121.92), ["D4", "D5", "D6", "D7"], [("U3", 1), ("U3", 2), ("U3", 3)], "ENC2 = D4 + D5 + D6 + D7")
+    c2 = enc_or4(g(113.03), ["D4", "D5", "D6", "D7"], [("U3", 1), ("U3", 2), ("U3", 3)], "ENC2 = D4 + D5 + D6 + D7")
     s.stub_hlabel(c2.output(), "ENC2", "output", left=False)
 
     # ENC3 = D8+D9 (M:U39)
-    s.text("ENC3 = D8 + D9", 185.42, g(149.86) - 10.16, 1.27, True)
-    g3 = s.gate("U2", 4, x0, g(149.86))
+    s.text("ENC3 = D8 + D9", 185.42, g(140.97) - 10.16, 1.27, True)
+    g3 = s.gate("U2", 4, x0, g(140.97))
     i3 = g3.inputs()
     s.stub_label(i3[0], "D8")
     s.stub_label(i3[1], "D9")
     s.stub_hlabel(g3.output(), "ENC3", "output", left=False)
 
-    s.text("D0 no entra a ninguna compuerta: el código del 0 es 0000, con todas las OR en bajo.", 185.42, g(172.72), 1.27)
+    s.text("D0 no entra a ninguna compuerta: el código del 0 es 0000, con todas las OR en bajo.", 184.912, 150.368, 1.27)
     s.save()
 
 
@@ -490,24 +534,24 @@ def sheet_mux():
     inv = s.gate("U7", 1, x, y)
     s.stub_hlabel(inv.inputs()[0], "SEL", "input", 5.08)
     ox, oy = inv.output()
-    s.wire(ox, oy, ox + 5.08, oy)
-    s.junction(ox + 5.08, oy)
-    s.wire(ox + 5.08, oy, ox + 10.16, oy)
-    s.label("SEL_N", ox + 10.16, oy, 0)
     # SEL con búfer: maneja el punto decimal y el MUX, y el pull-down de SEL carga un solo inversor
     x2 = g(120.65)
     dp = s.gate("U7", 6, x2, y)
-    s.wire(*dp.inputs()[0], ox + 5.08, oy)
+    s.path_wire((ox, oy), (ox + 10.16, oy), dp.inputs()[0])
+    s.label("SEL_N", ox + 10.16, oy, 0)
     s.stub_hlabel(dp.output(), "SEG_DP", "output", 5.08, left=False)
 
+    # Cuatro bits en una cuadrícula de 2 x 2: Z e Y arriba, X y W abajo
     s.text("MUX por bit. Salidas: W (bit 3), X, Y, Z (bit 0)", 40.64, 66.04, 1.8, True)
-    xa, xo = g(101.6), g(146.05)
-    xm = xo - 7.62 - 3.81
+    xa0, xo0 = g(57.15), g(101.6)
+    paso_x, paso_y = 76.2, 34.29
     slices = [("U4", 1, "U4", 2, "U4", 3, 0), ("U4", 4, "U5", 1, "U5", 2, 1),
               ("U5", 3, "U5", 4, "U6", 1, 2), ("U6", 2, "U6", 3, "U6", 4, 3)]
-    y0 = g(78.74)
+    y0 = g(80.01)
     for k, (c1, u1, c2, u2, c3, u3, b) in enumerate(slices):
-        ya = y0 + k * 44.45
+        xa, xo = g(xa0 + (k % 2) * paso_x), g(xo0 + (k % 2) * paso_x)
+        xm = xo - 7.62 - 3.81
+        ya = y0 + (k // 2) * paso_y
         a1 = s.gate(c1, u1, xa, g(ya))
         a2 = s.gate(c2, u2, xa, g(ya + 17.78))
         i1, i2 = a1.inputs(), a2.inputs()
@@ -525,50 +569,120 @@ def sheet_mux():
 
 # ===================================================================== HOJA 4
 def sheet_decod():
-    s = Sheet("decodificador.kicad_sch", "Decodificador", "A3", "Decodificador a 7 segmentos (cátodo común)", 4, S_DEC,
-              "Cada término es una NAND y cada salida una AND: la salida, activa en alto, enciende el segmento")
+    """Hoja compacta y cableada, en A4 vertical: los literales son rieles verticales, las NAND los tocan
+    en una sola columna y cada AND queda junto a sus términos. Todos los cables conservan su nombre.
 
-    s.text("Inversores del bus WXYZ", 25.4, 30.48, 1.8, True)
-    for n, (unit, y) in enumerate(zip((2, 3, 4, 5), (40.64, 52.07, 63.5, 74.93))):
-        gt = s.gate("U7", unit, g(45.72), g(y))
-        s.stub_hlabel(gt.inputs()[0], BUS[n], "input", 5.08)
-        s.stub_label(gt.output(), f"{BUS[n]}_N", left=False)
+    Las líneas de los inversores y las salidas de las NAND de 4 entradas caen en múltiplos de 2,54 mm, y las
+    entradas de las compuertas, en los impares de 1,27 mm. Por eso una entrada nunca comparte línea con ellas.
+    """
+    s = Sheet("decodificador.kicad_sch", "Decodificador", "A4", "Decodificador a 7 segmentos (cátodo común)", 4, S_DEC,
+              "Cada término es una NAND y cada salida una AND: la salida, activa en alto, enciende el segmento",
+              vertical=True)
+    x_hl, x_union, x_inv = 30.48, 33.02, 43.18
+    x_riel0, paso_riel = 58.42, 3.81
+    x_nand, y_fila0, paso_fila = 100.33, 27.94, 12.7
+    x_canal0, paso_canal = 114.3, 2.54
+    y_cabecera = 19.05
+    marca = 1.27      # los nombres van sobre el cable, a esta distancia del pin
 
-    s.text("Corrección respecto a Circuitos_Unidos.ms14:", 25.4, 88.9, 1.27, True)
-    s.text("la compuerta U50 de Multisim (aquí T7, segmento b)", 25.4, 92.71, 1.27)
-    s.text("tenía X_N en lugar de Y_N: el 5 se veía como 9.", 25.4, 96.52, 1.27)
-    s.text("Los términos que usan dos segmentos se comparten.", 25.4, 100.33, 1.27)
+    s.text("Inversores del bus WXYZ", x_hl, y_cabecera, 1.8, True)
+    s.text("Términos: Tn = NOT(producto)", g(83.82), y_cabecera, 1.8, True)
 
-    # Términos: columnas de NAND. Las de 4 entradas con menos literales repiten entradas.
-    s.text("Términos: Tn = NOT(producto)", g(83.82), 30.48, 1.8, True)
-    columnas = [g(109.22), g(186.69), g(264.16)]
-    y0, paso = g(43.18), g(36.83)
+    # Rieles de literales: W, W_N, X, X_N, Y, Y_N, Z, Z_N
+    orden = [lit + sufijo for lit in reversed(BUS) for sufijo in ("", "_N")]
+    riel = {lit: round(x_riel0 + k * paso_riel, 4) for k, lit in enumerate(orden)}
+    tomas_riel = {lit: [] for lit in orden}
+    llegada = {}
+
+    # Inversores: cada entrada sigue por arriba hacia su riel y su complemento sale por el centro
+    unidad = dict(zip(BUS, (2, 3, 4, 5)))
+    for k, lit in enumerate(reversed(BUS)):
+        y = g(33.02 + k * paso_fila)
+        gt = s.place(f"{LIB}:{CHIPS['U7']}", "U7", unidad[lit], x_inv, y, value=CHIPS["U7"], fp=FP_DIP,
+                     ref_at=(x_inv - 6.35, y + 5.08), val_at=(x_inv + 0.635, y + 5.08), ref_j="left", val_j="left")
+        entrada, salida = gt.inputs()[0], gt.output()
+        s.hlabel(lit, "input", x_hl, y, 180)
+        s.path_wire((x_hl, y), (x_union, y), entrada)
+        s.junction(x_union, y)
+        y_arriba = round(y - 5.08, 4)
+        s.path_wire((x_union, y), (x_union, y_arriba), (riel[lit] - marca, y_arriba), (riel[lit], y_arriba))
+        s.label(lit, riel[lit] - marca, y_arriba, 180)
+        s.path_wire(salida, (salida[0] + marca, y), (riel[lit + "_N"], y))
+        s.label(lit + "_N", salida[0] + marca, y, 0)
+        llegada[lit], llegada[lit + "_N"] = y_arriba, y
+
+    # Términos: una columna de NAND. Las de 4 entradas con menos literales repiten entradas.
+    salida_t = {}
+    y_fila = {}
+    alto_ref = 5.715    # deja la referencia sobre el número de pin, sin tocar la compuerta de arriba
     for n, (chip, unit, lits) in sorted(T.items()):
-        i = n - 1
-        x, y = columnas[i // 6], g(y0 + (i % 6) * paso)
-        tipo = CHIPS[chip]
-        entradas = 4 if tipo == "74HC20" else 3
-        h = 6.35 if entradas == 4 else 5.08
-        gt = s.gate(chip, unit, x, y + (h - 5.08), h)
+        y_fila[n] = round(y_fila0 + (n - 1) * paso_fila, 4)
+        centro = y_fila[n] if CHIPS[chip] == "74HC20" else round(y_fila[n] + GRID, 4)
+        gt = s.gate(chip, unit, x_nand, centro, alto_ref)
         pins = gt.inputs()
         conexion = list(lits) + [lits[-1]] * (len(pins) - len(lits))
-        for pin, lab in zip(pins, conexion):
-            s.stub_label(pin, lab)
-        s.stub_label(gt.output(), f"T{n}", left=False)
-        s.text(f"T{n}: NOT(" + " ".join(literal_txt(x_) for x_ in lits) + ")", x - 8.89, y + h + 6.35, 1.27)
+        for (px, py), lit in zip(pins, conexion):
+            s.path_wire((riel[lit], py), (px - marca, py), (px, py))
+            s.label(lit, px - marca, py, 180)
+            tomas_riel[lit].append(py)
+        salida_t[n] = gt.output()
+    for lit in orden:
+        s.bus_v(riel[lit], tomas_riel[lit], tie_y=llegada[lit])
 
-    # Salidas
-    s.text("Salidas: AND de los términos", g(342.9), 30.48, 1.8, True)
-    x, ytop = g(360.68), g(43.18)
-    for k, (seg, mt, out, terminos, (chip, unit)) in enumerate(SEGMENTS):
-        y = g(ytop + k * 30.48)
-        n = len(terminos)
-        h = 6.35 if n == 4 else 5.08
-        gt = s.gate(chip, unit, x, y + (h - 5.08), h)
-        for pin, term in zip(gt.inputs(), terminos):
-            s.stub_label(pin, termino_red(term[0], term[1]))
-        s.stub_hlabel(gt.output(), out, "output", left=False)
-        s.text(f"Segmento {seg}: se apaga en {mt}", x - 15.24, y + h + 5.08, 1.27)
+    # Salidas: cada AND se centra junto a los términos que estrena, sin bajar de la separación mínima
+    colocacion, tomas_t, y_previo, vistos = [], {n: [] for n in T}, None, set()
+    for seg, mt, out, terminos, (chip, unit) in SEGMENTS:
+        redes = [int(termino_red(t[0], t[1])[1:]) for t in terminos]
+        propios = [n for n in redes if n not in vistos] or redes
+        vistos.update(redes)
+        centro = sum(y_fila[n] for n in propios) / len(propios)
+        if y_previo is not None:
+            centro = max(centro, y_previo + 17.78)
+        impar = CHIPS[chip] == "74HC11"   # sus pines bajan de 2,54 en 2,54 desde el centro
+        centro = round(round((centro - (GRID if impar else 0)) / 2.54) * 2.54 + (GRID if impar else 0), 4)
+        # Un pin no puede quedar en la línea de la salida de otro término: se pisarían
+        while True:
+            pines = Inst(0, centro, 0, unit_pins(f"{LIB}:{CHIPS[chip]}", unit)).inputs()
+            if not any(salida_t[m][1] == py for (_, py), n in zip(pines, redes) for m in T if m != n):
+                break
+            centro = round(centro + 2.54, 4)
+        y_previo = centro
+        for (_, py), n in zip(pines, redes):
+            tomas_t[n].append(py)
+        colocacion.append((seg, mt, out, chip, unit, centro, redes))
+
+    n_compartidas = sum(len(v) > 1 for v in tomas_t.values())
+    columna = asignar_canal({n: p[1] for n, p in salida_t.items()}, tomas_t, n_compartidas)
+    x_columna = {n: round(x_canal0 + c * paso_canal, 4) for n, c in columna.items()}
+    x_pin_and = g(max(x_columna.values()) + 6.35)
+    x_and = round(x_pin_and + 7.62, 4)
+    s.text("Salidas: AND de los términos", x_pin_and, y_cabecera, 1.8, True)
+
+    for n, (xo, yo) in salida_t.items():
+        s.label(f"T{n}", xo + marca, yo, 0)
+        if n not in x_columna:        # la NAND y la AND quedan en línea: un solo tramo recto
+            s.path_wire((xo, yo), (xo + marca, yo), (x_pin_and - marca, yo), (x_pin_and, yo))
+            s.label(f"T{n}", x_pin_and - marca, yo, 180)
+            continue
+        xc = x_columna[n]
+        s.path_wire((xo, yo), (xo + marca, yo), (xc, yo))
+        s.bus_v(xc, tomas_t[n], tie_y=yo)
+        for y in tomas_t[n]:
+            s.path_wire((xc, y), (x_pin_and - marca, y), (x_pin_and, y))
+            s.label(f"T{n}", x_pin_and - marca, y, 180)
+
+    for seg, _, out, chip, unit, centro, _ in colocacion:
+        nota, x_nota, y_nota, x_rotulo, y_rotulo = ROTULOS_AND[seg]
+        gt = s.gate(chip, unit, x_and, centro, rotulo=(x_rotulo, y_rotulo))
+        s.stub_hlabel(gt.output(), out, "output", 5.08, left=False)
+        s.text(nota, x_nota, y_nota, 1.27)
+
+    # Notas al pie, a la izquierda del cajetín
+    x_nota, y_nota = 16.51, 267.208
+    s.text("Corrección respecto a Circuitos_Unidos.ms14:", x_nota, y_nota, 1.27, True)
+    s.text("la compuerta U50 de Multisim (aquí T7, segmento b)", x_nota, y_nota + 3.81, 1.27)
+    s.text("tenía X_N en lugar de Y_N: el 5 se veía como 9.", x_nota, y_nota + 7.62, 1.27)
+    s.text("Los términos que usan dos segmentos se comparten.", x_nota, y_nota + 11.43, 1.27)
     s.save()
 
 
@@ -605,12 +719,12 @@ def sheet_display():
     s.wire(c3[0], c3[1], bx, c3[1])
     s.wire(c8[0], c8[1], bx, c8[1])
     yy = sorted((c3[1], c8[1]))
-    s.wire(bx, yy[0] - 5.08, bx, yy[0])
     s.wire(bx, yy[0], bx, yy[1])
-    s.junction(bx, yy[0])
-    s.power("GND", bx, yy[0] - 5.08)
-    s.text("5101AS: cátodos 3 y 8 a GND. Un nivel alto en SEG_x enciende el segmento.", 38.1, 147.32, 1.27)
-    s.text("R15-R22: 1 kΩ, 1/4 W.", 38.1, 152.4, 1.27)
+    s.wire(bx, yy[1], bx, yy[1] + 2.54)
+    s.junction(bx, yy[1])
+    s.power("GND", bx, yy[1] + 2.54)
+    s.text("5101AS: cátodos 3 y 8 a GND. Un nivel alto en SEG_x enciende el segmento.", 133.604, 120.65, 1.27)
+    s.text("R15-R22: 1 kΩ, 1/4 W.", 133.604, 125.73, 1.27)
     s.save()
 
 
@@ -701,11 +815,11 @@ def sheet_alim():
         s.junction(gnd[0], cbot)
 
     # Compuertas libres
-    y_sp = g(y0 + 3 * dy + 7.62)
-    s.text("Compuertas libres: entradas a nivel fijo para no recoger ruido; salida sin conectar", 110.49, y_sp - 12.7, 1.8, True)
+    x_sp, y_sp = g(119.38), g(181.61)
+    s.text("Compuertas libres: entradas a nivel fijo para no recoger ruido; salida sin conectar", x_sp - 6.35, y_sp - 12.7, 1.8, True)
     for k, (chip, unit) in enumerate(SPARES):
         col, row = k % 6, k // 6
-        gx, gy = g(116.84 + col * 45.72), g(y_sp + row * 22.86)
+        gx, gy = g(x_sp + col * 45.72), g(y_sp + row * 22.86)
         gt = s.gate(chip, unit, gx, gy)
         typ = CHIPS[chip]
         low = typ == "74HC04"   # NOT con entrada en bajo deja la salida en alto
@@ -788,6 +902,9 @@ def sheet_root():
 
 
 def project_file():
+    # Si ya existe, se conserva: KiCad guarda ahí sus ajustes, como las reglas del ERC
+    if os.path.exists(os.path.join(OUT, PROJ + ".kicad_pro")):
+        return
     sheets = [[ROOT_UUID, "Root"], [S_ENC, "Entradas"], [S_MUX, "MUX"],
               [S_DEC, "Decodificador"], [S_DSP, "Display"], [S_PWR, "Alimentacion"]]
     base_class = {"bus_width": 12, "clearance": 0.2, "diff_pair_gap": 0.25, "diff_pair_via_gap": 0.25,

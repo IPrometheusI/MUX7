@@ -72,6 +72,28 @@
 					)
 				)
 			)
+			(property "MPN" "5101AS"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer" "XLITX Technology"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
 			(property "ki_keywords" "display LED 7-segment"
 				(at 0 0 0)
 				(show_name no)
@@ -108,12 +130,7 @@
 				)
 				(polyline
 					(pts
-						(xy -3.81 -0.508)
-						(xy 3.81 -0.508)
-						(xy 2.54 -8.128)
-						(xy -5.08 -8.128)
-						(xy -3.81 -0.508)
-						(xy -3.81 -0.508)
+						(xy -3.81 -0.508) (xy 3.81 -0.508) (xy 2.54 -8.128) (xy -5.08 -8.128) (xy -3.81 -0.508) (xy -3.81 -0.508)
 					)
 					(stroke
 						(width 0.254)
@@ -125,12 +142,7 @@
 				)
 				(polyline
 					(pts
-						(xy -2.54 8.128)
-						(xy 5.08 8.128)
-						(xy 3.81 0.508)
-						(xy -3.81 0.508)
-						(xy -2.54 8.128)
-						(xy -2.54 8.128)
+						(xy -2.54 8.128) (xy 5.08 8.128) (xy 3.81 0.508) (xy -3.81 0.508) (xy -2.54 8.128) (xy -2.54 8.128)
 					)
 					(stroke
 						(width 0.254)
@@ -335,24 +347,6 @@
 				)
 			)
 			(embedded_fonts no)
-			(property "MPN" "5101AS"
-				(at 0 0 0)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Manufacturer" "XLITX Technology"
-				(at 0 0 0)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
 		)
 		(symbol "Device:R"
 			(pin_numbers
@@ -576,12 +570,7 @@
 			(symbol "GND_0_1"
 				(polyline
 					(pts
-						(xy 0 0)
-						(xy 0 -1.27)
-						(xy 1.27 -1.27)
-						(xy 0 -2.54)
-						(xy -1.27 -1.27)
-						(xy 0 -1.27)
+						(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
 					)
 					(stroke
 						(width 0)
@@ -613,6 +602,1167 @@
 				)
 			)
 			(embedded_fonts no)
+		)
+	)
+	(text "R15-R22: 1 kΩ, 1/4 W."
+		(exclude_from_sim no)
+		(at 133.604 125.73 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "425025de-36a8-5129-bc35-6d1abd086f20")
+	)
+	(text "5101AS: cátodos 3 y 8 a GND. Un nivel alto en SEG_x enciende el segmento."
+		(exclude_from_sim no)
+		(at 133.604 120.65 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "fae6cdbd-4530-5146-aa04-d691cf4c478a")
+	)
+	(junction
+		(at 208.28 82.55)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5b698868-c863-4e6f-8d36-89521c742a64")
+	)
+	(wire
+		(pts
+			(xy 153.67 96.52) (xy 168.91 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "055729de-1887-5071-b65d-2e6394b116c9")
+	)
+	(wire
+		(pts
+			(xy 153.67 60.96) (xy 173.99 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0f99eee9-ba34-511b-91fd-96270c1a697e")
+	)
+	(wire
+		(pts
+			(xy 146.05 78.74) (xy 140.97 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1c769b47-2c32-5e71-a220-adbd068e598e")
+	)
+	(wire
+		(pts
+			(xy 171.45 105.41) (xy 171.45 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1f1bcc38-7962-5e8e-bf07-13a41b1a1d41")
+	)
+	(wire
+		(pts
+			(xy 171.45 92.71) (xy 177.8 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "231fd704-b0ef-5d27-bf4b-18caca82917e")
+	)
+	(wire
+		(pts
+			(xy 208.28 80.01) (xy 208.28 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "293d9904-7bb0-577d-8fb0-c502df034df4")
+	)
+	(wire
+		(pts
+			(xy 168.91 90.17) (xy 177.8 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "29461c20-4993-56e2-b6a5-f813f18adab8")
+	)
+	(wire
+		(pts
+			(xy 153.67 114.3) (xy 173.99 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "341d80b2-95db-5908-8fc3-0d1e5afb7930")
+	)
+	(wire
+		(pts
+			(xy 168.91 85.09) (xy 177.8 85.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3a7da268-6cd2-56b7-98dc-3ad42ba7e04d")
+	)
+	(wire
+		(pts
+			(xy 173.99 95.25) (xy 177.8 95.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "40ad6ea8-1af5-5e92-bb95-cd1cea433f0c")
+	)
+	(wire
+		(pts
+			(xy 171.45 82.55) (xy 177.8 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "40d327ae-52da-5877-bcbe-64590723d384")
+	)
+	(wire
+		(pts
+			(xy 153.67 105.41) (xy 171.45 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4ddd6290-894b-59f3-b0f8-2600e000aa6f")
+	)
+	(wire
+		(pts
+			(xy 173.99 60.96) (xy 173.99 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "50463abb-ead8-551b-b1b3-2cc3ae205fea")
+	)
+	(wire
+		(pts
+			(xy 146.05 60.96) (xy 140.97 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "533ab03c-07da-506d-845d-fa4c171a54af")
+	)
+	(wire
+		(pts
+			(xy 173.99 114.3) (xy 173.99 95.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "57fafbf4-1a85-57b7-9c6a-7848f7d4121a")
+	)
+	(wire
+		(pts
+			(xy 171.45 69.85) (xy 171.45 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "63f7a32d-f74c-5d9f-bfdb-bc5f3a490d32")
+	)
+	(wire
+		(pts
+			(xy 203.2 80.01) (xy 208.28 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6d4ed778-ddf2-5491-894e-b9bb26cddc87")
+	)
+	(wire
+		(pts
+			(xy 146.05 87.63) (xy 140.97 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6dc0159f-9636-54c3-bbca-f89fb8074e49")
+	)
+	(wire
+		(pts
+			(xy 153.67 87.63) (xy 177.8 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6f799315-0ee6-5254-a4c1-ca665946d13f")
+	)
+	(wire
+		(pts
+			(xy 146.05 105.41) (xy 140.97 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7eb8c6d0-bed5-57c6-ac5d-d025c857af26")
+	)
+	(wire
+		(pts
+			(xy 168.91 96.52) (xy 168.91 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7f9b5df8-ef4b-5db2-a901-0237d1d17912")
+	)
+	(wire
+		(pts
+			(xy 203.2 82.55) (xy 208.28 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8b8de465-bc53-5b8b-956b-39d12e695b51")
+	)
+	(wire
+		(pts
+			(xy 153.67 78.74) (xy 168.91 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a5aabba7-bd75-5a0a-8aa6-eedc4a360ed1")
+	)
+	(wire
+		(pts
+			(xy 173.99 80.01) (xy 177.8 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b6315bf4-73f0-587d-bf05-03354c197e34")
+	)
+	(wire
+		(pts
+			(xy 146.05 96.52) (xy 140.97 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "be678d95-4187-5621-9fea-ae66a88c65dd")
+	)
+	(wire
+		(pts
+			(xy 146.05 69.85) (xy 140.97 69.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c4a43030-1210-560e-961d-02cc357b5bcb")
+	)
+	(wire
+		(pts
+			(xy 146.05 114.3) (xy 140.97 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c5138d46-3c14-510f-a9d2-5ddd39eb0804")
+	)
+	(wire
+		(pts
+			(xy 168.91 78.74) (xy 168.91 85.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c9c26de7-f1e4-5d73-9c66-e5695f306e7e")
+	)
+	(wire
+		(pts
+			(xy 203.2 97.79) (xy 212.09 97.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cc73369c-8b34-58de-8a1a-701fd212bab6")
+	)
+	(wire
+		(pts
+			(xy 219.71 97.79) (xy 224.79 97.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dbf6cac8-6152-5f4e-a683-714a4e867acb")
+	)
+	(wire
+		(pts
+			(xy 208.28 85.09) (xy 208.28 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ea6d21a9-3e5b-48d7-b211-6ead173941c3")
+	)
+	(wire
+		(pts
+			(xy 153.67 69.85) (xy 171.45 69.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f1f91fe9-de94-51d9-b3a7-ae40ac82eb6b")
+	)
+	(hierarchical_label "SEG_B"
+		(shape input)
+		(at 140.97 69.85 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "2016bd41-7580-5ea9-9500-dc2abfb969d3")
+	)
+	(hierarchical_label "SEG_D"
+		(shape input)
+		(at 140.97 87.63 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "3e923e33-4cef-59a9-b5e0-d42410c99c43")
+	)
+	(hierarchical_label "SEG_E"
+		(shape input)
+		(at 140.97 96.52 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "4080db8c-fbac-53b1-bc45-155d2c2695a2")
+	)
+	(hierarchical_label "SEG_A"
+		(shape input)
+		(at 140.97 60.96 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "7d288563-addf-5934-8d49-b7ca2e3e35c9")
+	)
+	(hierarchical_label "SEG_DP"
+		(shape input)
+		(at 224.79 97.79 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b7170fa0-9f52-51a6-a782-644cb53c0972")
+	)
+	(hierarchical_label "SEG_F"
+		(shape input)
+		(at 140.97 105.41 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "bbd1d7e5-a3a4-5948-b7a1-9bd4ed9a9e3b")
+	)
+	(hierarchical_label "SEG_C"
+		(shape input)
+		(at 140.97 78.74 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c6045d2c-76b8-555f-b4d0-27f21540fb1a")
+	)
+	(hierarchical_label "SEG_G"
+		(shape input)
+		(at 140.97 114.3 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "d6e4adc7-a4cf-5f8f-872a-439361547415")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 149.86 78.74 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "24366ca8-5d82-5492-a771-5aa561e965a4")
+		(property "Reference" "R17"
+			(at 146.05 76.2 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1k"
+			(at 151.13 76.2 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 149.86 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 149.86 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 149.86 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c50497f1-539b-56da-ade8-d650d39a9fc2")
+		)
+		(pin "2"
+			(uuid "11311ce7-af33-5b4d-8e33-96b2be41d9ab")
+		)
+		(instances
+			(project "Decodificador_7S"
+				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/7cf504cb-6b90-5f45-a4ab-a61e6e85a850"
+					(reference "R17")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 149.86 60.96 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "42a84018-0c4f-5f3d-af6c-73e3272353dc")
+		(property "Reference" "R15"
+			(at 146.05 58.42 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1k"
+			(at 151.13 58.42 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 149.86 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 149.86 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 149.86 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4e2228da-10e9-5d73-b403-14d6abad8841")
+		)
+		(pin "2"
+			(uuid "7f9c875b-b48d-51d3-9337-b2bc88640fb4")
+		)
+		(instances
+			(project "Decodificador_7S"
+				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/7cf504cb-6b90-5f45-a4ab-a61e6e85a850"
+					(reference "R15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 149.86 96.52 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "686b03c0-fa15-5131-a59e-05873122da6a")
+		(property "Reference" "R19"
+			(at 146.05 93.98 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1k"
+			(at 151.13 93.98 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 149.86 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 149.86 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 149.86 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0edbc810-5e29-54f7-8f0a-6450f0419f10")
+		)
+		(pin "2"
+			(uuid "812f4186-b45e-5d8b-85a6-c65a95d40933")
+		)
+		(instances
+			(project "Decodificador_7S"
+				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/7cf504cb-6b90-5f45-a4ab-a61e6e85a850"
+					(reference "R19")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 149.86 87.63 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6b4ff83b-63ab-5e58-96a0-700ace0a9f05")
+		(property "Reference" "R18"
+			(at 146.05 85.09 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1k"
+			(at 151.13 85.09 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 149.86 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 149.86 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 149.86 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7de2a81e-bb73-5c04-8ee8-c1d5a04597cc")
+		)
+		(pin "2"
+			(uuid "9af068fc-babd-5c38-b713-c611a8259409")
+		)
+		(instances
+			(project "Decodificador_7S"
+				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/7cf504cb-6b90-5f45-a4ab-a61e6e85a850"
+					(reference "R18")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 149.86 69.85 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7bc65383-cf49-57b7-bab7-6bc9af59b869")
+		(property "Reference" "R16"
+			(at 146.05 67.31 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1k"
+			(at 151.13 67.31 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 149.86 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 149.86 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 149.86 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "de941498-210c-52bb-b03c-cda69872bc51")
+		)
+		(pin "2"
+			(uuid "34c4aa21-f8f2-5567-8348-51792b793746")
+		)
+		(instances
+			(project "Decodificador_7S"
+				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/7cf504cb-6b90-5f45-a4ab-a61e6e85a850"
+					(reference "R16")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 208.28 85.09 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7c2f0217-1a86-57d0-b05d-6a5d39ac1749")
+		(property "Reference" "#PWR005"
+			(at 210.82 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 208.28 88.9 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 208.28 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 208.28 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 208.28 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "25116d5d-4925-5781-8afe-f770982b3c0e")
+		)
+		(instances
+			(project "Decodificador_7S"
+				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/7cf504cb-6b90-5f45-a4ab-a61e6e85a850"
+					(reference "#PWR005")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 215.9 97.79 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c95c5002-9b30-5788-baab-bf10a36cbf74")
+		(property "Reference" "R22"
+			(at 212.09 95.25 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1k"
+			(at 217.17 95.25 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 215.9 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 215.9 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 215.9 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0435608d-dbd8-5b7f-b936-f20d45ecc2bc")
+		)
+		(pin "2"
+			(uuid "5721e7c3-729c-55c9-a749-4f02492054c9")
+		)
+		(instances
+			(project "Decodificador_7S"
+				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/7cf504cb-6b90-5f45-a4ab-a61e6e85a850"
+					(reference "R22")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 149.86 114.3 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "db17d4d7-f51b-5164-9c59-b351dac2266e")
+		(property "Reference" "R21"
+			(at 146.05 111.76 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1k"
+			(at 151.13 111.76 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 149.86 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 149.86 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 149.86 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "29428bb8-a3f4-5fa3-af71-5533f757e391")
+		)
+		(pin "2"
+			(uuid "6be4f25d-4731-5e16-b8b4-30c530aad525")
+		)
+		(instances
+			(project "Decodificador_7S"
+				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/7cf504cb-6b90-5f45-a4ab-a61e6e85a850"
+					(reference "R21")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 149.86 105.41 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "dc483821-bc18-581b-bae8-e6bf6f946024")
+		(property "Reference" "R20"
+			(at 146.05 102.87 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1k"
+			(at 151.13 102.87 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 149.86 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 149.86 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 149.86 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d91cf203-7c18-55a2-acaf-7f2bfd3105ac")
+		)
+		(pin "2"
+			(uuid "9f405b1b-263f-5f7f-836f-790cf6197e0c")
+		)
+		(instances
+			(project "Decodificador_7S"
+				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/7cf504cb-6b90-5f45-a4ab-a61e6e85a850"
+					(reference "R20")
+					(unit 1)
+				)
+			)
 		)
 	)
 	(symbol
@@ -742,1209 +1892,4 @@
 			)
 		)
 	)
-	(symbol
-		(lib_id "Device:R")
-		(at 149.86 60.96 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "42a84018-0c4f-5f3d-af6c-73e3272353dc")
-		(property "Reference" "R15"
-			(at 146.05 58.42 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "1k"
-			(at 151.13 58.42 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 149.86 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 149.86 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 149.86 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "4e2228da-10e9-5d73-b403-14d6abad8841")
-		)
-		(pin "2"
-			(uuid "7f9c875b-b48d-51d3-9337-b2bc88640fb4")
-		)
-		(instances
-			(project "Decodificador_7S"
-				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/7cf504cb-6b90-5f45-a4ab-a61e6e85a850"
-					(reference "R15")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 153.67 60.96)
-			(xy 173.99 60.96)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0f99eee9-ba34-511b-91fd-96270c1a697e")
-	)
-	(wire
-		(pts
-			(xy 173.99 60.96)
-			(xy 173.99 80.01)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "50463abb-ead8-551b-b1b3-2cc3ae205fea")
-	)
-	(wire
-		(pts
-			(xy 173.99 80.01)
-			(xy 177.8 80.01)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b6315bf4-73f0-587d-bf05-03354c197e34")
-	)
-	(wire
-		(pts
-			(xy 146.05 60.96)
-			(xy 140.97 60.96)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "533ab03c-07da-506d-845d-fa4c171a54af")
-	)
-	(hierarchical_label "SEG_A"
-		(shape input)
-		(at 140.97 60.96 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "7d288563-addf-5934-8d49-b7ca2e3e35c9")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 149.86 69.85 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "7bc65383-cf49-57b7-bab7-6bc9af59b869")
-		(property "Reference" "R16"
-			(at 146.05 67.31 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "1k"
-			(at 151.13 67.31 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 149.86 69.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 149.86 69.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 149.86 69.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "de941498-210c-52bb-b03c-cda69872bc51")
-		)
-		(pin "2"
-			(uuid "34c4aa21-f8f2-5567-8348-51792b793746")
-		)
-		(instances
-			(project "Decodificador_7S"
-				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/7cf504cb-6b90-5f45-a4ab-a61e6e85a850"
-					(reference "R16")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 153.67 69.85)
-			(xy 171.45 69.85)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f1f91fe9-de94-51d9-b3a7-ae40ac82eb6b")
-	)
-	(wire
-		(pts
-			(xy 171.45 69.85)
-			(xy 171.45 82.55)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "63f7a32d-f74c-5d9f-bfdb-bc5f3a490d32")
-	)
-	(wire
-		(pts
-			(xy 171.45 82.55)
-			(xy 177.8 82.55)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "40d327ae-52da-5877-bcbe-64590723d384")
-	)
-	(wire
-		(pts
-			(xy 146.05 69.85)
-			(xy 140.97 69.85)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c4a43030-1210-560e-961d-02cc357b5bcb")
-	)
-	(hierarchical_label "SEG_B"
-		(shape input)
-		(at 140.97 69.85 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "2016bd41-7580-5ea9-9500-dc2abfb969d3")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 149.86 78.74 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "24366ca8-5d82-5492-a771-5aa561e965a4")
-		(property "Reference" "R17"
-			(at 146.05 76.2 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "1k"
-			(at 151.13 76.2 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 149.86 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 149.86 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 149.86 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c50497f1-539b-56da-ade8-d650d39a9fc2")
-		)
-		(pin "2"
-			(uuid "11311ce7-af33-5b4d-8e33-96b2be41d9ab")
-		)
-		(instances
-			(project "Decodificador_7S"
-				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/7cf504cb-6b90-5f45-a4ab-a61e6e85a850"
-					(reference "R17")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 153.67 78.74)
-			(xy 168.91 78.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a5aabba7-bd75-5a0a-8aa6-eedc4a360ed1")
-	)
-	(wire
-		(pts
-			(xy 168.91 78.74)
-			(xy 168.91 85.09)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c9c26de7-f1e4-5d73-9c66-e5695f306e7e")
-	)
-	(wire
-		(pts
-			(xy 168.91 85.09)
-			(xy 177.8 85.09)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3a7da268-6cd2-56b7-98dc-3ad42ba7e04d")
-	)
-	(wire
-		(pts
-			(xy 146.05 78.74)
-			(xy 140.97 78.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1c769b47-2c32-5e71-a220-adbd068e598e")
-	)
-	(hierarchical_label "SEG_C"
-		(shape input)
-		(at 140.97 78.74 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "c6045d2c-76b8-555f-b4d0-27f21540fb1a")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 149.86 87.63 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "6b4ff83b-63ab-5e58-96a0-700ace0a9f05")
-		(property "Reference" "R18"
-			(at 146.05 85.09 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "1k"
-			(at 151.13 85.09 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 149.86 87.63 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 149.86 87.63 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 149.86 87.63 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "7de2a81e-bb73-5c04-8ee8-c1d5a04597cc")
-		)
-		(pin "2"
-			(uuid "9af068fc-babd-5c38-b713-c611a8259409")
-		)
-		(instances
-			(project "Decodificador_7S"
-				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/7cf504cb-6b90-5f45-a4ab-a61e6e85a850"
-					(reference "R18")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 153.67 87.63)
-			(xy 166.37 87.63)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6f799315-0ee6-5254-a4c1-ca665946d13f")
-	)
-	(wire
-		(pts
-			(xy 166.37 87.63)
-			(xy 177.8 87.63)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "87c49b68-58d5-51f5-9a6d-d48474278960")
-	)
-	(wire
-		(pts
-			(xy 146.05 87.63)
-			(xy 140.97 87.63)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6dc0159f-9636-54c3-bbca-f89fb8074e49")
-	)
-	(hierarchical_label "SEG_D"
-		(shape input)
-		(at 140.97 87.63 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "3e923e33-4cef-59a9-b5e0-d42410c99c43")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 149.86 96.52 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "686b03c0-fa15-5131-a59e-05873122da6a")
-		(property "Reference" "R19"
-			(at 146.05 93.98 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "1k"
-			(at 151.13 93.98 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 149.86 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 149.86 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 149.86 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "0edbc810-5e29-54f7-8f0a-6450f0419f10")
-		)
-		(pin "2"
-			(uuid "812f4186-b45e-5d8b-85a6-c65a95d40933")
-		)
-		(instances
-			(project "Decodificador_7S"
-				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/7cf504cb-6b90-5f45-a4ab-a61e6e85a850"
-					(reference "R19")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 153.67 96.52)
-			(xy 168.91 96.52)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "055729de-1887-5071-b65d-2e6394b116c9")
-	)
-	(wire
-		(pts
-			(xy 168.91 96.52)
-			(xy 168.91 90.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7f9b5df8-ef4b-5db2-a901-0237d1d17912")
-	)
-	(wire
-		(pts
-			(xy 168.91 90.17)
-			(xy 177.8 90.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "29461c20-4993-56e2-b6a5-f813f18adab8")
-	)
-	(wire
-		(pts
-			(xy 146.05 96.52)
-			(xy 140.97 96.52)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "be678d95-4187-5621-9fea-ae66a88c65dd")
-	)
-	(hierarchical_label "SEG_E"
-		(shape input)
-		(at 140.97 96.52 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "4080db8c-fbac-53b1-bc45-155d2c2695a2")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 149.86 105.41 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "dc483821-bc18-581b-bae8-e6bf6f946024")
-		(property "Reference" "R20"
-			(at 146.05 102.87 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "1k"
-			(at 151.13 102.87 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 149.86 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 149.86 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 149.86 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "d91cf203-7c18-55a2-acaf-7f2bfd3105ac")
-		)
-		(pin "2"
-			(uuid "9f405b1b-263f-5f7f-836f-790cf6197e0c")
-		)
-		(instances
-			(project "Decodificador_7S"
-				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/7cf504cb-6b90-5f45-a4ab-a61e6e85a850"
-					(reference "R20")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 153.67 105.41)
-			(xy 171.45 105.41)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4ddd6290-894b-59f3-b0f8-2600e000aa6f")
-	)
-	(wire
-		(pts
-			(xy 171.45 105.41)
-			(xy 171.45 92.71)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1f1bcc38-7962-5e8e-bf07-13a41b1a1d41")
-	)
-	(wire
-		(pts
-			(xy 171.45 92.71)
-			(xy 177.8 92.71)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "231fd704-b0ef-5d27-bf4b-18caca82917e")
-	)
-	(wire
-		(pts
-			(xy 146.05 105.41)
-			(xy 140.97 105.41)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7eb8c6d0-bed5-57c6-ac5d-d025c857af26")
-	)
-	(hierarchical_label "SEG_F"
-		(shape input)
-		(at 140.97 105.41 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "bbd1d7e5-a3a4-5948-b7a1-9bd4ed9a9e3b")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 149.86 114.3 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "db17d4d7-f51b-5164-9c59-b351dac2266e")
-		(property "Reference" "R21"
-			(at 146.05 111.76 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "1k"
-			(at 151.13 111.76 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 149.86 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 149.86 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 149.86 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "29428bb8-a3f4-5fa3-af71-5533f757e391")
-		)
-		(pin "2"
-			(uuid "6be4f25d-4731-5e16-b8b4-30c530aad525")
-		)
-		(instances
-			(project "Decodificador_7S"
-				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/7cf504cb-6b90-5f45-a4ab-a61e6e85a850"
-					(reference "R21")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 153.67 114.3)
-			(xy 173.99 114.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "341d80b2-95db-5908-8fc3-0d1e5afb7930")
-	)
-	(wire
-		(pts
-			(xy 173.99 114.3)
-			(xy 173.99 95.25)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "57fafbf4-1a85-57b7-9c6a-7848f7d4121a")
-	)
-	(wire
-		(pts
-			(xy 173.99 95.25)
-			(xy 177.8 95.25)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "40ad6ea8-1af5-5e92-bb95-cd1cea433f0c")
-	)
-	(wire
-		(pts
-			(xy 146.05 114.3)
-			(xy 140.97 114.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c5138d46-3c14-510f-a9d2-5ddd39eb0804")
-	)
-	(hierarchical_label "SEG_G"
-		(shape input)
-		(at 140.97 114.3 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "d6e4adc7-a4cf-5f8f-872a-439361547415")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 215.9 97.79 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "c95c5002-9b30-5788-baab-bf10a36cbf74")
-		(property "Reference" "R22"
-			(at 212.09 95.25 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "1k"
-			(at 217.17 95.25 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 215.9 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 215.9 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 215.9 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "0435608d-dbd8-5b7f-b936-f20d45ecc2bc")
-		)
-		(pin "2"
-			(uuid "5721e7c3-729c-55c9-a749-4f02492054c9")
-		)
-		(instances
-			(project "Decodificador_7S"
-				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/7cf504cb-6b90-5f45-a4ab-a61e6e85a850"
-					(reference "R22")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 203.2 97.79)
-			(xy 212.09 97.79)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cc73369c-8b34-58de-8a1a-701fd212bab6")
-	)
-	(wire
-		(pts
-			(xy 219.71 97.79)
-			(xy 224.79 97.79)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "dbf6cac8-6152-5f4e-a683-714a4e867acb")
-	)
-	(hierarchical_label "SEG_DP"
-		(shape input)
-		(at 224.79 97.79 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "b7170fa0-9f52-51a6-a782-644cb53c0972")
-	)
-	(wire
-		(pts
-			(xy 203.2 82.55)
-			(xy 208.28 82.55)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8b8de465-bc53-5b8b-956b-39d12e695b51")
-	)
-	(wire
-		(pts
-			(xy 203.2 80.01)
-			(xy 208.28 80.01)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6d4ed778-ddf2-5491-894e-b9bb26cddc87")
-	)
-	(wire
-		(pts
-			(xy 208.28 74.93)
-			(xy 208.28 80.01)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c35cd723-1960-51ee-a8f4-796ca52ae28d")
-	)
-	(wire
-		(pts
-			(xy 208.28 80.01)
-			(xy 208.28 82.55)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "293d9904-7bb0-577d-8fb0-c502df034df4")
-	)
-	(junction
-		(at 208.28 80.01)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "8b379149-a91a-590d-bfed-f1228ee5add1")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 208.28 74.93 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "7c2f0217-1a86-57d0-b05d-6a5d39ac1749")
-		(property "Reference" "#PWR005"
-			(at 210.82 72.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 208.28 78.74 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 208.28 74.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 208.28 74.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 208.28 74.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "25116d5d-4925-5781-8afe-f770982b3c0e")
-		)
-		(instances
-			(project "Decodificador_7S"
-				(path "/a3eed003-064e-5ca7-9a7d-cfe1d68b166c/7cf504cb-6b90-5f45-a4ab-a61e6e85a850"
-					(reference "#PWR005")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(text "5101AS: cátodos 3 y 8 a GND. Un nivel alto en SEG_x enciende el segmento."
-		(exclude_from_sim no)
-		(at 38.1 147.32 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "fae6cdbd-4530-5146-aa04-d691cf4c478a")
-	)
-	(text "R15-R22: 1 kΩ, 1/4 W."
-		(exclude_from_sim no)
-		(at 38.1 152.4 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "425025de-36a8-5129-bc35-6d1abd086f20")
-	)
-	(embedded_fonts no)
 )

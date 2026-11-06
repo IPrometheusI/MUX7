@@ -31,6 +31,8 @@ spice/results/ondas_bin8_flotante_*
 *.dat
 *.log
 *.aux
+*.bbl
+*.blg
 *.out
 *.toc
 *.synctex.gz

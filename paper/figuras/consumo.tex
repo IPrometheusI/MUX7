@@ -1,0 +1,34 @@
+% Corriente de la batería por carácter en condiciones nominales. Ancho: una columna (IEEE).
+% Datos: ../datos/vectores_corregido_tipica.csv (salida de la simulación SPICE).
+\documentclass[border=2pt]{standalone}
+\input{preamble.tex}
+\input{../generado/valores.tex}
+\sisetup{output-decimal-marker={,}, mode=text}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[
+  width=89mm, height=48mm,
+  ybar, bar width=2.1mm, bar shift=0pt,
+  xmin=-0.9, xmax=26.9, ymin=0, ymax=36,
+  ylabel={Corriente de la batería (\si{\milli\ampere})},
+  ytick={0,10,20,30},
+  xtick={0,...,15,17,18,...,26},
+  xticklabels={0,1,2,3,4,5,6,7,8,9,A,b,C,d,E,F,D0,D1,D2,D3,D4,D5,D6,D7,D8,D9},
+  x tick label style={font=\tiny, inner sep=1pt},
+  y tick label style={font=\scriptsize},
+  label style={font=\footnotesize},
+  xmajorgrids=false, ymajorgrids=true,
+  major x tick style={draw=none},
+  axis x line*=bottom, axis y line*=left,
+  clip=false,
+]
+% Las barras decimales se corren una posición para separar las dos entradas
+\addplot[draw=none, fill=cbBlue] table[col sep=comma, x expr={\thisrow{n} < 16 ? \thisrow{n} : \thisrow{n} + 1}, y=ibat_mA] {../datos/vectores_corregido_tipica.csv};
+\node[font=\scriptsize, anchor=base] at (axis cs:7.5,32.5) {Binaria};
+\node[font=\scriptsize, anchor=base] at (axis cs:21.5,32.5) {Decimal};
+\node[font=\tiny, anchor=south, fill=white, inner sep=0.6pt, yshift=0.5pt] at (axis cs:1,\vIUno) {\num{\vIUno}};
+\node[font=\tiny, anchor=south] at (axis cs:8,\vIOcho) {\num{\vIOcho}};
+\node[font=\tiny, anchor=south] at (axis cs:25,\vIbatMaxNom) {\num{\vIbatMaxNom}};
+\end{axis}
+\end{tikzpicture}
+\end{document}

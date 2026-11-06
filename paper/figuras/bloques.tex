@@ -1,39 +1,31 @@
-% Diagrama de bloques del sistema, a todo el ancho del texto.
+% Diagrama de bloques del sistema. Ancho: una columna (IEEE).
 \documentclass[border=2pt]{standalone}
 \input{preamble.tex}
 \tikzset{
-  bloque/.style={draw, line width=0.6pt, rounded corners=1.5pt, align=center, minimum height=11mm, font=\footnotesize, fill=gray!6},
-  entrada/.style={bloque, fill=cbSky!18, minimum width=20mm},
-  bus/.style={-{Stealth[length=1.8mm]}, line width=0.6pt},
-  et/.style={font=\scriptsize, midway, above=-0.3mm},
-  raya/.style={font=\tiny, midway, below=0.1mm},
+  bloque/.style={draw, line width=0.5pt, rounded corners=1.5pt, align=center, font=\scriptsize, fill=gray!6, inner sep=1pt},
+  entrada/.style={bloque, fill=cbSky!18, minimum width=14mm, minimum height=8mm},
+  bus/.style={-{Stealth[length=1.5mm]}, line width=0.5pt},
+  et/.style={font=\tiny, above=-0.4mm, midway},
 }
 \begin{document}
 \begin{tikzpicture}[x=1mm,y=1mm]
   % Entradas
-  \node[entrada] (sw1) at (11,20) {SW1 + R1--R10\\Decimal D0--D9};
-  \node[entrada] (sw2) at (11,4)  {SW2 + R11--R14\\Binaria BIN0--3};
-  \node[entrada] (sw3) at (11,-11) {SW2 + R23\\Selector SEL};
+  \node[entrada] (dec) at (7,17) {Decimal\\D0--D9};
+  \node[entrada] (bin) at (7,6) {Binaria\\BIN3--BIN0};
+  \node[entrada] (sel) at (7,-5) {Selector\\SEL};
   % Bloques
-  \node[bloque, minimum width=28mm] (cod) at (49,20) {Codificador 10 a 4\\U1--U3 (74HC32)\\11 OR de 2 entradas};
-  \node[bloque, minimum width=30mm, minimum height=34mm] (mux) at (90,8) {MUX 2 a 1 de 4 bits\\[1mm]U4--U6 (74HC00)\\12 NAND de 2 entradas\\U7A, U7F (74HC04)};
-  \node[bloque, minimum width=44mm, minimum height=34mm] (dec) at (138,8) {Decodificador de 7 segmentos\\[1mm]U7B--E (74HC04)\\U8--U14 (74HC20), U15 (74HC10)\\17 términos NAND\\U16, U17 (74HC21), U18 (74HC11)\\7 AND de salida};
-  \node[bloque, minimum width=11mm, minimum height=34mm] (res) at (171,8) {R15\\a\\R22\\1\,\si{\kilo\ohm}};
-  \node[bloque, minimum width=14mm, minimum height=34mm, fill=cbVermillion!14] (ds) at (190,8) {DS1\\5101AS\\[1mm]cátodo\\común};
+  \node[bloque, minimum width=15mm, minimum height=8mm] (cod) at (25.5,17) {Codificador};
+  \node[bloque, minimum width=14.5mm, minimum height=30mm] (mux) at (46,6) {Multiplexor};
+  \node[bloque, minimum width=16mm, minimum height=30mm] (deco) at (67,6) {Decodificador};
+  \node[bloque, minimum width=10mm, minimum height=30mm, fill=cbVermillion!14] (ds) at (83.5,6) {Display};
   % Conexiones
-  \draw[bus] (sw1.east) -- node[et]{D0--D9} (cod.west);
-  \draw[bus] (cod.east) -- node[et]{ENC0--3} (cod.east -| mux.west);
-  \draw[bus] (sw2.east) -- node[et,pos=0.5]{BIN0--3} (sw2.east -| mux.west);
-  \draw[bus] (sw3.east) -- node[et,pos=0.5]{SEL} (sw3.east -| mux.west);
-  \draw[bus] (mux.east |- 8,14) -- node[et]{WXYZ} (dec.west |- 8,14);
-  \draw[bus] (dec.east |- 8,14) -- (res.west |- 8,14);
-  \draw[bus] (res.east |- 8,14) -- (ds.west |- 8,14);
-  \node[font=\scriptsize] at (162.7,16) {7};
-  \node[font=\scriptsize] at (179.9,16) {8};
+  \draw[bus] (dec.east) -- (cod.west);
+  \draw[bus] (cod.east) -- node[et]{ENC} (cod.east -| mux.west);
+  \draw[bus] (bin.east) -- (bin.east -| mux.west);
+  \draw[bus] (sel.east) -- (sel.east -| mux.west);
+  \draw[bus] (mux.east) -- node[et]{WXYZ} (deco.west);
+  \draw[bus] (deco.east) -- node[et]{7} (ds.west);
   % Punto decimal
-  \draw[bus] (mux.south) -- ++(0,-5) coordinate (a) -- node[font=\scriptsize, above=-0.3mm]{SEL con búfer (punto decimal)} (a -| res.south) -- (res.south);
-  % Alimentación
-  \node[entrada, fill=cbOrange!18] (pwr) at (11,-25) {J1 + D1 + VR1\\Batería de 9\,V a 5\,V};
-  \draw[bus] (pwr.east) -- node[et]{+5\,V} ++(14,0) node[right, font=\scriptsize, align=left] {A los 18 integrados DIP-14, con 100\,nF de desacople en cada uno};
+  \draw[bus] (mux.south) -- ++(0,-3) -| node[pos=0.25, font=\tiny, above=-0.4mm]{Punto} (ds.south);
 \end{tikzpicture}
 \end{document}

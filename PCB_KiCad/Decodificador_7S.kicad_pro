@@ -233,7 +233,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": ""
+      "sch_revision": "E"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -666,7 +666,7 @@
       {
         "filename": "Decodificador_7S.kicad_sch",
         "name": "Decodificador_7S",
-        "uuid": "00000000-0000-0000-0000-000000000000"
+        "uuid": "a3eed003-064e-5ca7-9a7d-cfe1d68b166c"
       }
     ],
     "used_designators": "",
@@ -675,7 +675,7 @@
   "sheets": [
     [
       "a3eed003-064e-5ca7-9a7d-cfe1d68b166c",
-      "Root"
+      "Decodificador_7S"
     ],
     [
       "d390fa95-67ba-5455-b7a2-436dffd96cf5",

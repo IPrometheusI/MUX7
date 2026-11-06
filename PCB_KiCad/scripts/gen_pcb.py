@@ -405,23 +405,25 @@ class Builder:
         for k, f in enumerate(filas):
             self.text(f, xb, 1.3 + k * 1.62, 1.0, 0.8, justify="left", bold=(k in (0, 5)), layer=B_SilkS, reg=False)
         self.zonas_silk.append((84.8, 0.8, 111.2, 11.6))
-        # Tabla de verdad, leída desde la cara inferior
-        col = [68.4 - k * 2.35 for k in range(12)]
+        # Tabla de verdad, leída desde la cara inferior. Se agrandó a mano en KiCad: la escala abre filas y columnas, no las letras.
+        esc = 1.21
+        x_tabla = 66.2175
+        col = [x_tabla - k * 2.35 * esc for k in range(12)]
         cab = ["V", "W", "X", "Y", "Z", "A", "B", "C", "D", "E", "F", "G"]
-        y0 = 129.9 + DY
+        y0 = 125.455 + DY
         for x, c in zip(col, cab):
             self.text(c, x, y0, 1.0, 0.72, bold=True, layer=B_SilkS, reg=False)
         for v in range(16):
-            y = y0 + 2.0 + v * 1.5
+            y = y0 + (2.0 + v * 1.5) * esc
             fila = [f"{v:X}"] + [str((v >> i) & 1) for i in (3, 2, 1, 0)] + ["0" if funcion(tabla[sg], v) else "1" for sg in "abcdefg"]
             for x, c in zip(col, fila):
                 self.text(c, x, y, 1.0, 0.72, layer=B_SilkS, reg=False)
-        self.trazo(col[0] + 1.2, y0 + 1.05, col[-1] - 1.2, y0 + 1.05, 0.15, B_SilkS, reg=False)
+        self.trazo(col[0] + 1.2 * esc, y0 + 1.05 * esc, col[-1] - 1.2 * esc, y0 + 1.05 * esc, 0.15, B_SilkS, reg=False)
         for k in (1, 5):
             xl = (col[k - 1] + col[k]) / 2
-            self.trazo(xl, y0 - 0.7, xl, y0 + 2.0 + 15 * 1.5 + 0.6, 0.15, B_SilkS, reg=False)
-        self.text("TABLA DE VERDAD  (1 = SEGMENTO ENCENDIDO)", 55.5, y0 + 26.7, 1.0, 0.75, bold=True, layer=B_SilkS, reg=False)
-        self.zonas_silk.append((41.0, 128.8 + DY, 70.0, y0 + 27.4))
+            self.trazo(xl, y0 - 0.7 * esc, xl, y0 + (2.0 + 15 * 1.5 + 0.6) * esc, 0.15, B_SilkS, reg=False)
+        self.text("TABLA DE VERDAD  (1 = SEGMENTO ENCENDIDO)", x_tabla - 12.9 * esc, y0 + 26.7 * esc, 1.0, 0.75, bold=True, layer=B_SilkS, reg=False)
+        self.zonas_silk.append((col[-1] - 1.55, y0 - 1.1, col[0] + 1.6, y0 + 26.7 * esc + 0.7))
         # Nombres de los segmentos, en la ranura libre
         xg, yg_, wg, hg = 13.1, 21.6, 7.2, 12.0
         self.text("SEGMENTOS", 16.7, 19.3, 1.1, 0.9, bold=True, layer=B_SilkS, reg=False)
