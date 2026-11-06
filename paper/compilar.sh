@@ -1,0 +1,45 @@
+#!/bin/zsh
+# Regenera las imágenes de la PCB, los datos, las figuras y paper.pdf desde el proyecto de KiCad.
+# Uso: paper/compilar.sh   (no modifica los archivos de KiCad)
+set -e -o pipefail
+setopt NULL_GLOB
+cd "${0:A:h}"
+K=../KiCad_Decodificador_7S
+CLI=/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli
+PY=/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3
+TMP=$(mktemp -d)
+trap 'rm -rf "$TMP"' EXIT
+
+echo "== Imágenes de la PCB y del esquemático"
+cp "$K/Decodificador_7S.kicad_pro" "$TMP/sp.kicad_pro"
+$PY scripts/quitar_planos.py "$K/Decodificador_7S.kicad_pcb" "$TMP/sp.kicad_pcb" >/dev/null 2>&1
+for L in F B; do
+  $CLI pcb export pdf --layers "$L.Cu,Edge.Cuts" --mode-single --black-and-white -o figuras/pcb_$L.pdf "$TMP/sp.kicad_pcb" >/dev/null 2>&1
+done
+$CLI pcb export pdf --layers "F.SilkS,Edge.Cuts" --mode-single --black-and-white -o figuras/pcb_serigrafia.pdf "$K/Decodificador_7S.kicad_pcb" >/dev/null 2>&1
+$CLI pcb export pdf --layers "B.SilkS,Edge.Cuts" --mode-single --black-and-white --mirror -o figuras/pcb_serigrafia_inf.pdf "$K/Decodificador_7S.kicad_pcb" >/dev/null 2>&1
+$CLI pcb render --side bottom --width 1500 --height 2090 --background opaque --quality high --floor -o figuras/pcb_3d_inf.png "$K/Decodificador_7S.kicad_pcb" >/dev/null 2>&1
+$CLI pcb render --side top --width 1500 --height 2090 --background opaque --quality high --floor -o figuras/pcb_3d_sup.png "$K/Decodificador_7S.kicad_pcb" >/dev/null 2>&1
+$CLI pcb render --rotate '-35,0,20' --zoom 0.92 --width 1700 --height 1300 --background opaque --quality high --floor -o figuras/pcb_3d_iso.png "$K/Decodificador_7S.kicad_pcb" >/dev/null 2>&1
+$CLI sch export pdf --no-background-color -o figuras/esquematico.pdf "$K/Decodificador_7S.kicad_sch" >/dev/null 2>&1
+
+echo "== Datos"
+$PY scripts/estadisticas_pcb.py "$K/Decodificador_7S.kicad_pcb" 2>/dev/null | grep '{' > datos/pcb_stats.json
+cp "$K"/spice/results/vectores_*.csv "$K"/spice/results/ondas_bin8_corregido_*.csv datos/
+python3 generar.py "$K/Decodificador_7S.net"
+
+echo "== Figuras"
+(cd figuras
+ for f in bloques flujo ondas vectores kmaps display_spice; do
+   pdflatex -interaction=nonstopmode -halt-on-error $f.tex >/dev/null
+   pdflatex -interaction=nonstopmode -halt-on-error $f.tex >/dev/null
+ done
+ rm -f *.aux *.log *.out)
+
+echo "== Paper"
+pdflatex -interaction=nonstopmode -halt-on-error paper.tex >/dev/null
+pdflatex -interaction=nonstopmode -halt-on-error paper.tex >/dev/null
+pdflatex -interaction=nonstopmode -halt-on-error paper.tex >/dev/null
+rm -f paper.aux paper.log paper.out
+rm -rf "$K/scripts/__pycache__" "$K/spice/__pycache__"
+echo "Listo: paper/paper.pdf"

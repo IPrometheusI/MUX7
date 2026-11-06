@@ -1,0 +1,15 @@
+Integrados: {'74LS32': 9, '74LS02': 1, '74LS08': 3, '74LS04': 1, '74LS21': 6, '74LS11': 5, 'SN74HCT540N': 1} total 26
+Compuertas usadas 81, libres 12
+Alimentación: /Alimentacion/VIN -> VR1 -> +5V
+Redes decimal: ['/Entradas/D0', '/Entradas/D1', '/Entradas/D2', '/Entradas/D3', '/Entradas/D4', '/Entradas/D5', '/Entradas/D6', '/Entradas/D7', '/Entradas/D8', '/Entradas/D9']
+Redes binaria: ['/Entradas/BIN0', '/Entradas/BIN1', '/Entradas/BIN2', '/Entradas/BIN3']
+Selector: /Entradas/SEL
+Peor entrada: 3 cargas LS, V en pull-down 0.56 V (VIL max 0.8 V)
+Mayor fan-out: [('/Decodificador/Z', 14), ('/Decodificador/X', 14), ('/Decodificador/W_N', 12), ('/Decodificador/Y', 11), ('/Decodificador/Y_N', 11), ('/Decodificador/W', 10)] (limite 20 cargas LS)
+Segmentos: {'a': '/Display/LED_A', 'b': '/Display/LED_B', 'c': '/Display/LED_C', 'd': '/Display/LED_D', 'e': '/Display/LED_E', 'f': '/Display/LED_F', 'g': '/Display/LED_G', 'dp': '/Display/LED_DP'}
+Equivalencia con Multisim corregido: 32768 combinaciones, 0 diferencias
+Diferencias con el Multisim original, por valor mostrado: {5: 1184}
+Errores del punto decimal: 0
+Tabla de verdad: 26 casos, 0 errores
+
+RESULTADO: OK

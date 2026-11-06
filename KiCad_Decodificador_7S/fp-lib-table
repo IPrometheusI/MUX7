@@ -1,0 +1,1 @@
+(fp_lib_table (version 7) (lib (name "Decodificador_7S") (type "KiCad") (uri "${KIPRJMOD}/Decodificador_7S.pretty") (options "") (descr "XLITX 5101AS footprint")))

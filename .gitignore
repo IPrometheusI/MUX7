@@ -1,0 +1,33 @@
+# macOS y archivos locales de los editores
+.DS_Store
+._*
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+
+# Estado local, historial automático y copias de seguridad
+.history/
+backups/
+*-backups/
+*.kicad_prl
+*.lck
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*.bak
+*.bck
+*.ms14 (Security copy)
+KiCad_Decodificador_7S/estado_memoria_antes_recarga*
+KiCad_Decodificador_7S/DRC.rpt
+
+# Datos SPICE crudos y salidas auxiliares de LaTeX
+*.raw
+*.dat
+*.log
+*.aux
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk

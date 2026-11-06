@@ -1,0 +1,120 @@
+* Modelo de comportamiento de compuertas 74LS para ngspice.
+*
+* No es un modelo de transistores: reproduce lo que garantiza la hoja de datos de TI
+* (niveles, corrientes de entrada y salida, consumo y retardo). Cada compuerta tiene:
+*   - Entrada: IIL (sale por el pin cuando está en bajo), IIH y CIN. IIL se toma de
+*     tierra y no de VCC porque el ICC de la hoja de datos, medido con las entradas
+*     a tierra, ya la incluye; así no se cuenta dos veces en el consumo.
+*   - Umbral: función suave centrada en VTH.
+*   - Retardo: un polo de primer orden con constante distinta en subida y en bajada.
+*   - Salida: tótem con fuente superior e inferior separadas. La etapa superior solo
+*     entrega corriente: una corriente que entra por una salida en alto no la absorbe.
+*   - Consumo: ICC según el estado de salida, repartido entre las compuertas del chip.
+*
+* Los parámetros globales (VTH, VSW, IIL, RIH, CIN, VDROP, RH, VOL0, RL) los define
+* el banco de prueba según la esquina que se simule.
+
+.func xin(v) {0.5*(1+tanh((v-VTH)/VSW))}
+.func spos(u) {0.5*(u+sqrt(u*u+1e-4))}
+
+.subckt LS_NOT a y vcc TR=10n TF=10n ICH=0.2m ICL=0.6m
+Bia 0 a I = IIL*(1-xin(V(a)))
+Ria a 0 {RIH}
+Cia a 0 {CIN}
+Bf f 0 V = 1-xin(V(a))
+Bd 0 n I = (V(f)-V(n))*1p/((V(f)>V(n)) ? TR : TF)
+Cn n 0 1p
+Bhi vcc y I = V(n)*spos(V(vcc)-VDROP-V(y))/RH
+Blo y 0 I = (1-V(n))*spos(V(y)-VOL0)/RL
+Rlk y 0 1Meg
+Bcc vcc 0 I = ICL+(ICH-ICL)*V(n)
+.ends
+
+.subckt LS_NOR2 a b y vcc TR=10n TF=10n ICH=0.4m ICL=0.7m
+Bia 0 a I = IIL*(1-xin(V(a)))
+Bib 0 b I = IIL*(1-xin(V(b)))
+Ria a 0 {RIH}
+Rib b 0 {RIH}
+Cia a 0 {CIN}
+Cib b 0 {CIN}
+Bf f 0 V = (1-xin(V(a)))*(1-xin(V(b)))
+Bd 0 n I = (V(f)-V(n))*1p/((V(f)>V(n)) ? TR : TF)
+Cn n 0 1p
+Bhi vcc y I = V(n)*spos(V(vcc)-VDROP-V(y))/RH
+Blo y 0 I = (1-V(n))*spos(V(y)-VOL0)/RL
+Rlk y 0 1Meg
+Bcc vcc 0 I = ICL+(ICH-ICL)*V(n)
+.ends
+
+.subckt LS_OR2 a b y vcc TR=10n TF=10n ICH=0.8m ICL=1.2m
+Bia 0 a I = IIL*(1-xin(V(a)))
+Bib 0 b I = IIL*(1-xin(V(b)))
+Ria a 0 {RIH}
+Rib b 0 {RIH}
+Cia a 0 {CIN}
+Cib b 0 {CIN}
+Bf f 0 V = 1-(1-xin(V(a)))*(1-xin(V(b)))
+Bd 0 n I = (V(f)-V(n))*1p/((V(f)>V(n)) ? TR : TF)
+Cn n 0 1p
+Bhi vcc y I = V(n)*spos(V(vcc)-VDROP-V(y))/RH
+Blo y 0 I = (1-V(n))*spos(V(y)-VOL0)/RL
+Rlk y 0 1Meg
+Bcc vcc 0 I = ICL+(ICH-ICL)*V(n)
+.ends
+
+.subckt LS_AND2 a b y vcc TR=10n TF=10n ICH=0.6m ICL=1.1m
+Bia 0 a I = IIL*(1-xin(V(a)))
+Bib 0 b I = IIL*(1-xin(V(b)))
+Ria a 0 {RIH}
+Rib b 0 {RIH}
+Cia a 0 {CIN}
+Cib b 0 {CIN}
+Bf f 0 V = xin(V(a))*xin(V(b))
+Bd 0 n I = (V(f)-V(n))*1p/((V(f)>V(n)) ? TR : TF)
+Cn n 0 1p
+Bhi vcc y I = V(n)*spos(V(vcc)-VDROP-V(y))/RH
+Blo y 0 I = (1-V(n))*spos(V(y)-VOL0)/RL
+Rlk y 0 1Meg
+Bcc vcc 0 I = ICL+(ICH-ICL)*V(n)
+.ends
+
+.subckt LS_AND3 a b c y vcc TR=10n TF=10n ICH=0.6m ICL=1.1m
+Bia 0 a I = IIL*(1-xin(V(a)))
+Bib 0 b I = IIL*(1-xin(V(b)))
+Bic 0 c I = IIL*(1-xin(V(c)))
+Ria a 0 {RIH}
+Rib b 0 {RIH}
+Ric c 0 {RIH}
+Cia a 0 {CIN}
+Cib b 0 {CIN}
+Cic c 0 {CIN}
+Bf f 0 V = xin(V(a))*xin(V(b))*xin(V(c))
+Bd 0 n I = (V(f)-V(n))*1p/((V(f)>V(n)) ? TR : TF)
+Cn n 0 1p
+Bhi vcc y I = V(n)*spos(V(vcc)-VDROP-V(y))/RH
+Blo y 0 I = (1-V(n))*spos(V(y)-VOL0)/RL
+Rlk y 0 1Meg
+Bcc vcc 0 I = ICL+(ICH-ICL)*V(n)
+.ends
+
+.subckt LS_AND4 a b c d y vcc TR=10n TF=10n ICH=0.6m ICL=1.1m
+Bia 0 a I = IIL*(1-xin(V(a)))
+Bib 0 b I = IIL*(1-xin(V(b)))
+Bic 0 c I = IIL*(1-xin(V(c)))
+Bid 0 d I = IIL*(1-xin(V(d)))
+Ria a 0 {RIH}
+Rib b 0 {RIH}
+Ric c 0 {RIH}
+Rid d 0 {RIH}
+Cia a 0 {CIN}
+Cib b 0 {CIN}
+Cic c 0 {CIN}
+Cid d 0 {CIN}
+Bf f 0 V = xin(V(a))*xin(V(b))*xin(V(c))*xin(V(d))
+Bd 0 n I = (V(f)-V(n))*1p/((V(f)>V(n)) ? TR : TF)
+Cn n 0 1p
+Bhi vcc y I = V(n)*spos(V(vcc)-VDROP-V(y))/RH
+Blo y 0 I = (1-V(n))*spos(V(y)-VOL0)/RL
+Rlk y 0 1Meg
+Bcc vcc 0 I = ICL+(ICH-ICL)*V(n)
+.ends

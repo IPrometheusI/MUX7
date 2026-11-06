@@ -1,0 +1,24 @@
+% Flujo de diseño y validación. Ancho: una columna (IEEE).
+\documentclass[border=2pt]{standalone}
+\input{preamble.tex}
+\tikzset{
+  paso/.style={draw, line width=0.6pt, rounded corners=1.5pt, align=center, font=\footnotesize, minimum width=34mm, minimum height=7.5mm, fill=gray!6},
+  prueba/.style={font=\scriptsize, align=left, anchor=west},
+  fl/.style={-{Stealth[length=1.6mm]}, line width=0.6pt},
+}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \node[paso] (a) at (0,0)   {Circuitos\_Unidos.ms14\\(Multisim)};
+  \node[paso] (b) at (0,-13) {Esquemático\\jerárquico en KiCad};
+  \node[paso] (c) at (0,-26) {Netlist exportado};
+  \node[paso] (d) at (0,-39) {PCB: colocación\\y ruteo};
+  \node[paso] (e) at (0,-52) {Modelo SPICE\\con parásitos de la PCB};
+  \node[paso] (f) at (0,-65) {Gerbers y BOM};
+  \foreach \p/\q in {a/b,b/c,c/d,d/e,e/f} \draw[fl] (\p) -- (\q);
+  \node[prueba] at (20,-6.5)  {Se corrigen 2 defectos};
+  \node[prueba] at (20,-13) {ERC};
+  \node[prueba] at (20,-26) {Simulación booleana de\\$2^{15}$ combinaciones};
+  \node[prueba] at (20,-39) {DRC y paridad con el\\esquemático};
+  \node[prueba] at (20,-52) {3 esquinas y 2 variantes\\con defectos};
+\end{tikzpicture}
+\end{document}

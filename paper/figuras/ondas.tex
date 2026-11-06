@@ -1,0 +1,43 @@
+% Ondas de la transición de BIN 7 a BIN 8, la que cambia los 4 bits a la vez.
+% Datos: ../datos/ondas_bin8_corregido_*.csv (salida de la simulación SPICE).
+\documentclass[border=2pt]{standalone}
+\input{preamble.tex}
+\usepgfplotslibrary{groupplots}
+
+% ===== TUNABLES =====
+\def\vnorm{6.5}     % escala de voltaje por carril
+\def\tmax{350}      % ns
+% ====================
+\newcommand{\carril}[4]{% archivo, columna, carril, color
+  \addplot[#4, line width=0.7pt, no markers] table[col sep=comma, x=t_ns, y expr=\thisrow{#2}/\vnorm+#3] {#1};
+}
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=2 by 1, horizontal sep=4mm},
+  width=95mm, height=88mm,
+  xmin=-10, xmax=\tmax, ymin=-0.2, ymax=17,
+  xlabel={Tiempo desde el cambio de los interruptores (\si{\nano\second})},
+  ytick={0,1,2,3,4,5,6,8,9,10,11,13,14,15,16},
+  ytick style={draw=none},
+  grid=major, ymajorgrids=false, xmajorgrids=true,
+  tick label style={font=\scriptsize}, label style={font=\footnotesize}, title style={font=\footnotesize},
+]
+\nextgroupplot[title={(a) Esquina nominal},
+  yticklabels={$g$,$f$,$e$,$d$,$c$,$b$,$a$,$Z$,$Y$,$X$,$W$,BIN0,BIN1,BIN2,BIN3}]
+\foreach \c/\l in {seg_g/0,seg_f/1,seg_e/2,seg_d/3,seg_c/4,seg_b/5,seg_a/6}{
+  \edef\tmp{\noexpand\carril{../datos/ondas_bin8_corregido_tipica.csv}{\c}{\l}{cbVermillion}}\tmp}
+\foreach \c/\l in {z/8,y/9,x/10,w/11}{
+  \edef\tmp{\noexpand\carril{../datos/ondas_bin8_corregido_tipica.csv}{\c}{\l}{cbBlue}}\tmp}
+\foreach \c/\l in {bin0/13,bin1/14,bin2/15,bin3/16}{
+  \edef\tmp{\noexpand\carril{../datos/ondas_bin8_corregido_tipica.csv}{\c}{\l}{black}}\tmp}
+\nextgroupplot[title={(b) Esquina lenta}, yticklabels={}]
+\foreach \c/\l in {seg_g/0,seg_f/1,seg_e/2,seg_d/3,seg_c/4,seg_b/5,seg_a/6}{
+  \edef\tmp{\noexpand\carril{../datos/ondas_bin8_corregido_lenta.csv}{\c}{\l}{cbVermillion}}\tmp}
+\foreach \c/\l in {z/8,y/9,x/10,w/11}{
+  \edef\tmp{\noexpand\carril{../datos/ondas_bin8_corregido_lenta.csv}{\c}{\l}{cbBlue}}\tmp}
+\foreach \c/\l in {bin0/13,bin1/14,bin2/15,bin3/16}{
+  \edef\tmp{\noexpand\carril{../datos/ondas_bin8_corregido_lenta.csv}{\c}{\l}{black}}\tmp}
+\end{groupplot}
+\end{tikzpicture}
+\end{document}

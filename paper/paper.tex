@@ -1,0 +1,425 @@
+\documentclass[conference,a4paper]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-noshorthands,es-tabla,es-nodecimaldot]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{siunitx}
+\sisetup{output-decimal-marker={,},group-separator={\,},range-phrase={ a },list-final-separator={ y }}
+\usepackage{cite}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Decodificador hexadecimal de siete segmentos con compuertas 74LS: implementación en PCB y validación en SPICE},pdfauthor={Maickol Fernández, Jordi Pérez},pdflang={es}}
+\renewcommand{\IEEEkeywordsname}{Palabras clave}
+\graphicspath{{figuras/}}
+\input{generado/valores.tex}
+% Recorte de las vistas de la PCB: hoja A3 con la placa en (76,2; 63,5) mm
+\newcommand{\pcbvista}[2]{\includegraphics[width=#1,trim=75.2mm 72.48mm 224.69mm 58.69mm,clip]{#2}}
+% La vista espejada de la cara inferior queda en el otro lado de la hoja
+\newcommand{\pcbvistainf}[2]{\includegraphics[width=#1,trim=224.69mm 72.48mm 75.2mm 58.69mm,clip]{#2}}
+
+\begin{document}
+
+\title{Decodificador hexadecimal de siete segmentos con compuertas 74LS: implementación en PCB y validación en SPICE}
+
+\author{\IEEEauthorblockN{Maickol Fernández y Jordi Pérez}
+\IEEEauthorblockA{Escuela de Ingeniería Electrónica, Tecnológico de Costa Rica\\
+Proyecto del curso EL-3307 Diseño Lógico}}
+
+\maketitle
+
+\begin{abstract}
+Se presenta la réplica en placa de circuito impreso de un decodificador hexadecimal de siete segmentos construido únicamente con compuertas lógicas 74LS en encapsulado DIP. El sistema recibe una entrada binaria de 4 bits y una decimal de 10 líneas, las multiplexa hacia un único display de ánodo común e identifica la entrada decimal mediante el punto, y se alimenta con una batería de 9\,V a través de un regulador de baja caída. Al extraer el circuito del archivo de Multisim se encontraron dos defectos: una compuerta mal cableada, que hacía ver el 5 como un 9, y una entrada de habilitación flotante. El diseño corregido se verificó en tres niveles: una simulación booleana exhaustiva de \vNComb{} combinaciones, sin diferencias; las reglas eléctricas y de diseño de KiCad, sin violaciones; y una simulación SPICE de la placa completa, con un modelo calibrado con las hojas de datos y capacitancias tomadas del ruteo real. SPICE reprodujo los \vNVec{} vectores de prueba sin errores en tres esquinas de operación, con \SI{\vISegNom}{\milli\ampere} por segmento en condiciones nominales y un asentamiento máximo de \SI{\vAsLen}{\nano\second}, y detectó además los dos defectos cuando se reintrodujeron. La placa aún no se ha construido, por lo que estos resultados son de simulación.
+\end{abstract}
+
+\begin{IEEEkeywords}
+lógica combinacional, 74LS, display de siete segmentos, PCB, KiCad, SPICE.
+\end{IEEEkeywords}
+
+\section{Introducción}
+El proyecto de lógica combinacional del curso EL-3307 pide mostrar en un único display de siete segmentos dos entradas en bases distintas: una binaria de 4 bits, con sus 16 combinaciones, y una decimal de 10 bits. Un selector elige cuál se muestra, y la entrada decimal debe poder identificarse por la presencia del punto. Los codificadores, decodificadores y multiplexores deben implementarse únicamente con compuertas lógicas, sin controladores comprados \cite{enunciado}.
+
+El circuito original se diseñó y simuló en Multisim, y se armó en protoboard (Fig.~\ref{fig:protoboard}). Este trabajo lo lleva a una PCB con integrados de orificio pasante, con tres aportes: se corrige el circuito tras analizar su netlist, se documenta el dimensionamiento eléctrico que el paso a hardware exige, y se valida el resultado con una simulación SPICE que usa el netlist de KiCad y las capacitancias del ruteo. La Fig.~\ref{fig:flujo} resume el flujo seguido.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.84\columnwidth]{flujo.pdf}
+\caption{Flujo de diseño y, a la derecha, la verificación aplicada en cada etapa.}
+\label{fig:flujo}
+\end{figure}
+
+\section{Diseño lógico}
+\subsection{Arquitectura}
+La Fig.~\ref{fig:bloques} muestra los bloques del sistema. La entrada decimal pasa por un codificador de 10 a 4 líneas; un multiplexor de 4 bits elige entre ese código y la entrada binaria, y el resultado, el bus $WXYZ$ con $W$ como bit más significativo, alimenta el decodificador de segmentos. La Tabla~\ref{tab:ci} resume los integrados. El sistema usa \vNUsadas{} de las \vNGates{} compuertas disponibles en 25 integrados.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{bloques.pdf}
+\caption{Diagrama de bloques del sistema con los integrados de cada etapa.}
+\label{fig:bloques}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\caption{Integrados utilizados}
+\label{tab:ci}
+\begin{tabular}{@{}l l c c c@{}}
+\toprule
+Parte & Función & CI & Usadas & Libres\\
+\midrule
+74LS32 & OR de 2 entradas & 9 & 33 & 3\\
+74LS21 & AND de 4 entradas & 6 & 11 & 1\\
+74LS11 & AND de 3 entradas & 5 & 13 & 2\\
+74LS08 & AND de 2 entradas & 3 & 9 & 3\\
+74LS04 & Inversor & 1 & 5 & 1\\
+74LS02 & NOR de 2 entradas & 1 & 2 & 2\\
+\midrule
+Total & & 25 & 73 & 12\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Codificador de 10 a 4 líneas}
+Cada bit del código es la OR de las líneas decimales en las que ese bit vale 1:
+\begin{align}
+ENC_0 &= D_1 + D_3 + D_5 + D_7 + D_9 \\
+ENC_1 &= D_2 + D_3 + D_6 + D_7 \\
+ENC_2 &= D_4 + D_5 + D_6 + D_7 \\
+ENC_3 &= D_8 + D_9
+\end{align}
+$D_0$ no entra a ninguna compuerta porque su código es 0000. El codificador no tiene prioridad: si se activan dos líneas a la vez, sus códigos se combinan con OR. Como la familia 74LS no ofrece una OR de 3 o 4 entradas, estas se forman en cascada con el 74LS32; una OR de 4 entradas ocupa tres compuertas.
+
+\subsection{Multiplexor}
+Cada bit del bus $WXYZ$ se selecciona con la forma clásica AND-OR:
+\begin{align}
+W &= SEL_{ENC}\,ENC_3 + SEL_{BIN}\,BIN_3 \\
+X &= SEL_{ENC}\,ENC_2 + SEL_{BIN}\,BIN_2 \\
+Y &= SEL_{ENC}\,ENC_1 + SEL_{BIN}\,BIN_1 \\
+Z &= SEL_{ENC}\,ENC_0 + SEL_{BIN}\,BIN_0
+\end{align}
+Las señales de habilitación salen de dos NOR cuya segunda entrada es una habilitación activa en bajo, $\overline{E}$:
+\begin{equation}
+SEL_{ENC} = \overline{\overline{SEL} + \overline{E}},\quad SEL_{BIN} = \overline{SEL + \overline{E}}
+\end{equation}
+Con $\overline{E} = 0$ resultan $SEL_{ENC} = SEL$ y $SEL_{BIN} = \overline{SEL}$.
+
+\subsection{Decodificador}
+El display es de ánodo común, de modo que un segmento enciende cuando su salida está en bajo. Por eso cada función $f_s$ de la Tabla~\ref{tab:verdad} vale 1 cuando el segmento $s$ debe \emph{apagarse}. Las funciones se simplificaron con los mapas de la Fig.~\ref{fig:kmaps}, donde cada recuadro es un término del circuito, y resultan en \eqref{eq:segmentos}. El generador del paper comprueba que estas ecuaciones coinciden con la tabla de minitérminos del proyecto.
+
+{\footnotesize
+\input{generado/ecuaciones.tex}
+}
+
+\begin{table}[t]
+\centering
+\caption{Tabla de verdad del decodificador ($f_s = 1$: segmento apagado)}
+\label{tab:verdad}
+\footnotesize
+\input{generado/tabla_verdad.tex}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{kmaps.pdf}
+\caption{Mapas de Karnaugh de las siete funciones, con los implicantes que usa el circuito. Los recuadros partidos corresponden a grupos que dan la vuelta al mapa. Algunos términos se repiten entre funciones: $\overline{X}\,\overline{Y}Z$ en $f_d$ y $f_e$, y $WX\overline{Z}$ en $f_b$ y $f_c$. Se mantuvieron separados para replicar el circuito original; compartirlos ahorraría dos compuertas.}
+\label{fig:kmaps}
+\end{figure*}
+
+\subsection{Correcciones al circuito original}
+El netlist de \texttt{Circuitos\_Unidos.ms14} se extrajo directamente del archivo y se simuló. El análisis llevó a tres cambios:
+\begin{enumerate}
+\item \emph{Compuerta mal cableada.} La compuerta U50 del segmento $b$ usaba $\overline{X}$ en lugar de $\overline{Y}$, con lo que su término valía siempre 0. El segmento $b$ quedaba encendido en el valor 5 y este se veía como un 9. La versión \texttt{Perez\_Arreglado.ms14} sí tiene bien ese segmento, lo que apunta a un error al unir los circuitos.
+\item \emph{Entrada flotante.} La habilitación $\overline{E}$ de las NOR quedó sin conectar. Una entrada TTL flotante se lee como 1, lo que deshabilitaría el multiplexor y dejaría el display fijo en 0. En \texttt{NewMUX.ms14} iba a tierra, y así queda en la PCB.
+\item \emph{Punto decimal.} El símbolo del display en la simulación no tiene ese pin, aunque el enunciado lo exige. En la PCB, el punto se conecta a $\overline{SEL}$ a través de R22 y enciende con la entrada decimal seleccionada.
+\end{enumerate}
+
+\subsection{Familia lógica}
+La lista original de componentes mezclaba 74LS con CD4073B. Se unificó en 74LS por dos incompatibilidades a \SI{5}{\volt}: la CD4073B absorbe como mínimo \SI{0.51}{\milli\ampere} a $V_O = \SI{0.4}{\volt}$ \cite{cd4073}, poco más que los \SI{0.4}{\milli\ampere} de una sola entrada LS, y exige $V_{IH} = \SI{3.5}{\volt}$, por encima de los \SI{3.4}{\volt} típicos de una salida LS \cite{ls32}. Además, los \SI{8}{\milli\ampere} de $I_{OL}$ de la familia LS permiten manejar el display sin una etapa de potencia.
+
+\section{Diseño eléctrico}
+\subsection{Segmentos}
+La corriente de cada segmento la fija su resistencia en serie:
+\begin{equation}
+I_{seg} = \frac{V_{CC} - V_F - V_{OL}}{R} = \frac{5 - 1{,}9 - 0{,}31}{470} \approx \SI{5.9}{\milli\ampere}
+\end{equation}
+El $V_F$ de \SI{1.9}{\volt} a esta corriente es un valor supuesto: la hoja de datos solo indica \SI{2.0}{\volt} típicos y \SI{2.6}{\volt} máximos a \SI{20}{\milli\ampere} \cite{lts6960}. Con $V_{CC} = \SI{5.25}{\volt}$ y $V_F = \SI{1.7}{\volt}$ la corriente sube a unos \SI{6.8}{\milli\ampere}, todavía dentro de $I_{OL} = \SI{8}{\milli\ampere}$ y lejos de los \SI{25}{\milli\ampere} continuos que admite el display.
+
+\subsection{Entradas}
+Una entrada LS abierta se lee como 1, así que cada interruptor necesita un pull-down capaz de absorber la corriente de las entradas que alimenta sin superar $V_{IL} = \SI{0.8}{\volt}$. La línea más cargada es $D_7$, con tres entradas:
+\begin{equation}
+V_{pd} = n\,I_{IL}\,R_{pd} = 3 \cdot \SI{0.4}{\milli\ampere} \cdot \SI{470}{\ohm} = \SI{0.56}{\volt}
+\end{equation}
+El costo es una corriente de \SI{10.6}{\milli\ampere} por interruptor cerrado, que entra en el presupuesto de consumo. El selector $SEL$ es un interruptor DIP de una posición con el mismo pull-down; alimenta dos entradas, lo que da \SI{0.38}{\volt}.
+
+\subsection{Abanico de salida}
+De las hojas de datos, el abanico máximo es
+\begin{equation}
+N_{max} = \min\!\left(\frac{I_{OL}}{I_{IL}},\frac{I_{OH}}{I_{IH}}\right) = \min\!\left(\frac{8}{0{,}4},\frac{400}{20}\right) = 20
+\end{equation}
+Las redes más cargadas son \vRedesFanOut{}, con \vFanOut{} entradas cada una, por lo que el margen es suficiente.
+
+\subsection{Retardo en el peor camino}
+El camino lógico más largo va de una línea decimal a un segmento y atraviesa 6 OR, 2 AND y 1 inversor. Con los valores de \cite{ls32,ls08,ls04}:
+\begin{align}
+t_{tip} &= 6(14) + 2(10) + 10 = \SI{114}{\nano\second} \\
+t_{max} &= 6(22) + 2(20) + 15 = \SI{187}{\nano\second}
+\end{align}
+Como las entradas son interruptores manuales, estos tiempos no limitan el uso, pero sirven para contrastar la simulación.
+
+\subsection{Consumo y desacople}
+Los integrados consumen como máximo $\sum I_{CCL} = \SI{186}{\milli\ampere}$. En el peor caso absoluto, con los 15 interruptores cerrados y todos los segmentos encendidos a \SI{5.25}{\volt}, se suman unos \SI{55}{\milli\ampere} del display y \SI{168}{\milli\ampere} de los pull-down, para un total cercano a \SI{410}{\milli\ampere}. El regulador, de \SI{1}{\ampere}, y el conector, de \SI{2.5}{\ampere}, lo soportan; el uso normal es mucho menor, porque se activa una sola línea decimal a la vez.
+
+Cada integrado tiene un capacitor de \SI{100}{\nano\farad} junto al pin 14. Para un transitorio supuesto de \SI{10}{\milli\ampere} durante \SI{20}{\nano\second}, la caída local es
+\begin{equation}
+\Delta V = \frac{I\,\Delta t}{C} = \frac{\SI{10}{\milli\ampere} \cdot \SI{20}{\nano\second}}{\SI{100}{\nano\farad}} = \SI{2}{\milli\volt}
+\end{equation}
+
+\subsection{Alimentación con batería}
+La entrada es un conector de barril PJ-202A de $5{,}5 \times 2{,}1$\,mm con centro positivo \cite{pj202a}, para una batería alcalina de 9\,V \cite{en522}. Como el voltaje de la batería cae durante la descarga, se eligió el regulador de baja caída LM2940CT-5.0 \cite{lm2940} en lugar de un 7805, que necesita al menos \SI{7.5}{\volt} a la entrada para mantener la regulación \cite{lm340}. El LM2940 tiene una caída típica de \SI{110}{\milli\volt} a \SI{100}{\milli\ampere} y una entrada mínima garantizada de \SI{6.25}{\volt}. Además soporta hasta \SI{-15}{\volt} en la entrada, lo que protege la placa si la batería se conecta al revés sin un diodo en serie que restaría casi \SI{0.5}{\volt}. Su salida exige al menos \SI{22}{\micro\farad} con una ESR de \SI{0.1}{\ohm} a \SI{1}{\ohm}, condición para la que se usa C26 de \SI{100}{\micro\farad}.
+
+Con una resistencia interna supuesta de \SI{3}{\ohm} para una batería casi agotada, y unos \SI{178}{\milli\ampere} de carga, la placa deja de tener regulación garantizada en
+\begin{equation}
+V_{BAT,min} = V_{IN,min} + I_{BAT}R_{BAT} \approx 6{,}25 + 0{,}18 \cdot 3 \approx \SI{6.8}{\volt}
+\end{equation}
+La disipación del regulador, incluida su corriente de reposo $I_Q$, es
+\begin{equation}
+P_{VR1} = (V_{IN} - V_{CC})\,I_{CC} + V_{IN}\,I_Q
+\end{equation}
+En condiciones nominales llega a \SI{\vPregNom}{\watt}. Con $R_{\theta JA} = \SI{60}{\celsius\per\watt}$, valor conservador supuesto para un TO-220 sin disipador y al aire (la hoja de datos da \SI{23.3}{\celsius\per\watt} en sus condiciones de prueba), resulta $T_J \approx \SI{\vTjNom}{\celsius}$ a \SI{25}{\celsius} de ambiente, por debajo del límite de \SI{125}{\celsius}.
+
+La principal limitación es la autonomía. La placa consume de \SI{\vIbatMinNom}{\milli\ampere} a \SI{\vIbatMaxNom}{\milli\ampere} de la batería, y la hoja de datos de la Energizer 522 solo llega a \SI{50}{\milli\ampere}, donde da \SI{450}{\milli\ampere\hour} hasta \SI{4.8}{\volt} \cite{en522}. Con esa capacidad, la autonomía sería de \SI{\vCotaMin}{\hour} a \SI{\vCotaMax}{\hour}; como la capacidad de una alcalina baja al aumentar la corriente, debe tomarse como cota superior.
+
+\section{Implementación en PCB}
+El diseño se hizo en KiCad~10 \cite{kicad} con un esquemático jerárquico de seis hojas, incluido como apéndice. La placa, de dos capas, mide $\num{\vAncho} \times \num{\vAlto}$\,mm. El conector de barril está en el borde superior, con la lengüeta del regulador hacia afuera. Los integrados se colocaron siguiendo el flujo de la señal, de los interruptores en el borde inferior al display en la esquina superior derecha, con los inversores del bus $WXYZ$ en el centro porque esas redes llegan a 12 integrados (Fig.~\ref{fig:pcb3d}).
+
+La alimentación se ruteó antes que las señales, con rieles de \SI{0.8}{\milli\meter} en B.Cu para \SI{5}{\volt} y GND por cada fila de integrados, unidos por dos troncales de \SI{1}{\milli\meter} en F.Cu. El pin 14 de cada integrado llega a su capacitor en línea recta. Después, Freerouting \cite{freerouting} ruteó el resto con pistas de \SI{0.25}{\milli\meter} y separación de \SI{0.2}{\milli\meter}, sin dejar redes sin conectar (Fig.~\ref{fig:cobre}). Finalmente se agregaron planos de GND en ambas caras, unidos por \vViasGnd{} vías. La Tabla~\ref{tab:pcb} resume la placa. La caída estimada en el cobre, con \SI{0.2}{\ampere} en una troncal de \SI{135}{\milli\meter} y \SI{50}{\milli\ampere} en un riel de \SI{105}{\milli\meter}, a \SI{0.49}{\milli\ohm} por cuadro en cobre de \SI{35}{\micro\meter}, es de unos \SI{16}{\milli\volt}.
+
+La serigrafía se diseñó para que la placa se explique sola, aun con los integrados montados (Fig.~\ref{fig:pcb3d}b). La cara superior delimita cada bloque funcional, indica el flujo de la señal y da la función, la referencia y el número de parte de cada integrado fuera de su cuerpo, donde el chip no los tapa. Rotula el bus $WXYZ$, el selector $SEL$ con su complemento y las salidas de segmento $A$ a $G$ y el punto en el pin de la compuerta que las genera, e incluye una guía de uso, la tabla de caracteres del display, el logo del Tecnológico de Costa Rica, el del proyecto MUX7 y el nombre de los autores. Los alambres del toro del logo MUX7 se engrosaron a \SI{0.16}{\milli\meter} para respetar el mínimo habitual de serigrafía de \SI{0.15}{\milli\meter}. La cara inferior lleva las ecuaciones de los tres bloques y la tabla de verdad (Fig.~\ref{fig:pcbinf}).
+
+\begin{table}[t]
+\centering
+\caption{Resumen de la placa}
+\label{tab:pcb}
+\begin{tabular}{@{}l r@{}}
+\toprule
+Dimensiones & $\num{\vAncho} \times \num{\vAlto}$\,mm\\
+Capas de cobre & 2\\
+Huellas & \vFootprints\\
+Pads de orificio pasante & \vPads\\
+Redes & \vRedes\\
+Largo de pistas, F.Cu / B.Cu & \SI{\vLongF}{\meter} / \SI{\vLongB}{\meter}\\
+Vías totales & \vVias\\
+\quad de señal y alimentación ruteadas & \the\numexpr\vVias-\vViasGnd\relax\\
+\quad de unión entre planos de GND & \vViasGnd\\
+Pista mínima / separación mínima & \SI{0.25}{\milli\meter} / \SI{0.2}{\milli\meter}\\
+Vía (diámetro / taladro) & \SI{0.8}{\milli\meter} / \SI{0.4}{\milli\meter}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}[b]{0.335\textwidth}\centering
+\includegraphics[width=\linewidth]{pcb_3d_sup.png}\\[1mm]{\footnotesize (a) Vista superior}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.335\textwidth}\centering
+\pcbvista{0.98\linewidth}{pcb_serigrafia.pdf}\\[1mm]{\footnotesize (b) Serigrafía}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.315\textwidth}\centering
+\includegraphics[width=\linewidth]{pcb_3d_iso.png}\\[1mm]{\footnotesize (c) Vista en perspectiva}
+\end{minipage}
+\caption{Modelo 3D de la PCB generado en KiCad y serigrafía de la cara superior. No son fotografías: la placa aún no se ha fabricado.}
+\label{fig:pcb3d}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}[b]{0.40\textwidth}\centering
+\includegraphics[width=\linewidth]{pcb_3d_inf.png}\\[1mm]{\footnotesize (a) Modelo 3D}
+\end{minipage}\hspace{6mm}
+\begin{minipage}[b]{0.40\textwidth}\centering
+\pcbvistainf{0.98\linewidth}{pcb_serigrafia_inf.pdf}\\[1mm]{\footnotesize (b) Serigrafía}
+\end{minipage}
+\caption{Cara inferior de la PCB, vista desde abajo, con las ecuaciones booleanas de los tres bloques y la tabla de verdad.}
+\label{fig:pcbinf}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}[b]{0.46\textwidth}\centering
+\pcbvista{\linewidth}{pcb_F.pdf}\\[1mm]{\footnotesize (a) F.Cu: señales verticales y troncales de alimentación}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.46\textwidth}\centering
+\pcbvista{\linewidth}{pcb_B.pdf}\\[1mm]{\footnotesize (b) B.Cu: señales horizontales y rieles de alimentación}
+\end{minipage}
+\caption{Pistas de cada capa, sin mostrar los planos de GND para que se distinga el ruteo.}
+\label{fig:cobre}
+\end{figure*}
+
+\section{Validación}
+\subsection{Simulación booleana exhaustiva}
+El netlist exportado por KiCad se simuló a nivel de compuerta con el pinout real de cada integrado y se comparó con el circuito de Multisim corregido en las $2^{15} = \vNComb$ combinaciones de los 15 interruptores: hubo \vNDif{} diferencias. Contra el circuito original sin corregir, difiere en \vNDifOrig{} combinaciones, todas cuando el display muestra un 5. La misma prueba confirmó la tabla de verdad, el punto decimal, los pull-down y que las \vNLibres{} compuertas libres tienen sus entradas a nivel fijo.
+
+\subsection{Reglas eléctricas y de diseño}
+La verificación eléctrica (ERC) y la de reglas de diseño (DRC) de KiCad terminaron con 0 violaciones, 0 elementos sin conectar y 0 diferencias de paridad entre la PCB y el esquemático.
+
+\subsection{Modelo SPICE}
+La prueba booleana no ve niveles de voltaje, corrientes ni tiempos, y por eso se simuló la placa completa en ngspice \cite{ngspice}. No se dispuso de modelos de transistores de esta familia, así que cada compuerta se representó con un modelo de comportamiento. El umbral de cada entrada de voltaje $v$ es
+\begin{equation}
+x(v) = \tfrac{1}{2}\left[1 + \tanh\!\left(\frac{v - V_{TH}}{V_{SW}}\right)\right]
+\end{equation}
+La función lógica $f$ de los $x_i$ se retrasa con un polo cuya constante depende del sentido del cambio:
+\begin{equation}
+\dot{n} = \frac{f - n}{\tau},\quad \tau = \begin{cases}\tau_r & f > n\\ \tau_f & f \le n\end{cases}
+\end{equation}
+La salida es un tótem con dos ramas separadas, donde $[\,\cdot\,]^{+}$ es la parte positiva suavizada:
+\begin{align}
+i_{hi} &= n\,[V_{CC} - V_{d} - v_o]^{+} / R_H \\
+i_{lo} &= (1 - n)\,[v_o - V_{OL0}]^{+} / R_L
+\end{align}
+La rama superior solo entrega corriente, como la etapa real: con la salida en alto, el LED no encuentra un camino hacia tierra y queda apagado aunque $V_{CC} - V_{OH}$ sea cercano a $V_F$. Cada entrada entrega $I_{IL}$ cuando está en bajo, tiene una resistencia de \SI{135}{\kilo\ohm} que da $I_{IH}$ y una capacitancia de \SI{5}{\pico\farad}, este último un valor supuesto. El consumo $I_{CC}$ de cada compuerta depende de $n$; $I_{IL}$ no se le suma porque las hojas de datos miden $I_{CC}$ con las entradas a tierra y ya la incluye.
+
+Con $R_H = \SI{120}{\ohm}$, $R_L = \SI{25}{\ohm}$, $V_d = \SI{1.55}{\volt}$ y $V_{OL0} = \SI{0.15}{\volt}$, el modelo da $V_{OH} = \SI{\vVohDC}{\volt}$ a \SI{-0.4}{\milli\ampere}, $V_{OL} = \SI{\vVolCuatro}{\volt}$ a \SI{4}{\milli\ampere} y \SI{\vVolOcho}{\volt} a \SI{8}{\milli\ampere}, $I_{OS} = \SI{\vIosDC}{\milli\ampere}$, $I_{IL} = \SI{\vIilDC}{\milli\ampere}$ e $I_{IH} = \SI{\vIihDC}{\micro\ampere}$, todos dentro de lo que indican \cite{ls32,ls08,ls02,ls04,ls11,ls21}. Las constantes $\tau_r$ y $\tau_f$ se ajustaron con la carga de prueba de las hojas de datos ($R_L = \SI{2}{\kilo\ohm}$, $C_L = \SI{15}{\pico\farad}$), hasta reproducir $t_{PLH}$ y $t_{PHL}$ medidos a \SI{1.3}{\volt} (Tabla~\ref{tab:modelo}).
+
+\begin{table}[t]
+\centering
+\caption{Calibración del modelo con las hojas de datos}
+\label{tab:modelo}
+\footnotesize
+\input{generado/tabla_modelo.tex}
+\end{table}
+
+\subsection{Capacitancia de las redes}
+El netlist SPICE se genera desde el de KiCad, con una capacitancia por red que depende de su largo $L$ y su número de vías $N_v$ en la PCB:
+\begin{equation}
+C_{red} = C' L + N_v C_{via}
+\end{equation}
+donde $C_{via} = \SI{0.4}{\pico\farad}$ es un valor supuesto. Para una pista de $w = \SI{0.25}{\milli\meter}$ sobre $h = \SI{1.5}{\milli\meter}$ de FR-4 con $\varepsilon_r = 4{,}5$, la fórmula de microcinta de IPC-2141 \cite{ipc2141} da
+\begin{equation}
+Z_0 = \frac{87}{\sqrt{\varepsilon_r + 1{,}41}} \ln\!\left(\frac{5{,}98\,h}{0{,}8\,w + t}\right) \approx \SI{129}{\ohm}
+\end{equation}
+y, con $\varepsilon_{ef} \approx 3$, $C' = \sqrt{\varepsilon_{ef}}/(c\,Z_0) \approx \SI{45}{\pico\farad\per\meter}$. Se usó \SI{0.05}{\pico\farad\per\milli\meter}. La red más larga, \vNetMayorNom{}, mide \SI{\vNetMayorMM}{\milli\meter} y suma \SI{\vNetMayorC}{\pico\farad}. La capacitancia de sus \vNetMayorCargas{} entradas, \SI{\vNetMayorCin}{\pico\farad}, pesa bastante más que la de las pistas.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{display_spice.pdf}
+\caption{Lo que muestra el display en cada vector según las corrientes de LED simuladas en SPICE. Arriba, el circuito de la PCB. Las otras dos filas reintroducen los defectos del archivo original; los recuadros marcan los vectores que difieren de la fila superior.}
+\label{fig:display}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{ondas.pdf}
+\caption{Transición de BIN = 7 a BIN = 8 en SPICE, de arriba abajo: entradas, salidas del multiplexor y salidas de segmento antes de la resistencia. Cada carril abarca de 0 a \SI{6.5}{\volt}.}
+\label{fig:ondas}
+\end{figure*}
+
+\subsection{Pruebas}
+Se aplicaron \vNVec{} vectores de \SI{1}{\micro\second}: los 16 valores binarios con $SEL = 0$, y las 10 líneas decimales con $SEL = 1$ y la entrada binaria fija en A, para comprobar que el multiplexor la ignora. Los interruptores se modelaron como conductancias de \SI{1}{\siemens} que cierran en \SI{20}{\nano\second}. Un segmento se considera encendido con más de \SI{1}{\milli\ampere} y apagado con menos de \SI{100}{\micro\ampere}, medidos en el último \SI{10}{\percent} de cada vector. La simulación parte de la batería: una fuente con resistencia interna supuesta alimenta a J1, y el regulador se modeló como una fuente con caída mínima fija, que toma de su entrada la corriente de salida más $I_Q$. Se simularon tres esquinas:
+\begin{itemize}
+\item \emph{Nominal:} batería de \SI{9}{\volt} y \SI{1.5}{\ohm}, salida de \SI{5.00}{\volt}, retardos típicos, umbral de \SI{1.3}{\volt} y LED de \SI{1.9}{\volt}.
+\item \emph{Lenta:} batería de \SI{6.8}{\volt} y \SI{3}{\ohm}, salida de \SI{4.75}{\volt}, retardos máximos, $V_{OL}$ y $V_{OH}$ en su límite, umbral de \SI{1.85}{\volt} y LED de \SI{2.3}{\volt}.
+\item \emph{Alta:} batería de \SI{9.5}{\volt} y \SI{1}{\ohm}, salida de \SI{5.25}{\volt}, $I_{CC}$ máximo, umbral de \SI{0.95}{\volt} y LED de \SI{1.7}{\volt}.
+\end{itemize}
+
+\subsection{Resultados}
+Las tres esquinas pasaron los \vNVec{} vectores sin errores (Tabla~\ref{tab:esquinas}). La corriente nominal de segmento, \SI{\vISegNom}{\milli\ampere}, y el voltaje del pull-down, \SI{\vVPull}{\volt}, coinciden con el cálculo de la sección anterior. La fila superior de la Fig.~\ref{fig:display} muestra lo que indica el display en cada vector, dibujado a partir de las corrientes simuladas.
+
+\begin{table}[t]
+\centering
+\caption{Resultados de SPICE en las tres esquinas}
+\label{tab:esquinas}
+\footnotesize
+\input{generado/tabla_esquinas.tex}
+\end{table}
+
+Para comprobar que la prueba es capaz de detectar fallas, se simularon también los dos defectos originales. Con el error de U50 fallan \vErrUcin{} vectores, exactamente el 5 binario y el decimal. Con la entrada flotante fallan \vErrFlot{} de \vNVec{}, porque el display se queda en 0: solo pasan los dos vectores cuyo valor correcto es 0. Ambos resultados coinciden con lo predicho en la Sección~II.
+
+La Fig.~\ref{fig:ondas} muestra la transición de 7 a 8, que cambia los cuatro bits a la vez. Los segmentos se asientan antes de \SI{100}{\nano\second}, y se ven los pequeños pulsos de $b$ y $c$ que aparecen porque los bits no llegan al mismo tiempo. La Fig.~\ref{fig:vectores} resume el consumo y el asentamiento por vector. El consumo depende de los segmentos encendidos y de los interruptores cerrados: en condiciones nominales va de \SI{\vIccMinNom}{\milli\ampere} con el 1 hasta \SI{\vIccMaxNom}{\milli\ampere} con el 8 decimal, que suma los siete segmentos, el punto y cuatro interruptores cerrados, contando el selector. El máximo simulado, \SI{\vIccMaxAlt}{\milli\ampere} en la esquina alta, queda por debajo de los \SI{410}{\milli\ampere} del peor caso absoluto, que supone los 15 interruptores cerrados. Incluso en la esquina lenta, con la batería casi agotada, la entrada de VR1 se mantiene en \SI{\vVinMinLen}{\volt}, sobre el mínimo garantizado, y la placa no presenta errores. En la esquina alta, VR1 disipa \SI{\vPregAlt}{\watt}.
+
+El asentamiento nominal, \SI{\vAsNom}{\nano\second}, supera a los \SI{114}{\nano\second} calculados porque las hojas de datos especifican el retardo con \SI{15}{\pico\farad} y aquí las redes más cargadas del bus, como $Z$, tienen unos \SI{\vCargaZ}{\pico\farad}. El de la esquina lenta, \SI{\vAsLen}{\nano\second}, supera a los \SI{187}{\nano\second} porque combina retardos máximos con un umbral de \SI{1.85}{\volt}, más alto que los \SI{1.3}{\volt} de medición, y es por lo tanto una cota pesimista. El glitch más ancho dura \SI{\vGlitchMax}{\nano\second}, en vectores que cambian varios bits a la vez, algo que un interruptor manual difícilmente produce. Su duración es muy inferior a lo que el ojo puede percibir.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{vectores.pdf}
+\caption{Consumo en el riel de 5\,V y tiempo de asentamiento por vector en las tres esquinas. El primer vector no tiene tiempo de asentamiento porque no hay transición previa.}
+\label{fig:vectores}
+\end{figure}
+
+\subsection{Prototipo en protoboard}
+Antes de la PCB, el circuito se armó en protoboard con integrados 74LS (Fig.~\ref{fig:protoboard}). El cableado es deficiente a nivel estético, pero 100\,\% funcional. Esto respalda el diseño lógico y es coherente con que los defectos corregidos estuvieran en el archivo unido de Multisim y no en el montaje. No valida la PCB, porque no es el mismo circuito físico: en la fotografía se cuentan 31 integrados, frente a 25 en la PCB, el display es un 5161BS en lugar del LTS-6960HR, y la alimentación entra por bornes, sin J1 ni VR1.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\linewidth]{protoboard.jpg}
+\caption{Prototipo en protoboard. El cableado es deficiente a nivel estético, pero 100\,\% funcional.}
+\label{fig:protoboard}
+\end{figure}
+
+\subsection{Limitaciones}
+La PCB no se ha construido y este trabajo no incluye mediciones del montaje en protoboard, de modo que ningún resultado es una medición. El modelo reproduce lo que especifican las hojas de datos, pero no es un modelo de transistores: no incluye la corriente de conmutación del tótem, la inductancia de las pistas, el rebote de tierra ni la temperatura, y la simulación de alimentación no incluye la resistencia de los rieles. $C_{IN}$, $C_{via}$, la resistencia de la batería y $R_{\theta JA}$ son valores supuestos. El regulador no incluye su lazo de control, por lo que esta simulación no valida su estabilidad con C26: debe comprobarse con osciloscopio en el prototipo, ya que depende de la ESR real del capacitor. La autonomía no se midió. Tampoco se simuló el rebote mecánico de los interruptores; al ser un circuito combinacional, sin memoria, este solo produciría transitorios mientras dura.
+
+\section{Conclusiones}
+Se llevó a PCB el decodificador hexadecimal de siete segmentos con 25 integrados 74LS en DIP. El análisis del netlist original encontró dos defectos en el archivo, y el dimensionamiento añadió lo que el hardware real necesita: pull-down, resistencias de segmento, desacople y el punto decimal. La simulación booleana, las verificaciones de KiCad y SPICE coinciden en que el diseño corregido cumple su tabla de verdad, y SPICE además detectó ambos defectos al reintroducirlos, lo que da confianza en su capacidad para encontrar fallas. El montaje en protoboard respalda la lógica del diseño, pero no sustituye la prueba de la PCB.
+
+El paso siguiente es fabricar y armar la placa para medir la corriente de segmento, el consumo y el tiempo de asentamiento, y contrastarlos con la Tabla~\ref{tab:esquinas}. Como mejora del diseño, compartir los dos términos repetidos ahorraría compuertas sin cambiar la función, y una fuente de mayor capacidad, como un portapilas de seis celdas AA con la misma clavija, daría más autonomía que una batería de 9\,V.
+
+\section*{Apéndice: esquemático completo}
+Las Figs.~\ref{fig:sch1} a \ref{fig:sch5} reproducen las hojas del esquemático de KiCad. Son vectoriales: se pueden ampliar en el PDF para leer los números de pin.
+
+\begin{figure*}[p]
+\centering
+\includegraphics[page=2,width=\textwidth,trim=15mm 100mm 90mm 14mm,clip]{esquematico.pdf}
+\caption{Hoja de entradas y codificador de 10 a 4 líneas.}
+\label{fig:sch1}
+\vspace{4mm}
+\includegraphics[page=6,width=\textwidth,trim=14mm 14mm 12mm 14mm,clip]{esquematico.pdf}
+\caption{Hoja de alimentación, desacople y compuertas libres.}
+\label{fig:sch2}
+\end{figure*}
+
+\begin{figure*}[p]
+\centering
+\begin{minipage}[t]{0.5\textwidth}\centering\vspace{0pt}
+\includegraphics[page=3,width=\linewidth,trim=25mm 18mm 225mm 15mm,clip]{esquematico.pdf}
+\caption{Hoja del multiplexor de 4 bits.}
+\label{fig:sch3}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\centering\vspace{0pt}
+\includegraphics[page=5,width=\linewidth,trim=90mm 72mm 45mm 45mm,clip]{esquematico.pdf}
+\caption{Hoja del display.}
+\label{fig:sch4}
+\end{minipage}
+\end{figure*}
+
+\begin{figure*}[p]
+\centering
+\includegraphics[page=4,angle=90,height=0.93\textheight,trim=25mm 110mm 85mm 22mm,clip]{esquematico.pdf}
+\caption{Hoja del decodificador de 7 segmentos.}
+\label{fig:sch5}
+\end{figure*}
+
+\begin{thebibliography}{00}
+\bibitem{enunciado} E. Rivera Alvarado, ``Lógica combinacional: codificadores, decodificadores y multiplexores'', enunciado de proyecto, EL-3307 Diseño Lógico, Escuela de Ingeniería Electrónica, Tecnológico de Costa Rica, 2023.
+\bibitem{ls32} Texas Instruments, ``SN54LS32, SN74LS32: quadruple 2-input positive-OR gates'', SDLS100, dic. 1983, rev. mar. 1988.
+\bibitem{ls08} Texas Instruments, ``SN54LS08, SN74LS08: quadruple 2-input positive-AND gates'', SDLS033, dic. 1983, rev. mar. 1988.
+\bibitem{ls02} Texas Instruments, ``SN54LS02, SN74LS02: quadruple 2-input positive-NOR gates'', SDLS027, dic. 1983, rev. mar. 1988.
+\bibitem{ls04} Texas Instruments, ``SN54LS04, SN74LS04: hex inverters'', SDLS029C, dic. 1983, rev. ene. 2004.
+\bibitem{ls11} Texas Instruments, ``SN54LS11, SN74LS11: triple 3-input positive-AND gates'', SDLS131, abr. 1985, rev. mar. 1988.
+\bibitem{ls21} Texas Instruments, ``SN54LS21, SN74LS21: dual 4-input positive-AND gates'', SDLS139, abr. 1985, rev. mar. 1988.
+\bibitem{cd4073} Texas Instruments, ``CD4073B, CD4081B, CD4082B types: CMOS AND gates'', SCHS057C, rev. sep. 2003.
+\bibitem{lts6960} Lite-On Technology, ``LTS-6960HR: LED display'', hoja de datos.
+\bibitem{pj202a} Same Sky, ``PJ-202A: DC power jack'', hoja de datos, jul. 2025.
+\bibitem{en522} Energizer, ``Energizer 522: product datasheet'', form 522GL1019.
+\bibitem{lm2940} Texas Instruments, ``LM2940x 1-A low dropout regulator'', SNVS769J, mar. 2000, rev. dic. 2014.
+\bibitem{lm340} Texas Instruments, ``LM340, LM7805 family wide $V_{IN}$ 1.5-A fixed voltage regulators'', SNOSBT0L, feb. 2000, rev. sep. 2016.
+\bibitem{kicad} KiCad EDA, versión 10.0.1. [En línea]. Disponible: https://www.kicad.org
+\bibitem{ngspice} ngspice, versión 46. [En línea]. Disponible: https://ngspice.sourceforge.io
+\bibitem{freerouting} Freerouting, versión 2.4.1. [En línea]. Disponible: https://github.com/freerouting/freerouting
+\bibitem{ipc2141} IPC, ``IPC-2141A: Design guide for high-speed controlled impedance circuit boards'', 2004.
+\end{thebibliography}
+
+\end{document}

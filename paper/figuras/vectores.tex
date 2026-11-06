@@ -1,0 +1,43 @@
+% Consumo y asentamiento por vector en las tres esquinas. Ancho: una columna (IEEE).
+% Datos: ../datos/vectores_corregido_*.csv (salida de la simulación SPICE).
+\documentclass[border=2pt]{standalone}
+\input{preamble.tex}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{
+  nominal/.style={cbBlue, only marks, mark=*, mark size=1.5pt},
+  lenta/.style={cbVermillion, only marks, mark=square*, mark size=1.4pt},
+  alta/.style={cbGreen, only marks, mark=triangle*, mark size=1.9pt},
+}
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=1 by 2, vertical sep=5mm},
+  width=89mm, height=44mm,
+  xmin=-0.7, xmax=25.7,
+  xtick={0,...,25},
+  tick label style={font=\scriptsize}, label style={font=\footnotesize},
+  unbounded coords=jump,
+  grid=major, xmajorgrids=true,
+  ymajorgrids=true,
+]
+\nextgroupplot[ylabel={Consumo (\si{\milli\ampere})}, ymin=90, ymax=290, xticklabels={},
+  legend style={at={(0.5,1.03)}, anchor=south, legend columns=3, font=\scriptsize, draw=none, /tikz/every even column/.append style={column sep=3mm}}]
+\addplot[nominal] table[col sep=comma, x=n, y=icc_mA] {../datos/vectores_corregido_tipica.csv};
+\addlegendentry{Nominal (5,00\,V)}
+\addplot[lenta] table[col sep=comma, x=n, y=icc_mA] {../datos/vectores_corregido_lenta.csv};
+\addlegendentry{Lenta (4,75\,V)}
+\addplot[alta] table[col sep=comma, x=n, y=icc_mA] {../datos/vectores_corregido_alta.csv};
+\addlegendentry{Alta (5,25\,V)}
+\draw[gray, dashed, line width=0.4pt] (axis cs:15.5,90) -- (axis cs:15.5,290);
+\node[font=\scriptsize, gray!70!black] at (axis cs:7.5,278) {Binaria};
+\node[font=\scriptsize, gray!70!black] at (axis cs:20.5,278) {Decimal};
+\nextgroupplot[ylabel={Asentamiento (\si{\nano\second})}, ymin=0, ymax=320, xlabel={Vector aplicado},
+  xticklabels={0,1,2,3,4,5,6,7,8,9,A,B,C,D,E,F,D0,D1,D2,D3,D4,D5,D6,D7,D8,D9},
+  x tick label style={font=\tiny}]
+\addplot[nominal] table[col sep=comma, x=n, y=asent_ns] {../datos/vectores_corregido_tipica.csv};
+\addplot[lenta] table[col sep=comma, x=n, y=asent_ns] {../datos/vectores_corregido_lenta.csv};
+\addplot[alta] table[col sep=comma, x=n, y=asent_ns] {../datos/vectores_corregido_alta.csv};
+\draw[gray, dashed, line width=0.4pt] (axis cs:15.5,0) -- (axis cs:15.5,320);
+\end{groupplot}
+\end{tikzpicture}
+\end{document}
