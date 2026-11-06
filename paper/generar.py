@@ -18,20 +18,21 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(HERE)
-KI = os.path.join(RAIZ, "KiCad_Decodificador_7S")
+KI = os.path.join(RAIZ, "PCB_KiCad")
+SP = os.path.join(RAIZ, "spice")
 sys.path.insert(0, os.path.join(KI, "scripts"))
-sys.path.insert(0, os.path.join(KI, "spice"))
+sys.path.insert(0, SP)
 from gen_sch import CHIPS, SEGMENTS  # noqa: E402
 import modelo as M  # noqa: E402
 
-RES = os.path.join(KI, "spice", "results")
+RES = os.path.join(SP, "results")
 GEN = os.path.join(HERE, "generado")
 FIG = os.path.join(HERE, "figuras")
 os.makedirs(GEN, exist_ok=True)
 
 # ------------------------------------------------------------------- minitérminos
 mt = {}
-with open(os.path.join(RAIZ, "1-Logica Combinacional", "MinTerms.txt")) as fh:
+with open(os.path.join(RAIZ, "multisim", "MinTerms.txt")) as fh:
     for ln in fh:
         m = re.match(r"funcion ([A-G]): ([01]{16})", ln.strip())
         if m:
@@ -157,7 +158,7 @@ def coma_t(x, d=2):
 
 # Verificación booleana: se vuelve a correr para citar lo que da hoy
 sal = subprocess.run([sys.executable, "verify_netlist.py", os.path.join(os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(KI, "Decodificador_7S.net"))],
-                     cwd=os.path.join(KI, "scripts"), capture_output=True, text=True).stdout
+                     cwd=os.path.join(SP, "validacion"), capture_output=True, text=True).stdout
 m1 = re.search(r"(\d+) combinaciones, (\d+) diferencias", sal)
 m2 = re.search(r"por valor mostrado: \{5: (\d+)\}", sal)
 m3 = re.search(r"Mayor fan-out: (\[.*?\]) \(limite", sal)
@@ -167,7 +168,7 @@ placa = json.load(open(os.path.join(KI, "scripts", "ultima_placa.json")))
 abanico = {k.rsplit("/", 1)[-1]: v for k, v in ast.literal_eval(m3.group(1))}
 
 dc = jload("niveles_dc.json")
-par = json.load(open(os.path.join(KI, "spice", "parasitos.json"), encoding="utf8"))
+par = json.load(open(os.path.join(SP, "parasitos.json"), encoding="utf8"))
 senal = {k: v for k, v in par.items() if k not in ("GND", "+5V")}
 mayor = max(senal, key=lambda k: senal[k]["mm"])
 cp_mayor = senal[mayor]["mm"] * M.CP_MM + senal[mayor]["vias"] * M.CP_VIA
@@ -176,7 +177,36 @@ cargas_mayor = abanico[nom_mayor]
 red_z = senal[[k for k in senal if k.endswith("/Z")][0]]
 carga_z = abanico["Z"] * M.CIN + red_z["mm"] * M.CP_MM + red_z["vias"] * M.CP_VIA
 
+def ultimo_cambio(esq):
+    """Último cruce del umbral en las salidas de U26 durante la transición de 7 a 8, en ns."""
+    vth = M.ESQUINAS[esq]["VTH"]
+    with open(os.path.join(RES, f"ondas_bin8_corregido_{esq}.csv"), encoding="utf8") as fh:
+        filas_o = list(csv.DictReader(fh))
+    ult = None
+    for a_, b_ in zip(filas_o, filas_o[1:]):
+        if float(a_["t_ns"]) < 0:
+            continue
+        for s_ in "abcdefg":
+            if (float(a_["seg_" + s_]) - vth) * (float(b_["seg_" + s_]) - vth) < 0:
+                ult = float(b_["t_ns"])
+    return ult
+
+
+def pulso(esq, s_):
+    """Voltaje mínimo de una salida de U26 en la transición de 7 a 8 y tiempo bajo el umbral, en ns."""
+    vth = M.ESQUINAS[esq]["VTH"]
+    with open(os.path.join(RES, f"ondas_bin8_corregido_{esq}.csv"), encoding="utf8") as fh:
+        f_ = [(float(x["t_ns"]), float(x["seg_" + s_])) for x in csv.DictReader(fh) if float(x["t_ns"]) >= 0]
+    bajo = sum(b_[0] - a_[0] for a_, b_ in zip(f_, f_[1:]) if a_[1] < vth)
+    return min(v for _, v in f_), bajo
+
+
 mac = {
+    "TSieteNom": coma(ultimo_cambio("tipica"), 0), "TSieteLen": coma(ultimo_cambio("lenta"), 0),
+    "CaidaBNom": coma(pulso("tipica", "b")[0], 1), "CaidaCNom": coma(pulso("tipica", "c")[0], 1),
+    "CaidaBAlt": coma(pulso("alta", "b")[0], 1), "CaidaCAlt": coma(pulso("alta", "c")[0], 1),
+    "PulsoAlt": coma(max(pulso("alta", "b")[1], pulso("alta", "c")[1]), 0),
+    "NInt": re.search(r"total (\d+)", sal).group(1),
     "NComb": f"{int(m1.group(1)):,}".replace(",", "\\,"), "NDif": m1.group(2), "NDifOrig": f"{int(m2.group(1)):,}".replace(",", "\\,"),
     "FanOut": str(max(abanico.values())), "RedesFanOut": "$" + "$ y $".join(k for k, v in abanico.items() if v == max(abanico.values())) + "$", "NGates": str(nom["compuertas"]), "NUsadas": re.search(r"usadas (\d+)", sal).group(1), "NLibres": re.search(r"libres (\d+)", sal).group(1),
     "ISegNom": coma((nom["i_seg_min"] + nom["i_seg_max"]) / 2 * 1e3), "VPull": coma(nom["v_pulldown_max"], 3), "VolNom": coma(nom["vol_max"], 3),
@@ -222,11 +252,10 @@ with open(os.path.join(GEN, "tabla_esquinas.tex"), "w", encoding="utf8") as fh:
     filas = [
         ("Batería: voltaje (V) / resistencia ($\\Omega$)", [f"{coma_t(M.ESQUINAS[k]['VBAT'], 1)} / {coma_t(M.ESQUINAS[k]['RBAT'], 1)}" for k in ("tipica", "lenta", "alta")]),
         ("Salida del regulador, $V_{CC}$ (V)", [coma_t(M.ESQUINAS[k]["VCC"]) for k in ("tipica", "lenta", "alta")]),
-        ("$V_F$ del LED a 6 mA (V)", [coma_t(M.ESQUINAS[k]["vf"], 1) for k in ("tipica", "lenta", "alta")]),
+        ("$V_F$ del LED a 10 mA (V)", [coma_t(M.ESQUINAS[k]["vf"], 1) for k in ("tipica", "lenta", "alta")]),
         ("Vectores con error", [str(len(e["errores"])) for e in E]),
         ("Corriente de segmento (mA)", [coma_t((e["i_seg_min"] + e["i_seg_max"]) / 2 * 1e3) for e in E]),
-        ("$V_{OL}$ máx. en segmentos (V)", [coma_t(e["vol_max"], 3) for e in E]),
-        ("$V_{OH}$ mín. en segmentos (V)", [coma_t(e["voh_min"], 2) for e in E]),
+        ("$V_{OH}$ mín. de U26 (V)", [coma_t(e["voh_min"], 2) for e in E]),
         ("Pull-down con interruptor abierto (V)", [coma_t(e["v_pulldown_max"], 3) for e in E]),
         ("Consumo en el riel de 5 V (mA)", [rng(e["icc_min"], e["icc_max"], 1e3, 0) for e in E]),
         ("Corriente de la batería (mA)", [rng(e["ibat_min"], e["ibat_max"], 1e3, 0) for e in E]),

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 336" width="860" height="336" role="img" aria-labelledby="t d">
+<title id="t">Corriente de batería por dígito</title><desc id="d">De 118 a 155 mA según el dígito</desc>
+<style>
+text { font-family: system-ui,-apple-system,&quot;Segoe UI&quot;,Roboto,Helvetica,Arial,sans-serif; fill: #f0efec; }
+.h { font-size: 18px; font-weight: 600; }
+.s { font-size: 13px; fill: #898781; }
+.v { font-size: 30px; font-weight: 600; }
+.n { font-size: 14px; font-weight: 600; }
+.d { font-size: 13px; fill: #c3c2b7; }
+.e { font-size: 12px; fill: #898781; }
+.col { transform-box: fill-box; transform-origin: 50% 100%; animation: sube .8s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes sube { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<rect x="0.5" y="0.5" width="859" height="335" rx="14" fill="#1a1a19" stroke="#383835"/>
+<text class="h" x="28" y="38">Corriente de batería por dígito, en mA</text><text class="s" x="28" y="60">Entrada binaria, condición típica. Depende de qué compuertas quedan en bajo y de cuántos segmentos encienden.</text>
+<line x1="66" y1="288.0" x2="832" y2="288.0" stroke="#383835"/><text class="e" x="56" y="292.0" text-anchor="end" style="font-variant-numeric:tabular-nums">0</text>
+<line x1="66" y1="237.0" x2="832" y2="237.0" stroke="#2c2c2a"/><text class="e" x="56" y="241.0" text-anchor="end" style="font-variant-numeric:tabular-nums">50</text>
+<line x1="66" y1="186.0" x2="832" y2="186.0" stroke="#2c2c2a"/><text class="e" x="56" y="190.0" text-anchor="end" style="font-variant-numeric:tabular-nums">100</text>
+<line x1="66" y1="135.0" x2="832" y2="135.0" stroke="#2c2c2a"/><text class="e" x="56" y="139.0" text-anchor="end" style="font-variant-numeric:tabular-nums">150</text>
+<line x1="66" y1="84.0" x2="832" y2="84.0" stroke="#2c2c2a"/><text class="e" x="56" y="88.0" text-anchor="end" style="font-variant-numeric:tabular-nums">200</text>
+<path d="M77.9 288V169.2Q77.9 165.2 81.9 165.2H97.9Q101.9 165.2 101.9 169.2V288Z" fill="#3987e5" fill-opacity="0.4"/><path class="col" style="animation-delay:0.000s" d="M77.9 288V169.2Q77.9 165.2 81.9 165.2H97.9Q101.9 165.2 101.9 169.2V288Z" fill="#3987e5"><title>0: 120 mA</title></path>
+<text class="d" x="89.9" y="308" text-anchor="middle" style="font-variant-numeric:tabular-nums">0</text>
+<path d="M125.8 288V171.9Q125.8 167.9 129.8 167.9H145.8Q149.8 167.9 149.8 171.9V288Z" fill="#3987e5" fill-opacity="0.4"/><path class="col" style="animation-delay:0.035s" d="M125.8 288V171.9Q125.8 167.9 129.8 167.9H145.8Q149.8 167.9 149.8 171.9V288Z" fill="#3987e5"><title>1: 118 mA</title></path>
+<text class="d" x="137.8" y="308" text-anchor="middle" style="font-variant-numeric:tabular-nums">1</text>
+<text class="n" x="137.8" y="159.9" text-anchor="middle">118</text>
+<path d="M173.7 288V162.0Q173.7 158.0 177.7 158.0H193.7Q197.7 158.0 197.7 162.0V288Z" fill="#3987e5" fill-opacity="0.4"/><path class="col" style="animation-delay:0.070s" d="M173.7 288V162.0Q173.7 158.0 177.7 158.0H193.7Q197.7 158.0 197.7 162.0V288Z" fill="#3987e5"><title>2: 127 mA</title></path>
+<text class="d" x="185.7" y="308" text-anchor="middle" style="font-variant-numeric:tabular-nums">2</text>
+<path d="M221.6 288V152.9Q221.6 148.9 225.6 148.9H241.6Q245.6 148.9 245.6 152.9V288Z" fill="#3987e5" fill-opacity="0.4"/><path class="col" style="animation-delay:0.105s" d="M221.6 288V152.9Q221.6 148.9 225.6 148.9H241.6Q245.6 148.9 245.6 152.9V288Z" fill="#3987e5"><title>3: 136 mA</title></path>
+<text class="d" x="233.6" y="308" text-anchor="middle" style="font-variant-numeric:tabular-nums">3</text>
+<path d="M269.4 288V164.6Q269.4 160.6 273.4 160.6H289.4Q293.4 160.6 293.4 164.6V288Z" fill="#3987e5" fill-opacity="0.4"/><path class="col" style="animation-delay:0.140s" d="M269.4 288V164.6Q269.4 160.6 273.4 160.6H289.4Q293.4 160.6 293.4 164.6V288Z" fill="#3987e5"><title>4: 125 mA</title></path>
+<text class="d" x="281.4" y="308" text-anchor="middle" style="font-variant-numeric:tabular-nums">4</text>
+<path d="M317.3 288V151.9Q317.3 147.9 321.3 147.9H337.3Q341.3 147.9 341.3 151.9V288Z" fill="#3987e5" fill-opacity="0.4"/><path class="col" style="animation-delay:0.175s" d="M317.3 288V151.9Q317.3 147.9 321.3 147.9H337.3Q341.3 147.9 341.3 151.9V288Z" fill="#3987e5"><title>5: 137 mA</title></path>
+<text class="d" x="329.3" y="308" text-anchor="middle" style="font-variant-numeric:tabular-nums">5</text>
+<path d="M365.2 288V148.3Q365.2 144.3 369.2 144.3H385.2Q389.2 144.3 389.2 148.3V288Z" fill="#3987e5" fill-opacity="0.4"/><path class="col" style="animation-delay:0.210s" d="M365.2 288V148.3Q365.2 144.3 369.2 144.3H385.2Q389.2 144.3 389.2 148.3V288Z" fill="#3987e5"><title>6: 141 mA</title></path>
+<text class="d" x="377.2" y="308" text-anchor="middle" style="font-variant-numeric:tabular-nums">6</text>
+<path d="M413.1 288V147.4Q413.1 143.4 417.1 143.4H433.1Q437.1 143.4 437.1 147.4V288Z" fill="#3987e5" fill-opacity="0.4"/><path class="col" style="animation-delay:0.245s" d="M413.1 288V147.4Q413.1 143.4 417.1 143.4H433.1Q437.1 143.4 437.1 147.4V288Z" fill="#3987e5"><title>7: 142 mA</title></path>
+<text class="d" x="425.1" y="308" text-anchor="middle" style="font-variant-numeric:tabular-nums">7</text>
+<path d="M460.9 288V155.6Q460.9 151.6 464.9 151.6H480.9Q484.9 151.6 484.9 155.6V288Z" fill="#3987e5" fill-opacity="0.4"/><path class="col" style="animation-delay:0.280s" d="M460.9 288V155.6Q460.9 151.6 464.9 151.6H480.9Q484.9 151.6 484.9 155.6V288Z" fill="#3987e5"><title>8: 134 mA</title></path>
+<text class="d" x="472.9" y="308" text-anchor="middle" style="font-variant-numeric:tabular-nums">8</text>
+<path d="M508.8 288V151.6Q508.8 147.6 512.8 147.6H528.8Q532.8 147.6 532.8 151.6V288Z" fill="#3987e5" fill-opacity="0.4"/><path class="col" style="animation-delay:0.315s" d="M508.8 288V151.6Q508.8 147.6 512.8 147.6H528.8Q532.8 147.6 532.8 151.6V288Z" fill="#3987e5"><title>9: 138 mA</title></path>
+<text class="d" x="520.8" y="308" text-anchor="middle" style="font-variant-numeric:tabular-nums">9</text>
+<path d="M556.7 288V148.5Q556.7 144.5 560.7 144.5H576.7Q580.7 144.5 580.7 148.5V288Z" fill="#3987e5" fill-opacity="0.4"/><path class="col" style="animation-delay:0.350s" d="M556.7 288V148.5Q556.7 144.5 560.7 144.5H576.7Q580.7 144.5 580.7 148.5V288Z" fill="#3987e5"><title>A: 141 mA</title></path>
+<text class="d" x="568.7" y="308" text-anchor="middle" style="font-variant-numeric:tabular-nums">A</text>
+<path d="M604.6 288V141.2Q604.6 137.2 608.6 137.2H624.6Q628.6 137.2 628.6 141.2V288Z" fill="#3987e5" fill-opacity="0.4"/><path class="col" style="animation-delay:0.385s" d="M604.6 288V141.2Q604.6 137.2 608.6 137.2H624.6Q628.6 137.2 628.6 141.2V288Z" fill="#3987e5"><title>B: 148 mA</title></path>
+<text class="d" x="616.6" y="308" text-anchor="middle" style="font-variant-numeric:tabular-nums">B</text>
+<path d="M652.4 288V154.3Q652.4 150.3 656.4 150.3H672.4Q676.4 150.3 676.4 154.3V288Z" fill="#3987e5" fill-opacity="0.4"/><path class="col" style="animation-delay:0.420s" d="M652.4 288V154.3Q652.4 150.3 656.4 150.3H672.4Q676.4 150.3 676.4 154.3V288Z" fill="#3987e5"><title>C: 135 mA</title></path>
+<text class="d" x="664.4" y="308" text-anchor="middle" style="font-variant-numeric:tabular-nums">C</text>
+<path d="M700.3 288V141.1Q700.3 137.1 704.3 137.1H720.3Q724.3 137.1 724.3 141.1V288Z" fill="#3987e5" fill-opacity="0.4"/><path class="col" style="animation-delay:0.455s" d="M700.3 288V141.1Q700.3 137.1 704.3 137.1H720.3Q724.3 137.1 724.3 141.1V288Z" fill="#3987e5"><title>D: 148 mA</title></path>
+<text class="d" x="712.3" y="308" text-anchor="middle" style="font-variant-numeric:tabular-nums">D</text>
+<path d="M748.2 288V142.6Q748.2 138.6 752.2 138.6H768.2Q772.2 138.6 772.2 142.6V288Z" fill="#3987e5" fill-opacity="0.4"/><path class="col" style="animation-delay:0.490s" d="M748.2 288V142.6Q748.2 138.6 752.2 138.6H768.2Q772.2 138.6 772.2 142.6V288Z" fill="#3987e5"><title>E: 146 mA</title></path>
+<text class="d" x="760.2" y="308" text-anchor="middle" style="font-variant-numeric:tabular-nums">E</text>
+<path d="M796.1 288V133.5Q796.1 129.5 800.1 129.5H816.1Q820.1 129.5 820.1 133.5V288Z" fill="#3987e5" fill-opacity="0.4"/><path class="col" style="animation-delay:0.525s" d="M796.1 288V133.5Q796.1 129.5 800.1 129.5H816.1Q820.1 129.5 820.1 133.5V288Z" fill="#3987e5"><title>F: 155 mA</title></path>
+<text class="d" x="808.1" y="308" text-anchor="middle" style="font-variant-numeric:tabular-nums">F</text>
+<text class="n" x="808.1" y="121.5" text-anchor="middle">155</text>
+
+</svg>

@@ -4,7 +4,8 @@
 set -e -o pipefail
 setopt NULL_GLOB
 cd "${0:A:h}"
-K=../KiCad_Decodificador_7S
+K=../PCB_KiCad
+SP=../spice
 CLI=/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli
 PY=/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3
 TMP=$(mktemp -d)
@@ -25,7 +26,7 @@ $CLI sch export pdf --no-background-color -o figuras/esquematico.pdf "$K/Decodif
 
 echo "== Datos"
 $PY scripts/estadisticas_pcb.py "$K/Decodificador_7S.kicad_pcb" 2>/dev/null | grep '{' > datos/pcb_stats.json
-cp "$K"/spice/results/vectores_*.csv "$K"/spice/results/ondas_bin8_corregido_*.csv datos/
+cp "$SP"/results/vectores_*.csv "$SP"/results/ondas_bin8_corregido_*.csv datos/
 python3 generar.py "$K/Decodificador_7S.net"
 
 echo "== Figuras"
@@ -41,5 +42,5 @@ pdflatex -interaction=nonstopmode -halt-on-error paper.tex >/dev/null
 pdflatex -interaction=nonstopmode -halt-on-error paper.tex >/dev/null
 pdflatex -interaction=nonstopmode -halt-on-error paper.tex >/dev/null
 rm -f paper.aux paper.log paper.out
-rm -rf "$K/scripts/__pycache__" "$K/spice/__pycache__"
+rm -rf "$K/scripts/__pycache__" "$SP/__pycache__" "$SP/validacion/__pycache__"
 echo "Listo: paper/paper.pdf"

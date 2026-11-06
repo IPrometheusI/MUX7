@@ -1,0 +1,264 @@
+{
+ "corregido_lenta": {
+  "errores": [],
+  "i_seg_min": 0.0023291127623762367,
+  "i_seg_max": 0.0023291500000000003,
+  "vol_max": 2.8804303128712875e-08,
+  "voh_min": 4.493651762376237,
+  "v_pulldown_max": 0.5581722,
+  "icc_min": 0.10291679999999997,
+  "icc_max": 0.14613703267326733,
+  "asent_max": 3.0226492464712203e-07,
+  "asent_vec": "DEC 5",
+  "cruces_extra": 8,
+  "glitch_ancho_max": 1.3595603681045915e-07,
+  "vcc_min": 4.749854000000001,
+  "vin_min": 6.3165889019801975,
+  "ibat_min": 0.11791679999999997,
+  "ibat_max": 0.16113703267326734,
+  "preg_max": 0.32370682309073123,
+  "fuga_max": 2.9702970789601573e-27,
+  "variante": "corregido",
+  "esquina": "lenta",
+  "compuertas": 93,
+  "pasos": 27675,
+  "segundos": 14.9,
+  "desc": "Batería de 6,8 V y 3 ohm; 4,75 V; retardo máximo; VOL y VOH en su límite; umbral 1,85 V; LED 2,3 V"
+ },
+ "corregido_alta": {
+  "errores": [],
+  "i_seg_min": 0.003530847000000001,
+  "i_seg_max": 0.0035309049999999995,
+  "vol_max": 1.392082131980198e-17,
+  "voh_min": 5.126175000000001,
+  "v_pulldown_max": 0.5581724,
+  "icc_min": 0.18458170000000002,
+  "icc_max": 0.2453298663366337,
+  "asent_max": 2.0409679231856876e-07,
+  "asent_vec": "DEC 4",
+  "cruces_extra": 18,
+  "glitch_ancho_max": 9.808046432474929e-08,
+  "vcc_min": 5.249755000000002,
+  "vin_min": 9.242670133663367,
+  "ibat_min": 0.19658170000000003,
+  "ibat_max": 0.2573298663366337,
+  "preg_max": 1.0904933776391157,
+  "fuga_max": 0.0,
+  "variante": "corregido",
+  "esquina": "alta",
+  "compuertas": 93,
+  "pasos": 28154,
+  "segundos": 16.8,
+  "desc": "Batería de 9,5 V y 1 ohm; 5,25 V; ICC máximo; umbral 0,95 V; LED 1,7 V"
+ },
+ "corregido_tipica": {
+  "errores": [],
+  "i_seg_min": 0.003200184000000001,
+  "i_seg_max": 0.0032002309999999996,
+  "vol_max": 3.5665291224752484e-18,
+  "voh_min": 4.887838000000001,
+  "v_pulldown_max": 0.5581699,
+  "icc_min": 0.10572045445544552,
+  "icc_max": 0.1554858693069307,
+  "asent_max": 1.7213609739197337e-07,
+  "asent_vec": "DEC 4",
+  "cruces_extra": 5,
+  "glitch_ancho_max": 5.631229629043523e-08,
+  "vcc_min": 4.999844702970297,
+  "vin_min": 8.748771196039604,
+  "ibat_min": 0.11772045445544552,
+  "ibat_max": 0.1674858693069307,
+  "preg_max": 0.6878903490951396,
+  "fuga_max": 0.0,
+  "variante": "corregido",
+  "esquina": "tipica",
+  "compuertas": 93,
+  "pasos": 27820,
+  "segundos": 17.3,
+  "desc": "Batería de 9 V y 1,5 ohm; 5,00 V; retardo típico; umbral 1,3 V; LED 1,8 V a 10 mA"
+ },
+ "u50_tipica": {
+  "errores": [
+   {
+    "etq": "BIN 5",
+    "obtenido": "abcdfg",
+    "esperado": "acdfg"
+   },
+   {
+    "etq": "DEC 5",
+    "obtenido": "abcddpfg",
+    "esperado": "acddpfg"
+   }
+  ],
+  "i_seg_min": 0.003200184000000001,
+  "i_seg_max": 0.0032002309999999996,
+  "vol_max": 4.096073220792079e-18,
+  "voh_min": 4.887838000000001,
+  "v_pulldown_max": 0.5581699,
+  "icc_min": 0.10572054158415842,
+  "icc_max": 0.15548568217821782,
+  "asent_max": 1.7390019863078651e-07,
+  "asent_vec": "DEC 6",
+  "cruces_extra": 3,
+  "glitch_ancho_max": 4.415756724265827e-08,
+  "vcc_min": 4.999844702970297,
+  "vin_min": 8.748771476732673,
+  "ibat_min": 0.11772054158415841,
+  "ibat_max": 0.16748568217821783,
+  "preg_max": 0.6878896945754203,
+  "fuga_max": 0.0,
+  "variante": "u50",
+  "esquina": "tipica",
+  "compuertas": 93,
+  "pasos": 27806,
+  "segundos": 74.9,
+  "desc": "Batería de 9 V y 1,5 ohm; 5,00 V; retardo típico; umbral 1,3 V; LED 1,8 V a 10 mA"
+ },
+ "flotante_tipica": {
+  "errores": [
+   {
+    "etq": "BIN 1",
+    "obtenido": "abcdef",
+    "esperado": "bc"
+   },
+   {
+    "etq": "BIN 2",
+    "obtenido": "abcdef",
+    "esperado": "abdeg"
+   },
+   {
+    "etq": "BIN 3",
+    "obtenido": "abcdef",
+    "esperado": "abcdg"
+   },
+   {
+    "etq": "BIN 4",
+    "obtenido": "abcdef",
+    "esperado": "bcfg"
+   },
+   {
+    "etq": "BIN 5",
+    "obtenido": "abcdef",
+    "esperado": "acdfg"
+   },
+   {
+    "etq": "BIN 6",
+    "obtenido": "abcdef",
+    "esperado": "acdefg"
+   },
+   {
+    "etq": "BIN 7",
+    "obtenido": "abcdef",
+    "esperado": "abc"
+   },
+   {
+    "etq": "BIN 8",
+    "obtenido": "abcdef",
+    "esperado": "abcdefg"
+   },
+   {
+    "etq": "BIN 9",
+    "obtenido": "abcdef",
+    "esperado": "abcfg"
+   },
+   {
+    "etq": "BIN A",
+    "obtenido": "abcdef",
+    "esperado": "abcefg"
+   },
+   {
+    "etq": "BIN B",
+    "obtenido": "abcdef",
+    "esperado": "cdefg"
+   },
+   {
+    "etq": "BIN C",
+    "obtenido": "abcdef",
+    "esperado": "adef"
+   },
+   {
+    "etq": "BIN D",
+    "obtenido": "abcdef",
+    "esperado": "bcdeg"
+   },
+   {
+    "etq": "BIN E",
+    "obtenido": "abcdef",
+    "esperado": "adefg"
+   },
+   {
+    "etq": "BIN F",
+    "obtenido": "abcdef",
+    "esperado": "aefg"
+   },
+   {
+    "etq": "DEC 1",
+    "obtenido": "abcddpef",
+    "esperado": "bcdp"
+   },
+   {
+    "etq": "DEC 2",
+    "obtenido": "abcddpef",
+    "esperado": "abddpeg"
+   },
+   {
+    "etq": "DEC 3",
+    "obtenido": "abcddpef",
+    "esperado": "abcddpg"
+   },
+   {
+    "etq": "DEC 4",
+    "obtenido": "abcddpef",
+    "esperado": "bcdpfg"
+   },
+   {
+    "etq": "DEC 5",
+    "obtenido": "abcddpef",
+    "esperado": "acddpfg"
+   },
+   {
+    "etq": "DEC 6",
+    "obtenido": "abcddpef",
+    "esperado": "acddpefg"
+   },
+   {
+    "etq": "DEC 7",
+    "obtenido": "abcddpef",
+    "esperado": "abcdp"
+   },
+   {
+    "etq": "DEC 8",
+    "obtenido": "abcddpef",
+    "esperado": "abcddpefg"
+   },
+   {
+    "etq": "DEC 9",
+    "obtenido": "abcddpef",
+    "esperado": "abcdpfg"
+   }
+  ],
+  "i_seg_min": 0.0032001849999999986,
+  "i_seg_max": 0.003200228000000001,
+  "vol_max": 0.0,
+  "voh_min": 4.887838999999999,
+  "v_pulldown_max": 0.5581699,
+  "icc_min": 0.10938329999999995,
+  "icc_max": 0.1541647663366337,
+  "asent_max": null,
+  "asent_vec": "BIN 0",
+  "cruces_extra": 0,
+  "glitch_ancho_max": 0.0,
+  "vcc_min": 4.999845999999998,
+  "vin_min": 8.750752850495049,
+  "ibat_min": 0.12138329999999994,
+  "ibat_max": 0.1661647663366337,
+  "preg_max": 0.6832667123629887,
+  "fuga_max": 0.0,
+  "variante": "flotante",
+  "esquina": "tipica",
+  "compuertas": 93,
+  "pasos": 27358,
+  "segundos": 16.2,
+  "desc": "Batería de 9 V y 1,5 ohm; 5,00 V; retardo típico; umbral 1,3 V; LED 1,8 V a 10 mA"
+ }
+}

@@ -1,4 +1,4 @@
-% Diagrama de bloques del sistema. Ancho: dos columnas (IEEE).
+% Diagrama de bloques del sistema, a todo el ancho del texto.
 \documentclass[border=2pt]{standalone}
 \input{preamble.tex}
 \tikzset{
@@ -16,24 +16,27 @@
   \node[entrada] (sw3) at (11,-11) {SW3 + R23\\Selector SEL};
   % Bloques
   \node[bloque, minimum width=28mm] (cod) at (49,20) {Codificador 10 a 4\\U1--U3 (74LS32)\\11 OR de 2 entradas};
-  \node[bloque, minimum width=34mm, minimum height=34mm] (mux) at (92,8) {MUX 2 a 1 de 4 bits\\[1mm]U4 (74LS02)\\U5, U6 (74LS08)\\U7 (74LS32)\\U8A (74LS04)};
+  \node[bloque, minimum width=30mm, minimum height=34mm] (mux) at (90,8) {MUX 2 a 1 de 4 bits\\[1mm]U4 (74LS02)\\U5, U6 (74LS08)\\U7 (74LS32)\\U8A (74LS04)};
   \node[bloque, minimum width=34mm, minimum height=34mm] (dec) at (133,8) {Decodificador\\7 segmentos\\[1mm]U8B--E (74LS04)\\U9--U25\\25 AND + 18 OR};
-  \node[bloque, minimum width=13mm, minimum height=34mm] (res) at (163.5,8) {R15\\a\\R21\\470\,\si{\ohm}};
-  \node[bloque, minimum width=11mm, minimum height=34mm, fill=cbVermillion!14] (ds) at (179,8) {DS1\\\\ánodo\\común};
+  \node[bloque, minimum width=17mm, minimum height=34mm, fill=cbSky!18] (inv) at (163.5,8) {U26\\SN74HCT\\540N\\[1mm]8 inversores};
+  \node[bloque, minimum width=11mm, minimum height=34mm] (res) at (182.5,8) {R15\\a\\R22\\1\,\si{\kilo\ohm}};
+  \node[bloque, minimum width=14mm, minimum height=34mm, fill=cbVermillion!14] (ds) at (200.5,8) {DS1\\5101AS\\[1mm]cátodo\\común};
   % Conexiones
   \draw[bus] (sw1.east) -- node[et]{D0--D9} (cod.west);
   \draw[bus] (cod.east) -- node[et]{ENC0--3} (cod.east -| mux.west);
   \draw[bus] (sw2.east) -- node[et,pos=0.5]{BIN0--3} (sw2.east -| mux.west);
   \draw[bus] (sw3.east) -- node[et,pos=0.5]{SEL} (sw3.east -| mux.west);
   \draw[bus] (mux.east |- 8,14) -- node[et]{WXYZ} (dec.west |- 8,14);
-  \draw[bus] (dec.east |- 8,14) -- (res.west |- 8,14);
+  \draw[bus] (dec.east |- 8,14) -- (inv.west |- 8,14);
+  \draw[bus] (inv.east |- 8,14) -- (res.west |- 8,14);
   \draw[bus] (res.east |- 8,14) -- (ds.west |- 8,14);
-  \node[font=\scriptsize] at (153.5,16) {7};
-  \node[font=\scriptsize] at (171.8,16) {7};
+  \node[font=\scriptsize] at (152.7,16) {7};
+  \node[font=\scriptsize] at (174.5,16) {8};
+  \node[font=\scriptsize] at (190.6,16) {8};
   % Punto decimal
-  \draw[bus] (mux.south) -- ++(0,-5) coordinate (a) -- node[font=\scriptsize, above=-0.3mm]{$\overline{\mathrm{SEL}}$ (R22, punto decimal)} (a -| ds.south) -- (ds.south);
+  \draw[bus] (mux.south) -- ++(0,-5) coordinate (a) -- node[font=\scriptsize, above=-0.3mm]{$\overline{\mathrm{SEL}}$ (punto decimal)} (a -| inv.south) -- (inv.south);
   % Alimentación
   \node[entrada, fill=cbOrange!18] (pwr) at (11,-25) {J1 + VR1\\Batería de 9\,V a 5\,V};
-  \draw[bus] (pwr.east) -- node[et]{+5\,V} ++(14,0) node[right, font=\scriptsize, align=left] {A los 25 integrados DIP-14, con 100\,nF de desacople en cada uno};
+  \draw[bus] (pwr.east) -- node[et]{+5\,V} ++(14,0) node[right, font=\scriptsize, align=left] {A los 25 integrados DIP-14 y a U26, con 100\,nF de desacople en cada uno};
 \end{tikzpicture}
 \end{document}

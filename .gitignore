@@ -18,8 +18,13 @@ backups/
 *.bak
 *.bck
 *.ms14 (Security copy)
-KiCad_Decodificador_7S/estado_memoria_antes_recarga*
-KiCad_Decodificador_7S/DRC.rpt
+PCB_KiCad/DRC.rpt
+
+# Salidas de SPICE que se regeneran y que el paper no usa
+spice/results/corridas/
+spice/results/ondas_peor_*
+spice/results/ondas_bin8_u50_*
+spice/results/ondas_bin8_flotante_*
 
 # Datos SPICE crudos y salidas auxiliares de LaTeX
 *.raw
