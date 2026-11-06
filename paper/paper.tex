@@ -12,6 +12,11 @@
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={MUX7: Diseño de un Decodificador Hexadecimal de Siete Segmentos con Compuertas 74HC},pdfauthor={Maickol A. Fernández Obando, Jordi Pérez Barquero},pdflang={es}}
 \usepackage[spanish,es-noshorthands,es-tabla,es-nodecimaldot]{babel}
+% Títulos de capítulo en negrita: es la definición de IEEEtran para conferencias, con \bfseries
+\makeatletter
+\def\section{\@startsection{section}{1}{\z@}{1.5ex plus 1.5ex minus 0.5ex}%
+{0.7ex plus 1ex minus 0ex}{\normalfont\normalsize\centering\scshape\bfseries}}
+\makeatother
 \graphicspath{{figuras/}}
 \input{generado/valores.tex}
 % Recorte de las vistas de la PCB: hoja A3 con la placa en (76,2; 59,69) mm
