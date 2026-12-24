@@ -19,7 +19,7 @@ comportamiento en SPICE.
 **[Leer el paper](paper/paper.pdf)** ·
 **[Abrir el proyecto KiCad](PCB_KiCad/Decodificador_7S.kicad_pro)** ·
 **[Ver simulaciones y validaciones](spice/)** ·
-**[Lista de materiales](PCB_KiCad/docs/Decodificador_7S_BOM.csv)** ·
+**[Lista de materiales](PCB_KiCad/docs/Decodificador_7S_BOM_LCSC.csv)** ·
 **[Gerbers](PCB_KiCad/fab/Decodificador_7S_RevE_gerbers.zip)**
 
 </div>
@@ -55,7 +55,7 @@ protegido por un diodo 1N5817. [Pasa DRC](spice/validacion/DRC.rpt) y
 - Alimentación lógica de 5 V mediante un regulador MCP1702 desde una batería de 9 V.
 - Esquemático jerárquico, PCB y bibliotecas locales para el display y el regulador.
 - Verificación booleana exhaustiva y banco de simulación SPICE reproducible.
-- Lista de materiales con precios y existencias de Mouser y CRCibernética.
+- Listas de materiales con precios y existencias de LCSC, Mouser y CRCibernética.
 - Paper técnico en LaTeX con ecuaciones, mapas de Karnaugh y resultados de la revisión E.
 
 ## Por qué 74HC
@@ -213,18 +213,45 @@ deja de regular cerca de 6 V, antes de los 4,8 V de esa especificación.
 
 ## Lista de materiales
 
-La [lista de materiales](PCB_KiCad/docs/Decodificador_7S_BOM.csv)
-tiene 17 líneas y 67 piezas, y sale del netlist con
-[`bom_mouser.py`](PCB_KiCad/scripts/bom_mouser.py). Precios del
-6 de noviembre de 2026 para una placa, sin envío ni impuestos:
+La placa lleva 67 piezas de 17 valores distintos. Todas se compran en LCSC, salvo el
+display, que sale de CRCibernética. Costo para una placa, sin envío ni impuestos:
 
-| Proveedor | Compra | Costo |
+| Proveedor | Compra | Costo | Fecha del precio |
+| --- | --- | --- | --- |
+| [LCSC](PCB_KiCad/docs/Decodificador_7S_BOM_LCSC.csv) | 16 líneas, 66 piezas | **$15,41** | 9 de diciembre de 2026 |
+| [CRCibernética](https://www.crcibernetica.com/7-segment-display-1-digit-common-cathode/) | Display 5101AS (COM-CB0262) | **$0,55** + IVA | 6 de noviembre de 2026 |
+
+Para comprar, se sube el [CSV de LCSC](PCB_KiCad/docs/Decodificador_7S_BOM_LCSC.csv)
+a su [herramienta de BOM](https://www.lcsc.com/bom). El precio es aproximado: sale de una
+copia local del catálogo de JLCPCB/LCSC, y LCSC ajusta las cantidades a su mínimo de
+venta. Conviene revisar las existencias antes de pedir, sobre todo las del SN74HC32N
+y el SN74HC00N, que tenían 16 y 25 unidades.
+
+<details>
+<summary><strong>Alternativa: comprar en Mouser</strong></summary>
+
+La [lista de Mouser](PCB_KiCad/docs/Decodificador_7S_BOM.csv) tiene 16 líneas y
+68 piezas por **₡11 287**, con precios del 6 de noviembre de 2026, sin envío ni
+impuestos. Lleva 2 piezas más de las necesarias, porque comprar 10 resistencias de
+1 kΩ sale más barato que comprar las 8 justas. También incluye el display de
+CRCibernética.
+
+La lista de LCSC cambia siete partes, casi todas por falta de existencias allí:
+
+| Valor | Mouser | LCSC |
 | --- | --- | --- |
-| Mouser | 16 líneas, 68 piezas | **₡11 287** |
-| [CRCibernética](https://www.crcibernetica.com/7-segment-display-1-digit-common-cathode/) | Display 5101AS (COM-CB0262) | **$0,55** + IVA |
+| 74HC20 | TI SN74HC20N | XBLW SN74HC20N |
+| 74HC21 | TI SN74HC21N | XBLW SN74HC21N |
+| 1N5817 | MCC 1N5817-TP | Diodes Inc. 1N5817-T |
+| 1 µF | TDK FG24X7R1H105KRT06 | Murata RDER71H105K2M1H03A |
+| 4,7 kΩ | YAGEO MFR-25FBF52-4K7 | YAGEO MFR-25FTE52-4K7 |
+| DIP de 10 posiciones | Same Sky DS01C-254-L-10BE | KINGTEK DSWB10LHGET |
+| DIP de 5 posiciones | Same Sky DS01C-254-L-05BE | KINGTEK DSWB05LHGET |
 
-El pedido a Mouser lleva 2 piezas más de las necesarias, porque comprar 10
-resistencias de 1 kΩ sale más barato que comprar las 8 justas.
+</details>
+
+Las dos listas salen del netlist, con [`bom_lcsc.py`](PCB_KiCad/scripts/bom_lcsc.py)
+y [`bom_mouser.py`](PCB_KiCad/scripts/bom_mouser.py).
 
 Al montar, las patas del MCP1702 se abren de 1,27 a 2,54 mm para entrar en su
 huella. Sus pines siguen el orden 1 GND, 2 VIN, 3 VOUT, y la banda de D1 va hacia
@@ -259,9 +286,9 @@ sustituye la revisión que hace JLCPCB al subir los gerbers.
 | Carpeta | Contenido |
 | --- | --- |
 | [`PCB_KiCad`](PCB_KiCad/) | Proyecto KiCad, netlist y bibliotecas locales de la revisión E. |
-| [`PCB_KiCad/docs`](PCB_KiCad/docs/) | Lista de materiales. |
+| [`PCB_KiCad/docs`](PCB_KiCad/docs/) | Listas de materiales de LCSC y Mouser. |
 | [`PCB_KiCad/fab`](PCB_KiCad/fab/) | Gerbers y taladros de la revisión E. |
-| [`PCB_KiCad/scripts`](PCB_KiCad/scripts/) | Generación del esquema y la PCB, lista de materiales y gráficas. |
+| [`PCB_KiCad/scripts`](PCB_KiCad/scripts/) | Generación del esquema y la PCB, listas de materiales y gráficas. |
 | [`spice`](spice/) | Simulación SPICE: modelos, capacitancias del ruteo y resultados. |
 | [`spice/validacion`](spice/validacion/) | Verificación lógica, informes de DRC y ERC, y medición contra los límites de JLCPCB. |
 | [`multisim`](multisim/) | Minitérminos, circuito completo de Multisim y sus bloques. |
