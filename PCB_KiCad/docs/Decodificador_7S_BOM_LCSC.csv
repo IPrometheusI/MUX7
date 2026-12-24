@@ -1,0 +1,17 @@
+﻿Quantity,LCSC Part Number,Manufacture Part Number,Manufacturer,Designator,Value,Footprint,Stock,Unit Price (USD),Subtotal (USD),Nota
+18,C1620174,K104K15X7RF53H5,Vishay Intertech,"C1, C2, C3, C4, C5, C6, C7, C8, C9, C10, C11, C12, C13, C14, C15, C16, C17, C18",100nF,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,2233,0.1423,2.56,
+2,C1620132,RDER71H105K2M1H03A,Murata Electronics,"C19, C20",1uF,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,8412,0.4061,0.81,Murata RDER71H105K2M1H03A en lugar del TDK FG24X7R1H105KRT06 (sin existencias en LCSC); patas a 5 mm
+1,C507852,1N5817-T,Diodes Incorporated,D1,1N5817,Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal,7647,0.0991,0.10,Diodes Inc. 1N5817-T en lugar del MCC 1N5817-TP; la banda va hacia VR1
+1,C3095842,PJ-202A,CUI,J1,PJ-202A 5.5x2.1mm,Decodificador_7S:BarrelJack_Horizontal,68,0.9786,0.98,
+15,C173023,MFR-25FTE52-4K7,YAGEO,"R1, R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12, R13, R14, R23",4.7k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,298068,0.0158,0.24,"MFR-25FTE52-4K7: la MFR-25FBF52-4K7 de Mouser no está en existencia; misma serie, 1 %"
+8,C1364484,MFR-25FBF52-1K,YAGEO,"R15, R16, R17, R18, R19, R20, R21, R22",1k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,12445,0.0296,0.24,
+1,C126892,DSWB10LHGET,DongGuan KINGTEK Industrial Co LTD,SW1,SW_DIP_x10,Button_Switch_THT:SW_DIP_SPSTx10_Slide_9.78x27.58mm_W7.62mm_P2.54mm,2778,0.4852,0.49,"KINGTEK DSWB10LHGET en lugar del DS01C-254-L-10BE (agotado): filas a 7,62 mm, paso de 2,54 mm, cuerpo de 9,9 x 26,82 mm"
+1,C126889,DSWB05LHGET,DongGuan KINGTEK Industrial Co LTD,SW2,SW_DIP_x05,Button_Switch_THT:SW_DIP_SPSTx05_Slide_9.78x14.88mm_W7.62mm_P2.54mm,2507,0.3002,0.30,"KINGTEK DSWB05LHGET en lugar del DS01C-254-L-05BE (agotado): filas a 7,62 mm, paso de 2,54 mm, cuerpo de 9,9 x 14,12 mm"
+3,C2894,SN74HC32N,Texas Instruments,"U1, U2, U3",74HC32,Package_DIP:DIP-14_W7.62mm,16,0.7262,2.18,
+3,C2902,SN74HC00N,Texas Instruments,"U4, U5, U6",74HC00,Package_DIP:DIP-14_W7.62mm,25,0.8409,2.52,
+1,C2886,SN74HC04N,Texas Instruments,U7,74HC04,Package_DIP:DIP-14_W7.62mm,708,0.5787,0.58,
+7,C18723513,SN74HC20N(XBLW),XBLW,"U8, U9, U10, U11, U12, U13, U14",74HC20,Package_DIP:DIP-14_W7.62mm,1064,0.1889,1.32,XBLW: LCSC no tiene el SN74HC20N de TI en existencia
+1,C2888,SN74HC10N,Texas Instruments,U15,74HC10,Package_DIP:DIP-14_W7.62mm,279,0.5016,0.50,
+2,C19708128,SN74HC21N(XBLW),XBLW,"U16, U17",74HC21,Package_DIP:DIP-14_W7.62mm,653,0.3164,0.63,XBLW: LCSC no tiene el SN74HC21N de TI en existencia
+1,C354397,SN74HC11N,Texas Instruments,U18,74HC11,Package_DIP:DIP-14_W7.62mm,637,0.6524,0.65,
+1,C145618,MCP1702-5002E/TO,Microchip Tech,VR1,MCP1702-5002E/TO,Package_TO_SOT_THT:TO-92_Inline_Wide,57,1.3113,1.31,"TO-92 de 1,27 mm entre patas: abrirlas a 2,54 mm. Pines: 1 GND, 2 VIN, 3 VOUT"
